@@ -56,6 +56,14 @@ export default defineConfig({
 	],
 	ssr: { noExternal: serverless ? true : ['cookie'] },
 	test: {
+		coverage: {
+			provider: 'v8',
+			include: ['src/**/*.ts'],
+			// DOM-only adapters are exercised by the real Chromium suite, not this unit gate.
+			exclude: ['src/lib/graph-renderer.ts', 'src/lib/graph-zoom.ts', 'src/lib/linked-previews.ts'],
+			reporter: ['text-summary', 'json-summary', 'html'],
+			thresholds: { lines: 85.01, statements: 85.01 }
+		},
 		include: ['tests/**/*.test.ts', 'src/**/*.test.ts'],
 		setupFiles: ['tests/support/page-state.ts']
 	}

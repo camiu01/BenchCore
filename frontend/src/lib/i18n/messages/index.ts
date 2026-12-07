@@ -22,8 +22,10 @@ import { publishingEn } from './publishing.en.js';
 import { publishingIt } from './publishing.it.js';
 import { newsletterEn } from './newsletter.en.js';
 import { newsletterIt } from './newsletter.it.js';
+import { setupEn, setupIt } from './setup.js';
 
 export const en = {
+	...setupEn,
 	...newsletterEn,
 	...publishingEn,
 	...vaultEn,
@@ -39,6 +41,7 @@ export const en = {
 export type MessageKey = keyof typeof en;
 
 export const it: Record<MessageKey, string> = {
+	...setupIt,
 	...newsletterIt,
 	...publishingIt,
 	...vaultIt,

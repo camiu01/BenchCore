@@ -6,12 +6,34 @@ import { and, count, eq, gt, sql } from 'drizzle-orm';
 import { randomUUID } from 'node:crypto';
 import type { AppDb } from './client.js';
 import type { UserCreate, UserPatch, UserRepository } from './repositories.js';
-import { passwordResetTokens, securityEvents, sessions, users } from './schema.js';
+import { installationState, passwordResetTokens, securityEvents, sessions, users } from './schema.js';
 
 /** @brief SQL-backed account operations. */
 class DrizzleUsers implements UserRepository {
 	/** @brief Retains persistence. @param db Database. */
 	constructor(private readonly db: AppDb) {}
+	/** @brief Checks both the permanent claim and legacy administrator installations. @return Whether unconfigured. */
+	async canBootstrap() {
+		const claimed = await this.db.select({ id: installationState.id }).from(installationState).limit(1);
+		const admins = await this.db.select({ id: users.id }).from(users).where(eq(users.role, 'admin')).limit(1);
+		return claimed.length === 0 && admins.length === 0;
+	}
+	/** @brief Serializes setup with all account writers and commits its permanent marker atomically. @param input Administrator fields. @return Whether created. */
+	async bootstrap(input: UserCreate) {
+		if (input.role !== 'admin') { return false; }
+		return this.db.transaction(async (tx) => {
+			await tx.execute(sql`lock table users in share row exclusive mode`);
+			const claimed = await tx.select({ id: installationState.id }).from(installationState).limit(1);
+			const admins = await tx.select({ id: users.id }).from(users).where(eq(users.role, 'admin')).limit(1);
+			if (claimed.length || admins.length) { return false; }
+			const created = await tx.insert(users).values({ ...input, username: input.username?.toLowerCase() ?? null })
+				.onConflictDoNothing().returning({ id: users.id });
+			if (!created[0]) { return false; }
+			await tx.insert(installationState).values({ id: 'bootstrap' });
+			await tx.insert(securityEvents).values({ id: randomUUID(), action: 'user.created', actorId: null, targetId: input.id });
+			return true;
+		});
+	}
 	/** @brief Finds a username. @param username Login. @return Owner or null. */
 	async findByUsername(username: string) {
 		return (await this.db.select().from(users).where(eq(users.username, username.toLowerCase())).limit(1))[0] ?? null;

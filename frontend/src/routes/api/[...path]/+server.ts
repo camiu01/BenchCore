@@ -1,18 +1,20 @@
 /**
  * @file +server.ts
- * @brief Proxies only public engagement routes during standalone development.
+ * @brief Proxies only public engagement and read-only previews during standalone development.
  */
 import { apiBase } from '../../../lib/api.js';
 import { apiFetch } from '../../../lib/server/transport.js';
 import type { RequestHandler } from './$types';
 
 /**
- * @brief Forwards one allowlisted comments or likes request.
+ * @brief Forwards one allowlisted comments, likes or read-only preview request.
  * @param event Incoming SvelteKit request.
  * @return Upstream response or a uniform outage.
  */
 const engagementProxy: RequestHandler = async ({ params, request }) => {
-	if (!/^posts\/[a-z0-9]+(?:-[a-z0-9]+)*\/(?:comments|likes)$/.test(params.path)) {
+	const preview =
+		request.method === 'GET' && /^posts\/[a-z0-9]+(?:-[a-z0-9]+)*\/preview$/.test(params.path);
+	if (!preview && !/^posts\/[a-z0-9]+(?:-[a-z0-9]+)*\/(?:comments|likes)$/.test(params.path)) {
 		return new Response(null, { status: 404 });
 	}
 	const headers = new Headers();

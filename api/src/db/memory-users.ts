@@ -11,8 +11,22 @@ import type { SecurityAction, SecurityEvent } from './security-repository.js';
 class MemoryUsers implements UserRepository {
 	private readonly rows = new Map<string, UserRow>();
 	private readonly resetTokens = new Map<string, { userId: string; expiresAt: Date }>();
+	private bootstrapped = false;
 	/** @brief Shares safe history with the memory security repository. @param events Event store. @return Instance. */
 	constructor(private readonly events: SecurityEvent[]) {}
+	/** @brief Mirrors permanent setup and legacy-admin detection. @return Whether setup remains open. */
+	async canBootstrap() {
+		return !this.bootstrapped && ![...this.rows.values()].some((row) => row.role === 'admin');
+	}
+	/** @brief Claims before yielding so concurrent memory calls cannot both provision. @param input Administrator fields. @return Whether created. */
+	async bootstrap(input: UserCreate) {
+		if (input.role !== 'admin' || this.bootstrapped || [...this.rows.values()].some((row) => row.role === 'admin')) { return false; }
+		if ([...this.rows.values()].some((row) => row.email.toLowerCase() === input.email.toLowerCase()
+			|| input.username && row.username === input.username.toLowerCase())) { return false; }
+		this.bootstrapped = true;
+		try { await this.create(input); return true; }
+		catch (error) { this.bootstrapped = false; throw error; }
+	}
 	/** @brief Appends an allowlisted account event. @param action Event. @param targetId Owner. @param actorId Actor. @return Nothing. */
 	private audit(action: SecurityAction, targetId: string, actorId: string | null) {
 		this.events.unshift({ id: randomUUID(), action, targetId, actorId, count: 1, createdAt: new Date() });

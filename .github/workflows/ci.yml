@@ -46,6 +46,10 @@ jobs:
         run: pnpm --filter benchcore-api exec tsc -p ../runtime/tsconfig.browser.json
       - name: Browser journeys, accessibility, SSR metadata and XML
         run: pnpm test:e2e
+      - name: One-time first-administrator browser setup
+        env:
+          E2E_SETUP: "1"
+        run: pnpm --filter benchcore-frontend exec playwright test e2e/setup.spec.ts
       - name: Save failure traces
         if: failure()
         uses: actions/upload-artifact@v7
@@ -74,6 +78,8 @@ jobs:
         run: pnpm check
       - name: Test
         run: pnpm test
+      - name: Enforce API and critical frontend coverage
+        run: pnpm test:coverage
       - name: Lint frontend
         run: pnpm lint
       - name: Check frontend formatting

@@ -35,6 +35,12 @@ export function createR2Storage(env: NodeJS.ProcessEnv, client?: R2Client, signe
 
 /** @brief R2 persists opaque keys and sidecars; only completed objects are readable. */
 class R2Storage implements StorageProvider {
+	/** @brief Checks bucket list access with a single bounded page and no metadata/body downloads. @param signal Deadline. @return Completion. */
+	async probe(signal: AbortSignal): Promise<void> {
+		await this.client.send(new ListObjectsV2Command({
+			Bucket: this.settings.bucket, Prefix: 'media/', MaxKeys: 1
+		}), { abortSignal: signal });
+	}
 	/** @brief Exposes only public record fields, never private object keys. @param key Managed key. @return Metadata or null. */
 	async describe(key: string): Promise<StoredMedia | null> {
 		const record = await this.metadata(key);

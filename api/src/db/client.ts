@@ -50,6 +50,7 @@ export async function checkDb(): Promise<void> {
 	const db = getDb();
 	await client!`select 1`;
 	await db.select().from(schema.users).limit(0);
+	await db.select().from(schema.installationState).limit(0);
 	await db.select().from(schema.sessions).limit(0);
 	await db.select().from(schema.posts).limit(0);
 	await db.select().from(schema.tags).limit(0);
@@ -57,4 +58,10 @@ export async function checkDb(): Promise<void> {
 	await db.select().from(schema.mediaBlobs).limit(0);
 	await db.select().from(schema.administratorTotp).limit(0);
 	await db.select().from(schema.securityEvents).limit(0);
+	await db.select().from(schema.passwordResetTokens).limit(0);
+	await db.select().from(schema.comments).limit(0);
+	await db.select().from(schema.likes).limit(0);
+	await db.select().from(schema.subscribers).limit(0);
+	await db.select().from(schema.newsletterCampaigns).limit(0);
+	await db.select().from(schema.newsletterDeliveries).limit(0);
 }

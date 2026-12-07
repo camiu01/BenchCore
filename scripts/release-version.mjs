@@ -1,17 +1,17 @@
 /**
  * @file release-version.mjs
- * @brief Shared stable/beta release validation for local packaging and CI.
+ * @brief Shared stable/beta/release-candidate validation for local packaging and CI.
  */
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 /** @brief Validates supported semver and exact tag matching. @param {unknown} version Manifest version. @param {string} ref CI ref. @return {{version: string, prerelease: boolean, environment: string}} Release controls. */
 export function releaseVersion(version, ref = '') {
-	if (typeof version !== 'string' || !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-beta\.(0|[1-9]\d*))?$/.test(version)) {
-		throw new Error('Use a stable or numbered beta semver');
+	if (typeof version !== 'string' || !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(?:beta|rc)\.(0|[1-9]\d*))?$/.test(version)) {
+		throw new Error('Use a stable, numbered beta or release-candidate semver');
 	}
 	if (ref.startsWith('refs/tags/') && ref !== `refs/tags/v${version}`) throw new Error('Tag and manifest version do not match');
-	const prerelease = version.includes('-beta.');
+	const prerelease = version.includes('-');
 	return { version, prerelease, environment: prerelease ? 'beta-release' : 'stable-release' };
 }
 

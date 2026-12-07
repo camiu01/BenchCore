@@ -28,6 +28,12 @@ Do not silently regenerate the lockfile to hide version or install errors.
 
 ## Environment
 
+For optional operator-authorized first-admin setup, see [Onboarding](ONBOARDING.md).
+`BOOTSTRAP_TOKEN_HASH` is server-only and unset by default. It contains a
+lowercase SHA-256 hex digest, never the plaintext setup token. Apply migration
+`0009` explicitly before enabling it. For current checks and their limits,
+see [Testing](TESTING.md) and [Candidate evidence](RELEASE_1.0.0.md).
+
 Copy the reference file:
 
 ```powershell

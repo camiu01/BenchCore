@@ -10,6 +10,7 @@ import { nodeHandlerFetch } from '../src/http/web.js';
 import { hashPassword } from '../src/auth/password.js';
 import { createTestDeps, createTestRepos } from './helpers.js';
 import { adminPost, items, post, postLink, user } from '../scripts/openapi/schemas.js';
+import { openapi } from '../scripts/openapi/document.js';
 
 const origin = 'http://localhost:5173';
 let repos: ReturnType<typeof createTestRepos>;
@@ -58,6 +59,55 @@ async function login(): Promise<string> {
 }
 
 describe('OpenAPI response model samples', () => {
+	it('enforces the documented administrator boundary for every administrator operation', async () => {
+		for (const [path, methods] of Object.entries(openapi.paths)) {
+			for (const [method, operation] of Object.entries(methods)) {
+				if (operation['x-required-role'] !== 'admin') { continue; }
+				const url = path.replace(/\{[^}]+\}/g, '00000000-0000-4000-8000-000000000001');
+				const response = await request(url, method.toUpperCase());
+				expect(response.status, `${method} ${path}`).toBe(401);
+				expect(await response.json()).toMatchObject({ error: 'unauthorized' });
+			}
+		}
+	});
+
+	it('requires the trusted Origin for every documented mutation before executing its handler', async () => {
+		for (const [path, methods] of Object.entries(openapi.paths)) {
+			for (const [method] of Object.entries(methods)) {
+				if (['get', 'head', 'options'].includes(method)) { continue; }
+				const response = await nodeHandlerFetch(handler, new Request(origin + path.replace(/\{[^}]+\}/g, 'fixture'), {
+					method: method.toUpperCase()
+				}), 'contract-fixture');
+				expect(response.status, `${method} ${path}`).toBe(403);
+				expect(await response.json()).toMatchObject({ error: 'forbidden' });
+			}
+		}
+	});
+
+	it('preserves omitted fields in partial PUT and clears only explicitly nullable fields', async () => {
+		const cookie = await login();
+		const created = await request('/api/posts', 'POST', {
+			title: 'Partial update', slug: 'partial-update', description: 'Preserved summary', audience: 'readers',
+			contentMarkdown: 'Original body', tags: ['Network'], category: 'Research',
+			coverImage: '/api/media/fixture.png', publishAt: '2099-01-01T00:00:00Z'
+		}, cookie);
+		expect(created.status).toBe(201);
+		const row = post.parse(await created.json());
+		expect((await request(`/api/posts/${row.id}`, 'PUT', { contentMarkdown: 'Changed body' }, cookie)).status).toBe(200);
+		const detail = await request(`/api/admin/posts/${row.id}`, 'GET', undefined, cookie);
+		expect(await detail.json()).toMatchObject({
+			title: 'Partial update', description: 'Preserved summary', audience: 'readers',
+			tags: ['Network'], category: 'Research', coverImage: '/api/media/fixture.png',
+			publishAt: '2099-01-01T00:00:00.000Z', contentMarkdown: 'Changed body'
+		});
+		expect((await request(`/api/posts/${row.id}`, 'PUT', { category: null, coverImage: null, publishAt: null, tags: [] }, cookie)).status).toBe(200);
+		expect(await (await request(`/api/admin/posts/${row.id}`, 'GET', undefined, cookie)).json())
+			.toMatchObject({ category: null, coverImage: null, publishAt: null, tags: [] });
+		expect((await request(`/api/posts/${row.id}`, 'PUT', { title: null }, cookie)).status).toBe(400);
+		expect((await request('/api/posts/partial-update', 'PUT', { title: 'Wrong lookup' }, cookie)).status).toBe(404);
+		expect((await request(`/api/posts/${row.id}`)).status).toBe(404);
+		expect((await request('/api/admin/posts/partial-update', 'GET', undefined, cookie)).status).toBe(404);
+	});
 	it('matches create, public detail, editable detail and list DTOs', async () => {
 		const cookie = await login();
 		const created = await request(

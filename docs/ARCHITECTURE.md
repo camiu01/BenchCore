@@ -9,6 +9,14 @@ Paths are relative to the repository root unless stated otherwise.
 Tests exercise service and transport behavior; they do not establish hosted
 deployment parity.
 
+Start with [Development](DEVELOPMENT.md) for environment setup,
+[Operations](OPERATIONS.md) for deployment/recovery and
+[API contract](API_CONTRACT.md) for compatibility rules.
+The API owns transactional first-admin provisioning and permanent installation
+state; frontend `/setup` only validates/forwards the form. Shared dependency
+wiring owns administrator-only diagnostics, with read-only storage probes
+behind `StorageProvider`. See [Onboarding](ONBOARDING.md) for boundaries.
+
 ## Overview
 
 A pnpm monorepo contains two independently built applications:

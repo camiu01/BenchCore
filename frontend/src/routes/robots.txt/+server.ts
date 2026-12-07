@@ -17,6 +17,7 @@ export const GET: RequestHandler = () => {
 		'/login',
 		'/logout',
 		'/register',
+		'/setup',
 		'/forgot-password',
 		'/reset-password',
 		'/language',

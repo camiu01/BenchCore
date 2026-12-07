@@ -18,6 +18,7 @@ Run from the repository root:
 pnpm --filter benchcore-api exec tsc --noEmit
 pnpm check
 pnpm test
+pnpm test:coverage
 pnpm lint
 pnpm format
 pnpm build
@@ -30,10 +31,22 @@ Use Node.js 24 and pnpm 10.15.0. CI should install with
 `pnpm install --frozen-lockfile` and run API/frontend typechecks, tests,
 frontend lint, formatting and production builds. Version metadata checks do not
 publish anything. For current evidence and open operator gates, see
-[0.9.0 preparation](RELEASE_0.9.0.md).
+[1.0.0 candidate](RELEASE_1.0.0.md).
 
 `pnpm check` covers both packages. The explicit API TypeScript command is
 useful for a focused check. Passing a build alone is not a substitute for all gates.
+
+### Coverage scope
+
+`pnpm test:coverage` enforces **85.01% statements and lines** in both packages.
+API includes every `src/**/*.ts`, including entrypoints. Critical frontend scope
+includes `src/**/*.ts` (server clients, actions, validation, localization and
+presentation helpers). It excludes declarations and only three DOM adapters:
+`graph-renderer.ts`, `graph-zoom.ts`, `linked-previews.ts`. Their graph/search/
+zoom/keyboard/preview behavior runs in Chromium instead. Svelte component DOM
+is not included in the unit percentage; this is not 85% coverage of the whole UI.
+Reports live under each package's ignored `coverage/` directory.
+CI runs the same thresholds, including files with no unit imports.
 
 ## Focused tests
 
@@ -63,7 +76,9 @@ After `pnpm build`, run both modes in a POSIX shell:
 
 ```sh
 E2E_TARGET=node pnpm test:e2e
+E2E_TARGET=node E2E_SETUP=1 pnpm --filter benchcore-frontend exec playwright test e2e/setup.spec.ts
 E2E_TARGET=serverless pnpm test:e2e
+E2E_TARGET=serverless E2E_SETUP=1 pnpm --filter benchcore-frontend exec playwright test e2e/setup.spec.ts
 ```
 
 In PowerShell, set `$env:E2E_TARGET = 'node'` or `'serverless'` before each
@@ -79,6 +94,18 @@ login/publishing/logout forms, anonymous draft masking, SSR Open Graph/Twitter
 metadata and XML parsing of RSS/sitemap in Chromium. Unit tests measure actual
 theme-token contrast and reject forbidden XML 1.0 characters.
 Failure traces are retained as CI artifacts.
+The isolated first-run mode supplies a synthetic private token and no existing
+administrator. It exercises invalid credentials, real creation, login and
+permanent closure. Graph journeys exercise shallow URL state, keyboard selection,
+redacted previews, search and zoom; newsletter landing forms verify browser Origin
+is retained while cross-origin referrers are suppressed.
+
+For native recovery run the opt-in drill in [Backup](BACKUP.md).
+For concurrent setup/rollback, supply a separate empty loopback `*_test` database
+as `BOOTSTRAP_TEST_DATABASE_URL` and run
+`pnpm --filter benchcore-api exec vitest run tests/bootstrap-postgres.test.ts`.
+The guard refuses populated targets. Normal unit runs skip these two
+explicitly configured integration tests.
 
 Automated checks are not a WCAG certification. Screen-reader usability, zoom,
 high-contrast OS modes, content-specific image alternatives, interactive error

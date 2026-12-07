@@ -9,6 +9,10 @@ All production entrypoints use `api/src/configured-services.ts` for repositories
 media, administrator TOTP, configured password recovery and optional newsletter
 mail. Construction performs no migrations, provisioning, uploads or email sends.
 Unit tests protect shared wiring; they do not prove hosted integrations.
+The latest local checks, including real isolated PostgreSQL recovery and
+first-admin concurrency, are recorded in [Preparing 1.0.0](RELEASE_1.0.0.md).
+Onboarding and administrator diagnostics use the same shared dependency wiring;
+neither introduces external telemetry or startup provisioning.
 
 | Capability                                 | Standalone API / unified Node                                               | Vercel Node Functions                                                 |
 | ------------------------------------------ | --------------------------------------------------------------------------- | --------------------------------------------------------------------- |

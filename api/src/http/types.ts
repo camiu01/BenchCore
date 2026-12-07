@@ -15,8 +15,11 @@ import type { PasswordResetDelivery } from '../auth/password-reset-delivery.js';
 import type { StorageProvider } from '../media/storage.js';
 import type { SecurityRepository } from '../db/security-repository.js';
 import type { NewsletterDeps } from '../newsletter/service.js';
+import type { Diagnostics } from '../diagnostics.js';
 
 export interface ApiDeps {
+	diagnostics?: () => Promise<Diagnostics>;
+	bootstrap?: { tokenHash: string };
 	newsletter?: NewsletterDeps;
 	users: UserRepository;
 	sessions: SessionRepository;

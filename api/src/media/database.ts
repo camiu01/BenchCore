@@ -13,6 +13,14 @@ import { mediaRecord, sanitizeKey, validateUpload, type StorageProvider } from '
  */
 export function createDatabaseStorage(repository: MediaBlobRepository): StorageProvider {
 	return {
+		...(repository.probe ? {
+			/** @brief Checks metadata access without inventory or bytes. @param signal Deadline. @return Completion. */
+			async probe(signal: AbortSignal) {
+				signal.throwIfAborted();
+				await repository.probe!();
+				signal.throwIfAborted();
+			}
+		} : {}),
 		/** @brief Reads metadata through the repository's lightweight projection. @param key Managed key. @return Metadata or null. */
 		async describe(key) {
 			if (!sanitizeKey(key)) return null;

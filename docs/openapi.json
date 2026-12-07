@@ -4,7 +4,7 @@
 	"x-brief": "Generated current HTTP contract. Edit api/scripts/openapi, then run pnpm api:spec.",
 	"info": {
 		"title": "BenchCore API",
-		"version": "0.8.0",
+		"version": "1.0.0-rc.1",
 		"license": {
 			"name": "AGPL-3.0-or-later",
 			"identifier": "AGPL-3.0-or-later"
@@ -76,6 +76,154 @@
 						"$ref": "#/components/responses/Error500"
 					}
 				}
+			}
+		},
+		"/api/setup": {
+			"get": {
+				"operationId": "getSetup",
+				"summary": "Check optional first-run setup",
+				"description": "Returns available only when an operator configured BOOTSTRAP_TOKEN_HASH and no setup claim or existing administrator exists. Otherwise masked 404. Does not expose account counts or storage credentials.",
+				"tags": [
+					"Authentication"
+				],
+				"security": [],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "Successful response.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SetupStatus"
+								}
+							}
+						}
+					},
+					"404": {
+						"$ref": "#/components/responses/Error404"
+					},
+					"405": {
+						"$ref": "#/components/responses/Error405"
+					},
+					"429": {
+						"$ref": "#/components/responses/Error429"
+					},
+					"500": {
+						"$ref": "#/components/responses/Error500"
+					}
+				}
+			},
+			"post": {
+				"operationId": "completeSetup",
+				"summary": "Claim the first administrator",
+				"description": "Requires the private 32-byte hexadecimal operator token in the JSON body, not the URL. Exact trusted Origin and credential quotas apply. Atomically creates one administrator, an audit event and a permanent installation marker. Invalid credential, disabled/consumed setup or identity collision returns masked 404. No automatic login. Storage settings remain operator-owned environment configuration.",
+				"tags": [
+					"Authentication"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"name": "Origin",
+						"in": "header",
+						"required": true,
+						"description": "Exact configured trusted origin (scheme, host and port); not the request-derived Host.",
+						"schema": {
+							"type": "string",
+							"format": "uri",
+							"example": "https://benchcore.example"
+						}
+					}
+				],
+				"responses": {
+					"201": {
+						"description": "Successful response.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/Ok"
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/Error400"
+					},
+					"403": {
+						"$ref": "#/components/responses/Error403"
+					},
+					"404": {
+						"$ref": "#/components/responses/Error404"
+					},
+					"405": {
+						"$ref": "#/components/responses/Error405"
+					},
+					"413": {
+						"$ref": "#/components/responses/Error413"
+					},
+					"429": {
+						"$ref": "#/components/responses/Error429"
+					},
+					"500": {
+						"$ref": "#/components/responses/Error500"
+					}
+				},
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/SetupInput"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/api/admin/diagnostics": {
+			"get": {
+				"operationId": "getDiagnostics",
+				"summary": "Read private operator diagnostics",
+				"description": "Administrator-only, private/no-store snapshot: database connectivity latency, storage read availability and process memory. Two-second cache/deadline, at most one outstanding probe per dependency per app instance. No inventory scans, image bytes, writes, credentials, exception text or external telemetry. Availability does not prove upload/write permissions, object integrity, SMTP or hosted multi-instance health.",
+				"tags": [
+					"Administration"
+				],
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "Successful response.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/Diagnostics"
+								}
+							}
+						}
+					},
+					"401": {
+						"$ref": "#/components/responses/Error401"
+					},
+					"403": {
+						"$ref": "#/components/responses/Error403"
+					},
+					"405": {
+						"$ref": "#/components/responses/Error405"
+					},
+					"429": {
+						"$ref": "#/components/responses/Error429"
+					},
+					"500": {
+						"$ref": "#/components/responses/Error500"
+					},
+					"503": {
+						"$ref": "#/components/responses/Error503"
+					}
+				},
+				"x-required-role": "admin"
 			}
 		},
 		"/api/auth/login": {
@@ -4130,6 +4278,134 @@
 			}
 		},
 		"schemas": {
+			"SetupInput": {
+				"type": "object",
+				"properties": {
+					"username": {
+						"type": "string",
+						"pattern": "^[a-z][a-z0-9_-]{2,31}$"
+					},
+					"email": {
+						"type": "string",
+						"maxLength": 254,
+						"format": "email",
+						"pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+					},
+					"name": {
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 200
+					},
+					"password": {
+						"type": "string",
+						"minLength": 8,
+						"maxLength": 200
+					},
+					"token": {
+						"type": "string",
+						"pattern": "^[a-f0-9]{64}$"
+					}
+				},
+				"required": [
+					"username",
+					"email",
+					"name",
+					"password",
+					"token"
+				],
+				"additionalProperties": false
+			},
+			"SetupStatus": {
+				"type": "object",
+				"required": [
+					"available"
+				],
+				"additionalProperties": false,
+				"properties": {
+					"available": {
+						"type": "boolean",
+						"const": true
+					}
+				}
+			},
+			"Diagnostics": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": [
+					"database",
+					"storage",
+					"memory"
+				],
+				"properties": {
+					"database": {
+						"type": "object",
+						"additionalProperties": false,
+						"required": [
+							"status",
+							"latencyMs"
+						],
+						"properties": {
+							"status": {
+								"type": "string",
+								"enum": [
+									"ok",
+									"unavailable",
+									"unsupported"
+								]
+							},
+							"latencyMs": {
+								"type": "integer",
+								"minimum": 0
+							}
+						}
+					},
+					"storage": {
+						"type": "object",
+						"additionalProperties": false,
+						"required": [
+							"status",
+							"latencyMs"
+						],
+						"properties": {
+							"status": {
+								"type": "string",
+								"enum": [
+									"ok",
+									"unavailable",
+									"unsupported"
+								]
+							},
+							"latencyMs": {
+								"type": "integer",
+								"minimum": 0
+							}
+						}
+					},
+					"memory": {
+						"type": "object",
+						"additionalProperties": false,
+						"required": [
+							"rssBytes",
+							"heapUsedBytes",
+							"heapTotalBytes"
+						],
+						"properties": {
+							"rssBytes": {
+								"type": "integer",
+								"minimum": 0
+							},
+							"heapUsedBytes": {
+								"type": "integer",
+								"minimum": 0
+							},
+							"heapTotalBytes": {
+								"type": "integer",
+								"minimum": 0
+							}
+						}
+					}
+				}
+			},
 			"Error": {
 				"type": "object",
 				"properties": {

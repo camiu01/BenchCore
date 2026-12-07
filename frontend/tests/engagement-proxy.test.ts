@@ -18,6 +18,38 @@ function event(path: string, request = new Request('http://localhost/api/example
 }
 
 describe('standalone engagement proxy', () => {
+	it('allows previews only as session-aware reads', async () => {
+		const fetcher = vi.fn().mockResolvedValue(Response.json({ slug: 'example' }));
+		vi.stubGlobal('fetch', fetcher);
+		const path = 'posts/example/preview';
+		expect(
+			(
+				await GET(
+					event(
+						path,
+						new Request(`http://localhost/api/${path}`, {
+							headers: { cookie: 'session=fixture' }
+						})
+					)
+				)
+			).status
+		).toBe(200);
+		expect(fetcher.mock.calls[0]?.[0]).toContain('/api/posts/example/preview');
+		expect(fetcher.mock.calls[0]?.[1].headers.get('cookie')).toBe('session=fixture');
+		expect(
+			(
+				await POST(
+					event(
+						path,
+						new Request(`http://localhost/api/${path}`, {
+							method: 'POST'
+						})
+					)
+				)
+			).status
+		).toBe(404);
+		expect(fetcher).toHaveBeenCalledOnce();
+	});
 	it('preserves the comment pagination query', async () => {
 		const fetcher = vi.fn().mockResolvedValue(Response.json({ items: [], hasMore: false }));
 		vi.stubGlobal('fetch', fetcher);

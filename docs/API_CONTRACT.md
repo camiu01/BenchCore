@@ -5,7 +5,7 @@
 [← README](../README.md) · [Docs index](README.md)
 
 The checked-in [OpenAPI 3.1 JSON](openapi.json) describes the current
-unversioned HTTP API. Its version follows `api/package.json`, currently 0.8.0.
+unversioned HTTP API. Its version follows `api/package.json`, currently 1.0.0-rc.1.
 The contract is an integration artifact, not a declaration that 1.0.0 or API v1
 has shipped.
 
@@ -67,12 +67,34 @@ hosted Vercel, PostgreSQL, R2, SMTP or multi-instance behavior.
 
 ## Compatibility review before API v1
 
+### Prospective stable policy
+
+Stable 1.x will retain existing `/api/*` paths. Compatible additions and fixes
+use minor/patch versions; removal, required-input changes, narrowed accepted
+values, changed response types/error identifiers or authorization semantics
+require a major release and explicit migration notes. Do not silently repurpose
+paths. A future side-by-side `/api/v2` is a major-release design decision, not a
+reason to break existing callers now. Prerelease candidates can still change
+with documented migration notes; stable approval remains open.
+
+Preserve the current partial-field `PUT`: omitted fields retain stored values;
+explicit `null` clears only fields whose validator permits it. Public detail
+uses slug; mutations/admin detail use UUID. Preserve pagination bounds,
+cookie/session checks, exact Origin, masked unpublished 404s, locked-preview
+redaction and optional-service failures. New routes are additive, not aliases
+for an invented v1 surface.
+
+Local regression inventory checks every registered operation, unauthenticated
+administrator access and missing-Origin mutations. Sample wire cases exercise
+partial PUT, explicit-null clearing and UUID/slug distinctions. These checks do
+not constitute exhaustive semantic approval of every hosted operation.
+
 Keep the freeze gate open until the following are reviewed and recorded:
 
 1. Approve input/output shapes, stable error identifiers, pagination, auth,
    Origin requirements and the partial-field PUT convention.
-2. Decide how future breaking changes are versioned; current paths stay
-   `/api/*` until that decision is implemented and tested.
+2. Approve the prospective policy above for stable release; current paths stay
+   `/api/*` and no prefix migration is required for this candidate.
 3. Exercise supported Node and hosted Vercel integrations, including cookies,
    optional-service 503 behavior and the UUID/slug distinction.
 4. Add regression cases for identified compatibility risks and document any

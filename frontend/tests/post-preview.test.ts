@@ -30,6 +30,7 @@ describe('linked previews', () => {
 			credentials: 'same-origin',
 			redirect: 'error'
 		});
+		expect(fetcher.mock.calls[0]?.[0]).toBe('/api/posts/target/preview');
 		expect(await loadPostPreview('../private', signal, fetcher)).toBeNull();
 		expect(fetcher).toHaveBeenCalledOnce();
 		fetcher.mockResolvedValue(Response.json({ ...preview, slug: 'different' }));

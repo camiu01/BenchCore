@@ -61,6 +61,8 @@ export interface StoredMedia {
  * @brief Pluggable media backend contract.
  */
 export interface StorageProvider {
+	/** @brief Performs one bounded read-only availability check without inventory or image bytes. @param signal Deadline. @return Completion or rejection. */
+	probe?(signal: AbortSignal): Promise<void>;
 	/** @brief Reads one record without downloading image bytes. @param key Managed key. @return Validated metadata or null. */
 	describe?(key: string): Promise<StoredMedia | null>;
 	/** @brief Optional browser-direct upload support without server body buffering. */
@@ -115,6 +117,13 @@ export function sanitizeKey(raw: string): string | null {
 
 /** @brief Local media provider with validated JSON sidecars. */
 class LocalStorage implements StorageProvider {
+	/** @brief Checks the configured directory without creating files or scanning its contents. @param signal Deadline. @return Completion. */
+	async probe(signal: AbortSignal): Promise<void> {
+		signal.throwIfAborted();
+		const directory = await stat(this.dir);
+		signal.throwIfAborted();
+		if (!directory.isDirectory()) { throw new Error('Storage unavailable'); }
+	}
 	/** @brief Reads a validated sidecar and verifies the stored byte length. @param key Managed key. @return Metadata or null. */
 	async describe(key: string): Promise<StoredMedia | null> {
 		if (!sanitizeKey(key)) return null;

@@ -14,6 +14,8 @@ import { mediaBlobs } from './schema.js';
  */
 export function createDrizzleMedia(db: AppDb): MediaBlobRepository {
 	return {
+		/** @brief Verifies schema access without loading media rows. @return Completion. */
+		async probe() { await db.select({ key: mediaBlobs.key }).from(mediaBlobs).limit(0); },
 		/** @brief Finds one record without its binary payload. @param storageKey Managed key. @return Metadata or null. */
 		async describe(storageKey) {
 			const { key, filename, mime, sizeBytes } = mediaBlobs;

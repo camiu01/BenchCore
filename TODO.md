@@ -3,7 +3,7 @@
 
 # TODO
 
-> Last reviewed: 2026-11-23
+> Last reviewed: 2026-12-07
 
 BenchCore roadmap. Open items carry their target version in parentheses.
 Release history lives in [CHANGELOG.md](CHANGELOG.md); setup and structure in [README.md](README.md).
@@ -16,16 +16,15 @@ A completed contract is not itself a production-readiness or API-freeze claim.
 
 - [ ] **Compatibility review** — review and approve compatibility for every operation, including partial
   PUT updates, stable errors, null/omission semantics and UUID/slug lookups. (1.0.0)
-- [ ] **Versioning policy** — decide and document the breaking-change/versioning policy. Do not add
-  `/api/v1` or promise a freeze merely because the artifact exists. (1.0.0)
 - [ ] **Live integration gaps** — close live Node/Vercel integration gaps and add contract regressions for
   identified risks before declaring API v1 stable. (1.0.0)
-- [ ] **Generic public health responses** — keep public liveness/readiness responses generic and credential-free. (1.0.0)
-- [ ] **Operator diagnostics** — define administrator/operator-only dependency latency, storage
-  availability and memory diagnostics with bounded probe costs. (1.0.0)
-- [ ] **No telemetry without a decision** — no external telemetry or analytics without a separate scope/privacy
-  decision; test unavailable dependencies and avoid leaking infrastructure. (1.0.0)
 - [ ] **Public API tokens** — Blocked: deferred, do not implement yet.
+- [x] **Versioning policy** — document a prospective major/minor/patch policy preserving `/api/*`,
+  partial PUT and null/omission semantics; stable approval remains separate.
+- [x] **Generic health and private diagnostics** — retain generic public probes; add administrator-only
+  read-availability/latency and memory snapshots with coalescing, caching and bounded outstanding work.
+- [x] **No telemetry** — no external telemetry; unavailable dependencies return allowlisted statuses,
+  never paths, credentials or provider exceptions.
 - [x] Generate a complete OpenAPI 3.1 baseline for the existing router,
   with cookie sessions, required Origin, roles, pagination, request/response
   shapes, errors and optional-service behavior: [OpenAPI JSON](docs/openapi.json).
@@ -37,7 +36,7 @@ A completed contract is not itself a production-readiness or API-freeze claim.
 
 ## Deployment and runtime parity
 
-See [0.9.0 preparation and completion gates](docs/RELEASE_0.9.0.md) and [Runtime parity](docs/RUNTIME_PARITY.md).
+See [current candidate and completion gates](docs/RELEASE_1.0.0.md) and [Runtime parity](docs/RUNTIME_PARITY.md).
 
 - [ ] **Hosted cold/warm starts** — Needs hosting: measure hosted cold/warm starts and provider pooling under concurrent instances. (0.9.0)
 - [ ] **Vercel frontend E2E** — Needs hosting: verify the actual Vercel frontend, service bindings and hosted runtime E2E. Both services target Node.js 24, not Edge. (0.9.0)
@@ -52,26 +51,25 @@ See [0.9.0 preparation and completion gates](docs/RELEASE_0.9.0.md) and [Runtime
 
 ## Accounts and onboarding
 
-- [ ] **One-time bootstrap credential** — define an operator-owned one-time bootstrap credential and atomic
-  first-admin claim; never expose an unauthenticated public setup race. (1.0.0)
-- [ ] **First administrator setup** — create the primary administrator without logging secrets, protect
-  storage configuration and permanently disable setup after completion. (1.0.0)
-- [ ] **Setup edge cases** — test simultaneous setup, retries/failures and already-configured
-  installations; keep the existing private-stdin CLI recovery path. (1.0.0)
 - [ ] **Multiple authors UI** — Blocked: deferred, do not implement yet (schema already supports `author_id`).
+- [x] **One-time setup** — optional operator-owned SHA-256 token digest, transactional first-admin
+  creation/marker/audit and permanent closure; storage settings stay private environment configuration.
+- [x] **Setup edge cases** — unit/browser forms and real PostgreSQL concurrency, collision retry,
+  audit rollback and closure after administrator deletion; private-stdin recovery remains available.
 
 ## Tests and release
 
-- [ ] **Coverage target** — measure and exceed 85% for backend unit tests and
-  critical frontend code, with explicit include/exclude rules and enforceable
-  thresholds. Preserve behavior-focused tests; counts are not coverage. (1.0.0)
-- [ ] **Release-candidate evidence** — record final unit, contract, type, lint, format, build, browser,
-  packaging, PostgreSQL and hosted-check evidence for the same candidate. (1.0.0)
 - [ ] **Close remaining gates** — close or explicitly approve every remaining gate above; publish
   known limits, support targets, upgrade and recovery instructions. (1.0.0)
-- [ ] **Version alignment** — align workspace versions/changelog only when ready, validate release
-  metadata and prepare the artifact. Tagging, push and hosted release remain
-  separately authorized actions. (1.0.0)
+- [ ] **Stable version approval** — after closing or explicitly changing the remaining gates,
+  align stable metadata and revalidate the exact artifact; publication needs separate authorization. (1.0.0)
+- [x] **Local candidate evidence** — record unit, contract, type, lint, format, Node/Vercel build,
+  browser, packaging and real isolated PostgreSQL results in [Preparing 1.0.0](docs/RELEASE_1.0.0.md);
+  hosted/manual checks remain explicitly unverified.
+- [x] **Candidate alignment** — all workspace versions/changelog aligned at 1.0.0-rc.1,
+  release metadata and Node artifact verified locally. No tag, push or release.
+- [x] **Coverage target** — enforce 85.01% statement/line thresholds for all API TypeScript and documented
+  critical frontend TypeScript. Excluded DOM adapters have browser journeys; no whole-UI coverage claim.
 - [x] Verify dynamic Open Graph and Twitter Cards through SSR for posts and tags, including article dates, optional covers and paginated tag canonicals.
 - [x] Automatically parse and validate `rss.xml` and `sitemap.xml`, with safe XML 1.0 text and current last-modified dates.
 
@@ -79,19 +77,23 @@ See [0.9.0 preparation and completion gates](docs/RELEASE_0.9.0.md) and [Runtime
 
 See [private recovery instructions](docs/BACKUP.md).
 
-- [ ] **Real PostgreSQL recovery drill** — Blocked: run the opt-in drill against three empty loopback test databases and verify isolated application behavior. Native clients are not available on this host. (0.9.0)
-- [ ] **Complete backup/restore CLI** — prove recovery into isolated empty state, with explicit overwrite behavior,
-  safe archive/path validation and separately protected recovery secrets. (1.0.0)
+- [ ] **Host recovery rehearsal** — Needs hosting: repeat recovery and application cutover with the actual
+  host backup/configuration and separately protected keys; hosted R2 recovery is not locally established. (1.0.0)
+- [x] **Real PostgreSQL recovery drill** — explicitly authorized temporary PostgreSQL 17 fixture,
+  native dump/restore into empty local/database storage targets, all table snapshots and images verified.
+- [x] **Complete backup/restore CLI** — verified empty-target recovery, archive/path/integrity and
+  no-overwrite guards, original media keys and separate secret-recovery instructions.
 - [x] Implement full native PostgreSQL/custom-dump and checksummed managed-image export, verification and empty-target-only restore with original keys.
 - [x] Add isolated integrity/overwrite/R2 protocol regressions, artifact CLI/guide packaging and private recovery instructions.
 
 ## Documentation
 
-- [ ] **Consolidate guides** — consolidate the guides in `docs/`, including `ARCHITECTURE.md`, `DEVELOPMENT.md` and `OPERATIONS.md`. (1.0.0)
-- [ ] **Supported deployment path** — verify the supported Node 24 bundle deployment and upgrade path
-  end-to-end, including migrations, rollback limits, recovery and Vercel
+- [ ] **Host upgrade path** — Needs hosting: rehearse the Node 24 host upgrade
+  end-to-end with its own backup, configuration, rollback limits, recovery and Vercel
   differences. Docker/Compose was removed and is not a supported target;
   reintroducing it requires a separate explicit scope decision. (1.0.0)
+- [x] **Consolidate guides** — current Node/Vercel reading paths, onboarding, diagnostics, prospective
+  API policy and candidate evidence; old release records remain explicitly historical.
 - [x] Document editable CSS tokens, shared components and customization.
 
 ## Accessibility and themes
@@ -103,7 +105,8 @@ See [private recovery instructions](docs/BACKUP.md).
 
 ## Newsletter and categories
 
-- [ ] **SMTP activation** — Needs hosting: real SMTP verification and operator activation remain pending; offline migration `0008` generated, not applied. See [delivery guide](docs/NEWSLETTER.md).
+- [ ] **SMTP activation** — Needs hosting: real SMTP verification and operator activation remain pending;
+  migration `0008` passed on isolated PostgreSQL, not the configured application database. See [delivery guide](docs/NEWSLETTER.md).
 - [x] Optional main post category, independent of tags, with editor assignment,
   admin rename/clear confirmation and shareable public archive filters.
 - [x] Explicit unchecked newsletter consent, expiring single-use email confirmation,
@@ -129,7 +132,18 @@ See [private recovery instructions](docs/BACKUP.md).
 | 0.7.0        | Social graph, links and knowledge navigation     | Shipped                                          |
 | 0.8.0        | Engagement, moderation and auth hardening        | Prepared locally                                 |
 | 0.9.0        | Stabilization, performance and deployment parity | In progress                                      |
-| 1.0.0        | Production readiness and developer experience    | In progress; OpenAPI implemented, freeze pending |
+| 1.0.0        | Production readiness and developer experience    | Local rc.1 prepared; hosted/manual/API approval gates open |
+
+### Current validation (1.0.0-rc.1)
+
+368 API + 340 frontend unit tests pass; statement/line coverage is 85.45%/90.22%
+for all API TypeScript and 86.66%/87.68% for documented critical frontend source.
+218 browser checks cover both local transports and first-run setup.
+Type/lint/format, OpenAPI, Node/Vercel builds, production API packaging and the
+real PostgreSQL-backed Node bundle smoke pass. Native PostgreSQL recovery and
+transactional setup concurrency/rollback passed separately on disposable targets.
+See [candidate evidence and remaining gates](docs/RELEASE_1.0.0.md).
+The following anchors are historical, not the current check status.
 
 ### Validation anchor (0.8.0)
 

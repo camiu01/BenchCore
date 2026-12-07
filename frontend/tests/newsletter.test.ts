@@ -64,6 +64,6 @@ describe('newsletter consent UI', () => {
 		expect(fetcher).not.toHaveBeenCalled();
 		const response = secureResponse(new Response(''), { url, request: new Request(url) });
 		expect(response.headers.get('cache-control')).toBe('no-store');
-		expect(response.headers.get('referrer-policy')).toBe('no-referrer');
+		expect(response.headers.get('referrer-policy')).toBe('same-origin');
 	});
 });

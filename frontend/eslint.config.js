@@ -41,7 +41,8 @@ export default [
 			'build/',
 			'.pnpm-store/',
 			'test-results/',
-			'playwright-report/'
+			'playwright-report/',
+			'coverage/'
 		]
 	}
 ];

@@ -10,6 +10,8 @@ import { mediaPaths, mediaSchemas } from './media.js';
 import { publishingPaths, publishingSchemas } from './publishing.js';
 import { responseSchemas } from './schemas.js';
 import { errorResponses, operation, type Paths } from './helpers.js';
+import { setupPaths, setupSchemas } from './setup.js';
+import { diagnosticPaths, diagnosticSchemas } from './diagnostics.js';
 
 const manifest: { version: string } = JSON.parse(
 	readFileSync(new URL('../../package.json', import.meta.url), 'utf8')
@@ -25,6 +27,8 @@ const paths: Paths = {
 				'Standalone API reports status/service/license without probing dependencies. Unified runtime intercepts this path and returns status only; /health/live and /health/ready are deployment-layer probes, not standalone API routes.'
 		})
 	},
+	...setupPaths,
+	...diagnosticPaths,
 	...authPaths,
 	...postPaths,
 	...mediaPaths,
@@ -74,6 +78,8 @@ export const openapi = {
 			}
 		},
 		schemas: {
+			...setupSchemas,
+			...diagnosticSchemas,
 			...responseSchemas,
 			...authSchemas,
 			...postSchemas,

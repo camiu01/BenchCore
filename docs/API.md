@@ -13,8 +13,8 @@ The machine-readable [OpenAPI 3.1 contract](openapi.json) covers every registere
 API operation, including administrator routes. Generate it with `pnpm api:spec`
 and validate it with `pnpm api:spec:check`. [Contract maintenance](API_CONTRACT.md)
 explains ownership, checks and the remaining API v1 freeze gates. The artifact
-describes the current 0.8.0 implementation; it does not add `/api/v1`, a hosted
-Swagger UI or new runtime endpoints.
+describes the current 1.0.0-rc.1 implementation; it does not add `/api/v1` or a hosted
+Swagger UI.
 
 ## Base URLs and conventions
 
@@ -34,8 +34,8 @@ admin reads and writes require an administrator's opaque session cookie.
 authenticated reader. Reader-only published responses are redacted for guests
 rather than returning the unpublished-post 404.
 
-Password recovery and newsletter dependencies are wired in standalone API and
-Vercel entrypoints, but not in the unified `pnpm start` runtime. Newsletter
+Password recovery and newsletter dependencies share wiring across standalone API,
+unified `pnpm start` and Vercel entrypoints. Newsletter
 mutations return 503 when their required dependencies are unavailable.
 
 **Path distinction:** public detail is addressed by **slug**; update/delete
@@ -47,6 +47,8 @@ not accept a slug for mutation even though the public route shares the prefix.
 | Method | Path | Authentication | Result |
 |---|---|---|---|
 | GET | `/health` | Public | Service status (`{ status, service, license }`) |
+| GET | `/api/setup` | Enabled eligible installation | Availability only; otherwise masked 404 |
+| POST | `/api/setup` | Private operator token + trusted Origin | Atomic first administrator, permanent closure, no session |
 | POST | `/api/auth/login` | Credentials + trusted Origin | User and session cookie |
 | POST | `/api/auth/register` | Trusted Origin, no session | Create a reader; no automatic login |
 | POST | `/api/auth/password` | Session + current password + trusted Origin | Rotate own password, revoke all sessions |
@@ -72,6 +74,7 @@ not accept a slug for mutation even though the public route shares the prefix.
 | GET | `/api/admin/posts/suggestions` | Administrator session | Up to 200 recently updated identifiers, titles, slugs and tags |
 | POST | `/api/admin/posts/delete` | Administrator + trusted Origin | Confirmed selected deletion with atomic audit |
 | GET | `/api/admin/audit` | Administrator session | Identifier-only security history, 50 per page |
+| GET | `/api/admin/diagnostics` | Administrator session | Bounded read-availability statuses, latency and memory; no-store |
 | GET | `/api/admin/posts/:id` | Administrator session | Editable post, including Markdown |
 | GET | `/api/admin/tags` | Administrator session | Full tag registry, including draft-only names |
 | PATCH | `/api/admin/tags/:id` | Administrator + trusted Origin | Change a tag HEX color |
@@ -106,6 +109,10 @@ not accept a slug for mutation even though the public route shares the prefix.
 
 There is no promised revision API or media-list HTTP route. A provider's
 internal `list()` method is not an endpoint.
+
+See [Onboarding and diagnostics](ONBOARDING.md) for private credential handling,
+permanent closure and the limits of dependency probes. Diagnostics are not a
+write-readiness, integrity or backup verdict.
 
 ## Published archive filters and previews
 

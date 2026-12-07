@@ -18,8 +18,8 @@ export function secureResponse(
 	response.headers.set('x-frame-options', 'DENY');
 	response.headers.set(
 		'referrer-policy',
-		event.url.pathname.startsWith('/newsletter/')
-			? 'no-referrer'
+		event.url.pathname.startsWith('/newsletter/') || event.url.pathname === '/setup'
+			? 'same-origin'
 			: 'strict-origin-when-cross-origin'
 	);
 	response.headers.set('permissions-policy', 'camera=(), microphone=(), geolocation=()');
@@ -37,6 +37,7 @@ export function secureResponse(
 		path === '/account' ||
 		path.startsWith('/account/') ||
 		path === '/register' ||
+		path === '/setup' ||
 		path === '/forgot-password' ||
 		path === '/reset-password' ||
 		path === '/newsletter' ||

@@ -44,13 +44,15 @@ function guardDatabase() {
  * @return {Promise<void>} Completion.
  */
 async function checkBundle() {
-	const allowed = new Set(['api', 'frontend', 'runtime', 'package.json', 'README.md', 'BACKUP.md', 'LICENSE', 'CHANGELOG.md', '.env.production.example']);
+	const allowed = new Set(['api', 'frontend', 'runtime', 'package.json', 'README.md', 'BACKUP.md', 'ONBOARDING.md', 'LICENSE', 'NOTICE', 'CHANGELOG.md', '.env.production.example']);
 	for (const entry of await readdir(app)) { assert(allowed.has(entry), 'Unexpected bundle entry'); }
 	const manifest = JSON.parse(await readFile(join(app, 'package.json'), 'utf8'));
 	assert(!manifest.dependencies && !manifest.devDependencies);
 	assert.equal(manifest.scripts.start, 'node --env-file-if-exists=.env runtime/server.mjs');
 	assert.equal(manifest.scripts.backup, 'node --env-file-if-exists=.env api/dist/cli/backup.js');
 	assert((await readFile(join(app, 'BACKUP.md'), 'utf8')).includes('RESTORE_DATABASE_URL'));
+	assert.equal(await readFile(join(app, 'NOTICE'), 'utf8'), await readFile(join(root, 'NOTICE'), 'utf8'));
+	assert((await readFile(join(app, 'ONBOARDING.md'), 'utf8')).includes('BOOTSTRAP_TOKEN_HASH'));
 	cli('api/dist/cli/backup.js', ['--help']);
 	for (const name of ['api', 'frontend']) {
 		const entries = await readdir(join(app, name));
@@ -111,6 +113,14 @@ async function scenarios(base, admin, password) {
 	const adminLogin = await request('/api/auth/login', 'POST', { username: admin, password });
 	const adminCookie = adminLogin.headers.getSetCookie()[0]?.split(';')[0];
 	assert(adminCookie);
+	assert.equal((await fetch(base + '/api/setup')).status, 404);
+	const diagnostics = await request('/api/admin/diagnostics', 'GET', undefined, adminCookie);
+	assert.equal(diagnostics.status, 200);
+	assert.equal(diagnostics.headers.get('cache-control'), 'no-store');
+	const snapshot = await diagnostics.json();
+	assert.equal(snapshot.database.status, 'ok');
+	assert.equal(snapshot.storage.status, 'ok');
+	assert(snapshot.memory.rssBytes > 0);
 	await knowledgeScenarios(base, adminCookie);
 	const users = await request('/api/admin/users', 'GET', undefined, adminCookie);
 	assert.equal(users.status, 200);

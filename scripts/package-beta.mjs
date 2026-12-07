@@ -53,11 +53,12 @@ async function assemble(bundle, temporary, destination) {
 	for (const name of ['server', 'settings', 'router', 'bridge']) {
 		await cp(join(root, 'runtime', `${name}.mjs`), join(bundle, 'runtime', `${name}.mjs`));
 	}
-	for (const relative of ['frontend/runtime.mjs', '.env.production.example', 'LICENSE', 'CHANGELOG.md']) {
+	for (const relative of ['frontend/runtime.mjs', '.env.production.example', 'LICENSE', 'NOTICE', 'CHANGELOG.md']) {
 		await cp(join(root, relative), join(bundle, relative));
 	}
 	await cp(join(root, 'docs', 'BETA_DEPLOYMENT.md'), join(bundle, 'README.md'));
 	await cp(join(root, 'docs', 'BACKUP.md'), join(bundle, 'BACKUP.md'));
+	await cp(join(root, 'docs', 'ONBOARDING.md'), join(bundle, 'ONBOARDING.md'));
 }
 
 /**

@@ -48,6 +48,12 @@ export const users = pgTable('users', {
 	createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow()
 }, (t) => [uniqueIndex('users_email_normalized_idx').on(sql`lower(${t.email})`)]);
 
+/** @brief Durable one-time installation marker; absence alone never authorizes setup. */
+export const installationState = pgTable('installation_state', {
+	id: text('id').primaryKey(),
+	completedAt: timestamp('completed_at', { withTimezone: true }).notNull().defaultNow()
+});
+
 /**
  * @brief Blog posts. PostgreSQL is the runtime source of truth.
  */

@@ -21,6 +21,10 @@ import type { AdminPageQuery, AdminPostPage } from './admin-page.js';
  * @brief User persistence contract.
  */
 export interface UserRepository {
+	/** @brief Checks whether setup has never completed and no administrator exists. @return Whether first setup remains possible. */
+	canBootstrap(): Promise<boolean>;
+	/** @brief Atomically provisions the first administrator and permanently consumes setup. @param input Validated administrator fields. @return Whether claimed. */
+	bootstrap(input: UserCreate): Promise<boolean>;
 	/**
 	 * @brief Finds a user by a case-insensitive username.
 	 * @param username The login username.

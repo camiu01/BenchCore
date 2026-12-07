@@ -1,6 +1,6 @@
 {
 	"name": "benchcore",
-	"version": "0.8.0",
+	"version": "1.0.0-rc.1",
 	"private": true,
 	"license": "AGPL-3.0-or-later",
 	"author": "Camiu (https://github.com/camiu01)",
@@ -26,6 +26,7 @@
 		"release:check": "node scripts/check-release.mjs",
 		"check:runtime": "pnpm --filter benchcore-api exec tsc -p ../runtime/tsconfig.json",
 		"test": "pnpm -r test",
+		"test:coverage": "pnpm -r test:coverage",
 		"api:spec": "pnpm --filter benchcore-api api:spec",
 		"api:spec:check": "pnpm --filter benchcore-api api:spec:check",
 		"test:beta": "node scripts/test-beta.mjs",

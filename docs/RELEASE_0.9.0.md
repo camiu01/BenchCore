@@ -5,7 +5,11 @@
 
 [← README](../README.md) · [Docs index](README.md)
 
-Version 0.9.0 is **in progress**, not release-ready. Workspace metadata remains
+This is a historical checkpoint, superseded by [Preparing 1.0.0](RELEASE_1.0.0.md).
+In particular, isolated PostgreSQL recovery and first-admin concurrency have
+since passed with explicit operator authorization. Hosted/manual gates remain.
+
+At this checkpoint, version 0.9.0 was **in progress**. Workspace metadata remained
 at 0.8.0. This document records local evidence, not a hosted deployment result.
 The source of truth for milestone scope is [TODO.md](../TODO.md).
 

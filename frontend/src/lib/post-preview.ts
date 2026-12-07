@@ -27,7 +27,7 @@ export async function loadPostPreview(
 ): Promise<PostPreview | null> {
 	if (!previewSchema.shape.slug.safeParse(slug).success) return null;
 	try {
-		const response = await fetcher(`/api/previews/${encodeURIComponent(slug)}`, {
+		const response = await fetcher(`/api/posts/${encodeURIComponent(slug)}/preview`, {
 			credentials: 'same-origin',
 			cache: 'no-store',
 			redirect: 'error',

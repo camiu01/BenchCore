@@ -3,7 +3,7 @@
  * @brief Disposable loopback-only production UI fixture with memory persistence and no external services.
  */
 import { createServer } from 'node:http';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -27,7 +27,9 @@ const events = [];
 const tags = createMemoryTags(links), likes = createMemoryLikes(), users = createMemoryUsers(events);
 const posts = createMemoryPosts(tags, links, likes);
 const directory = await mkdtemp(join(tmpdir(), 'benchcore-browser-'));
+const setupMode = process.env['E2E_SETUP'] === '1';
 const deps = {
+	...(setupMode ? { bootstrap: { tokenHash: createHash('sha256').update('a'.repeat(64)).digest('hex') } } : {}),
 	tags, likes, users, posts, sessions: createMemorySessions(users), comments: createMemoryComments(),
 	security: createMemorySecurity(users, posts, events), media: createLocalStorage(directory),
 	newsletter: { repository: createMemoryNewsletter() },
@@ -35,9 +37,11 @@ const deps = {
 	rateLimit: { requests: 100_000, loginRequests: 1000, windowMs: 60_000 }
 };
 const adminId = randomUUID();
-await users.create({ id: adminId, username: 'fixture-admin', email: 'admin@fixture.invalid',
-	name: 'Fixture administrator', role: 'admin', passwordHash: await hashPassword('fixture-browser-password') });
-await deps.security.record({ action: 'user.created', actorId: adminId, targetId: adminId });
+if (!setupMode) {
+	await users.create({ id: adminId, username: 'fixture-admin', email: 'admin@fixture.invalid',
+		name: 'Fixture administrator', role: 'admin', passwordHash: await hashPassword('fixture-browser-password') });
+	await deps.security.record({ action: 'user.created', actorId: adminId, targetId: adminId });
+}
 await createPost(deps, { title: 'Accessible engineering', slug: 'accessible-engineering', status: 'published',
 	category: 'Research', tags: ['Engineering & circuits'], description: 'Circuits < signals & safe XML.',
 	contentMarkdown: '## First section\n\nReadable public content.\n\n## Second section\n\nSee [[accessible-engineering]].' });

@@ -5,6 +5,8 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import type { ApiDeps, ApiHandler } from './http/types.js';
 import { sendJson } from './http/response.js';
+import { handleBootstrap } from './http/bootstrap.js';
+import { handleDiagnostics } from './http/diagnostics.js';
 import { createSecurityGuard, securityHeaders } from './http/security.js';
 import { handleGlobalLogout, handleLogin, handleLogout, handleMe } from './http/auth.js';
 import { handleFactorDisable, handleFactorEnable, handleFactorEnrollment, handleFactorStatus } from './http/factors.js';
@@ -45,6 +47,8 @@ export interface HealthPayload {
 export const DEFAULT_PORT = 5181;
 
 const routes: { path: RegExp; handlers: Record<string, ApiHandler> }[] = [
+	{ path: /^\/api\/admin\/diagnostics$/, handlers: { GET: handleDiagnostics } },
+	{ path: /^\/api\/setup$/, handlers: { GET: handleBootstrap, POST: handleBootstrap } },
 	{ path: /^\/api\/newsletter$/, handlers: { GET: handleNewsletterStatus } },
 	{ path: /^\/api\/newsletter\/(?:subscribe|confirm|unsubscribe)$/, handlers: { POST: handleNewsletterConsent } },
 	{ path: /^\/api\/admin\/newsletter$/, handlers: { GET: handleNewsletterAdmin, POST: handleNewsletterAdmin } },

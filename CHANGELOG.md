@@ -6,22 +6,33 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 
 Changes follow [Conventional Commits](https://www.conventionalcommits.org/).
-Version 0.8.0 is prepared locally. No tag, hosted release or deployment is created.
+Version 1.0.0-rc.1 is prepared locally. No tag, hosted release or deployment is created.
 
 ## [Unreleased]
 
-0.9.0 in progress.
+## [1.0.0-rc.1] - 2026-12-07
 
 ### Added
 
+- Optional operator-token `/setup` and transactional first-administrator claim,
+  permanent installation marker and audit, with migration `0009`.
+- Administrator-only coalesced dependency latency/read-availability and process
+  memory diagnostics, with two-second deadlines and no telemetry.
+- Enforced unit statement/line coverage above 85% for API and documented critical
+  frontend TypeScript; explicit browser journeys cover excluded DOM adapters.
+- Real PostgreSQL 17 recovery and concurrent setup/rollback verification on
+  isolated empty targets, plus onboarding and candidate/upgrade guidance.
+- Numbered release-candidate metadata validation; rc tags require the same
+  prerelease approval gate as beta tags. No tag is created.
 - **Runtime and regression checks:** Add local Node HTTP/Fetch API parity tests and a Chromium CI matrix with
   disposable memory repositories. Both browser modes use the Node frontend;
   hosted Vercel routing, scaling and cold starts remain unverified.
 - **Backup and recovery:** Add private offline `backup export|verify|restore` commands for a complete
   native PostgreSQL dump and a checksummed managed-image archive.
 - **Backup and recovery:** Add isolated archive/R2 protocol regressions and an opt-in, loopback-only
-  PostgreSQL recovery drill. Actual PostgreSQL and hosted R2 recovery remain
-  unverified; the drill is skipped without three explicit empty test databases.
+  PostgreSQL recovery drill. Native local/database recovery now passes on
+  isolated PostgreSQL 17; hosted R2 remains unverified. The drill skips without
+  three explicit empty test databases.
 - **API contract and 1.0.0 preparation:** Add an offline-generated OpenAPI 3.1 artifact for all existing API operations,
   reusing Zod input validators and documenting cookie roles, exact Origin,
   pagination, redaction, media and optional delivery behavior.
@@ -54,12 +65,23 @@ Version 0.8.0 is prepared locally. No tag, hosted release or deployment is creat
 - **Discovery and release status:** Validate RSS/sitemap XML and safe Unicode, use current sitemap modification
   dates, and test SSR Open Graph/Twitter metadata and paginated tag canonicals.
 - **Discovery and release status:** Record verified local results and remaining release gates in
-  `docs/RELEASE_0.9.0.md`. No version bump, migration or release is included.
-  Real backup recovery drills and manual/hosted checks remain pending.
+  `docs/RELEASE_0.9.0.md` and the newer `docs/RELEASE_1.0.0.md`.
+  Manual/hosted checks remain pending.
 - **API contract and 1.0.0 preparation:** Validate structure, local references, deterministic regeneration, router
   coverage and selected wire responses in the normal test suite.
-- **API contract and 1.0.0 preparation:** Update the 1.0.0 roadmap without claiming an API v1 freeze, version bump,
+- **API contract and 1.0.0 preparation:** Update the 1.0.0 roadmap and prospective stable compatibility policy without claiming an API v1 freeze,
   hosted validation, deployment or release.
+- Preserve `NOTICE` and include onboarding/recovery guides in the allowlisted bundle.
+
+### Fixed
+
+- Preserve the literal setup token HTML pattern through Svelte compilation.
+- Retain same-origin form Origin on setup/newsletter pages while suppressing
+  cross-origin token referrers; keep exact-Origin CSRF checks unchanged.
+- Route linked previews through the existing API endpoint on Node/Vercel and
+  standalone development; read SvelteKit 3 shallow URL state for graph controls.
+- Support the pinned native Unix pnpm launcher in Vercel builds and packaging,
+  without interpreting the executable as JavaScript or invoking a shell.
 
 ## [0.8.0] - 2026-10-12
 

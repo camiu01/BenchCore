@@ -116,6 +116,7 @@ async function seedNewsletter(
 
 /** @brief Populates every application table, including inactive groundwork and security state. @param db Empty migrated test database. @return Completion. */
 export async function seedRecoveryFixture(db: AppDb): Promise<void> {
+	await db.insert(tables.installationState).values({ id: 'bootstrap' });
 	const ids = {
 		userId: randomUUID(),
 		postId: randomUUID(),

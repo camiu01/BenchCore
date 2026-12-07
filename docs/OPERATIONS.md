@@ -61,6 +61,19 @@ development database owner credential as a universal production credential.
 
 ## Bootstrap and configuration
 
+Optional first-run browser provisioning requires the operator-owned
+`BOOTSTRAP_TOKEN_HASH`, migrated installation state and a private token.
+Follow [Onboarding](ONBOARDING.md); existing administrators and completed claims
+close the route. Do not remove state to bypass closure. Storage configuration
+stays in the protected environment. The private-stdin CLI below remains the
+recovery path.
+
+Administrator-only `GET /api/admin/diagnostics` reports bounded dependency
+read availability, latency and process memory. It does not replace public
+readiness, image integrity checks or backup rehearsal. See the same guide for
+timeouts and probe limits. Current validation and host upgrade/recovery gates
+are recorded in [Preparing 1.0.0](RELEASE_1.0.0.md).
+
 `pnpm user:create` accepts a single JSON object on standard input. It creates a
 database account without storing `ADMIN_*` variables in `.env`, resetting
 existing users, or importing posts:

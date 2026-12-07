@@ -3,10 +3,6 @@
 
 # Documentation
 
-[← README](../README.md)
-
-## Documents
-
 | Document | What it covers |
 | :--- | :--- |
 | [Admin workbench and themes](ADMIN_AND_THEMES.md) | Admin workflows, public media caveats, and presentation conventions. |
@@ -20,10 +16,13 @@
 | [Development](DEVELOPMENT.md) | Reproducible local setup, environment configuration, and commands. |
 | [Interface language (English and Italian)](I18N.md) | BenchCore renders its interface in English or Italian. |
 | [Newsletter and categories](NEWSLETTER.md) | Explicit newsletter consent, deployment and safe manual delivery. |
+| [First administrator setup](ONBOARDING.md) | Private one-time bootstrap, permanent closure, CLI recovery and bounded diagnostics. |
 | [Operations](OPERATIONS.md) | Deployment, migration, backup, recovery, and operational checks. |
 | [Preparing 0.7.0](RELEASE_0.7.0.md) | Local 0.7.0 preparation, maintenance safety and separate publication gates. |
 | [Preparing 0.8.0](RELEASE_0.8.0.md) | Local 0.8.0 preparation, second-factor recovery and explicit deployment gates. |
 | [Preparing 0.9.0](RELEASE_0.9.0.md) | Verified stabilization work and remaining gates before releasing 0.9.0. |
+| [Preparing 1.0.0](RELEASE_1.0.0.md) | Current local candidate evidence, upgrade/recovery limits and stable-release gates. |
+| [OpenAPI JSON](openapi.json) | Generated machine-readable inventory of the current HTTP contract. |
 | [Review and validation](REVIEW.md) | Resolved review findings and validation records through the prepared Node beta. |
 | [Runtime parity and staging evidence](RUNTIME_PARITY.md) | Explicit deployment differences and the trusted multi-instance abuse-control boundary. |
 | [Testing](TESTING.md) | Automated quality gates, regression expectations, and manual smoke tests. |
@@ -43,14 +42,18 @@ procedure is not evidence that it passed on a deployed host.
 
 ### Choose a path
 
+- New operator: [Node deployment](BETA_DEPLOYMENT.md) → [Onboarding](ONBOARDING.md)
+  → [Operations](OPERATIONS.md) → [Backup](BACKUP.md).
+- Contributor: [Development](DEVELOPMENT.md) → [Architecture](ARCHITECTURE.md)
+  → [API contract](API_CONTRACT.md) → [Testing](TESTING.md).
+- Vercel operator: [Vercel/R2](VERCEL_DEPLOYMENT.md) →
+  [Runtime parity](RUNTIME_PARITY.md) → [Candidate gates](RELEASE_1.0.0.md).
 
 ### Version and scope
 
-Documentation targets **0.8.0**, with comment anti-spam, administrator TOTP,
-global session revocation and security history, alongside knowledge navigation
-and safe media maintenance. Public information, a reader guide, privacy and
-cookie inventory, localized error recovery and XML discovery complete the
-public navigation.
+Current guides target **1.0.0-rc.1**, with optional secure onboarding,
+administrator diagnostics, offline recovery and enforced coverage.
+Earlier release-preparation guides retain their historical results.
 The unified Node runtime and Vercel/private-R2 target retain their documented
 operational differences. Version bumps do not publish packages, tags,
 releases, or a hosted service automatically.

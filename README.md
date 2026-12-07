@@ -31,7 +31,8 @@ Markdown files are an import source, not a live, two-way copy of database conten
 ### Available in the source
 
 Implemented capabilities do not establish production readiness. Workspace packages
-are versioned **0.8.0**; stabilization work for 0.9.0 is still in progress.
+are versioned **1.0.0-rc.1**. [Candidate evidence and stable-release gates](docs/RELEASE_1.0.0.md)
+separate local validation from the remaining hosted and manual checks.
 
 | Feature | Observable behavior |
 | --- | --- |
@@ -46,6 +47,8 @@ are versioned **0.8.0**; stabilization work for 0.9.0 is still in progress.
 | Managed images | Administrators upload PNG, JPEG, WebP, or GIF images up to 5 MiB and use their URLs in posts and covers. |
 | Engagement | Like eligible posts and submit comments; comments require administrator approval before public display. |
 | Account protection | Opaque cookie sessions, global logout, and optional administrator TOTP enrollment with an operator-supplied encryption key. |
+| Installation and diagnostics | Optional private-token first-admin setup and administrator-only dependency status/latency and memory snapshots. |
+| Recovery | Explicit offline PostgreSQL/image backup, verification and restore into empty isolated targets. |
 | Presentation | Choose light, dark, or OLED themes and Italian or English interface text. |
 
 ### Experimental and incompletely validated
@@ -53,15 +56,14 @@ are versioned **0.8.0**; stabilization work for 0.9.0 is still in progress.
 | Feature | Observable behavior |
 | --- | --- |
 | Vercel deployment | Configured frontend/API Node Functions use a private service binding and private R2 uploads. Hosted routing, pooling, and performance remain operator checks; scheduling is disabled. |
-| Email workflows | Standalone API and Vercel entrypoints support Zoho EU password recovery and an explicitly enabled, double-opt-in newsletter. Sends are manual batches of at most five recipients, not publish notifications. Real SMTP validation remains pending. |
-| Unified Node email support | `pnpm start` does not currently wire password recovery or newsletter dependencies. Environment variables alone cannot enable these workflows on this entrypoint. |
+| Email workflows | Standalone API, unified Node and Vercel share Zoho EU password recovery and an explicitly enabled, double-opt-in newsletter. Sends are manual batches of at most five recipients, not publish notifications. Real SMTP validation remains pending. |
 
 ### Planned or deferred
 
 The [roadmap](TODO.md) tracks hosted deployment parity, manual accessibility review,
-and portable backup/restore CLI tooling. Revision tables exist, but automatic
+and actual-host upgrade/recovery rehearsal. Revision tables exist, but automatic
 history, diffs, and restoration are not implemented. API v1 stabilization is future
-work, not a compatibility guarantee for the current API.
+approval, not a compatibility guarantee for this release candidate.
 
 ## Getting started
 
@@ -151,6 +153,8 @@ pnpm db:migrate
 Create the first administrator using `pnpm user:create` with private JSON stdin.
 The [account-provisioning example](docs/OPERATIONS.md#bootstrap-and-configuration)
 prompts for a password without putting it in command arguments.
+Alternatively enable the one-time private-token [setup form](docs/ONBOARDING.md);
+there is no public first-visitor administrator claim.
 
 Optional: configure `ADMIN_EMAIL` and `ADMIN_PASSWORD`, then run `pnpm seed`
 to bootstrap by email and import `content/posts`. Alternatively, `pnpm content:import`
@@ -190,8 +194,7 @@ pnpm start
 ```
 
 This serves pages and `/api/*` on port **5180** and uses real PostgreSQL.
-It does not migrate, seed, or create users. Its email-wiring limitation is
-listed above. Public production hosting also needs HTTPS, production settings,
+It does not migrate, seed, or create users automatically. Public production hosting needs HTTPS, production settings,
 persistent storage, and operator checks.
 
 `pnpm --filter benchcore-frontend preview` previews only the frontend build;
@@ -262,9 +265,10 @@ Restart the relevant process after changing them.
 | `SITE_URL`, `PUBLIC_SITE_URL` | Trusted site origin and canonical URL; defaults vary by entrypoint. Public hosting must configure them explicitly. Read server-side, but their resulting URLs are public. |
 | `PUBLIC_API_URL` | Frontend server's standalone API base, default `http://localhost:5181`; not a browser credential or browser environment export. Unified Node overrides it. |
 | `API_ALLOWED_ORIGINS` | Optional exact comma-separated mutation origins for standalone API/Vercel; unified Node uses its canonical site origin instead. |
-| `MEDIA_STORAGE`, `MEDIA_DIR` | Local files, PostgreSQL blobs, or private R2 in the API. Unified `pnpm start` accepts only `local` or `database`. Local API default directory is `./data/media`, relative to process working directory. |
+| `MEDIA_STORAGE`, `MEDIA_DIR` | Local files, PostgreSQL blobs, or private R2 across all entrypoints. Local API default directory is `./data/media`, relative to process working directory. |
+| `BOOTSTRAP_TOKEN_HASH` | Optional private setup credential digest; unset disables setup. Existing administrators or a completed installation permanently close the browser flow. |
 | `AUTH_TOTP_KEY` | Optional server-only 64-hex-character encryption key. Needed for enrollment and decryption of existing factors; keep stable across replicas. |
-| SMTP and newsletter settings | Optional server-only credentials and consent-token key. Disabled/unwired paths differ by entrypoint; see the full reference. |
+| SMTP and newsletter settings | Optional server-only credentials and consent-token key, shared across entrypoints; see the full reference. |
 | `API_GUEST_CACHE_MS` | Optional frontend server cache duration for cookie-less reads, normally 15000 ms, capped at 60000; `0` disables it. |
 
 The [full environment reference](docs/DEVELOPMENT.md#environment) covers exact
@@ -333,7 +337,7 @@ See [Architecture](docs/ARCHITECTURE.md) and the [API reference](docs/API.md).
 | Images disappear after restart or provider change | Persist local bytes and JSON sidecars, or the selected database/R2 store. Changing providers does not migrate objects. |
 | Upload fails | Check the 5 MiB image cap, allowed MIME types, adapter body limit, and, for R2, exact-origin CORS and signed-upload completion. MIME checking is not antivirus validation. |
 | Scheduled post remains a draft | Keep the scheduler process running and check timezone/due date. Vercel has no scheduler; manual publication is required. |
-| Newsletter/recovery unavailable on `pnpm start` | The unified runtime does not wire those dependencies. Standalone API and Vercel do; SMTP settings do not close this code gap. |
+| Newsletter/recovery unavailable | Configure the optional SMTP dependencies and enable newsletter explicitly. No startup or publication event sends mail. |
 | Search or import behaves unexpectedly | Search uses PostgreSQL `simple` full-text semantics, not fuzzy matching. TOML import overwrites by slug and can partially succeed; Obsidian import does not overwrite. |
 | Rate limits vary across replicas | Counters are process-local and reset on restart. They are not distributed abuse protection; configure trusted infrastructure controls. |
 | Recovery after data loss | Git is not a database/media backup. There is no automatic revision restore or schema downgrade. Use an isolated restore drill before relying on a backup. |
@@ -350,6 +354,7 @@ and [Threat model](docs/THREAT_MODEL.md).
 | --- | --- | --- |
 | `pnpm check` | API TypeScript, frontend Svelte/type checks, runtime scripts | Installed dependencies; no live services. |
 | `pnpm test` | Both packages' Vitest suites | Memory repositories and local fixtures; no production credentials. |
+| `pnpm test:coverage` | Enforce statements/lines above 85% for API and documented critical frontend source | No production credentials; DOM coverage is checked separately in browsers. |
 | `pnpm lint` | Frontend ESLint | No live services. |
 | `pnpm format` | Frontend formatting check, not a rewrite | No live services. |
 | `pnpm build` | Production frontend/API compilation | Installed dependencies and valid build settings; no migration. |
@@ -383,4 +388,4 @@ Centralized Open-source Research Engine.”
 
 Licensed under **AGPL-3.0-or-later**; see [LICENSE](LICENSE) for the actual terms.
 Dependencies are listed in the workspace manifests and lockfile and retain their
-own licenses and notices. No separate third-party notice file is present.
+own licenses and notices. See [NOTICE](NOTICE); the release bundle preserves it.

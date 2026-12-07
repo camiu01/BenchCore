@@ -64,6 +64,13 @@
       "when": 1792074819779,
       "tag": "0008_legal_moira_mactaggert",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796663780975,
+      "tag": "0009_handy_oracle",
+      "breakpoints": true
     }
   ]
 }

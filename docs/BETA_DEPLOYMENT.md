@@ -25,7 +25,7 @@ artifacts and optional tagged releases, not the running PostgreSQL application.
   assemble production-only dependencies, test the actual bundle, then upload
   a Linux x64 `.tar.gz` and `SHA256SUMS` as an Actions artifact (30-day retention).
 - A matching stable tag such as `v0.7.0` publishes a release after the
-  `stable-release` environment gate. Numbered beta tags instead use `beta-release`
+  `stable-release` environment gate. Numbered beta and rc tags instead use `beta-release`
   and publish prereleases. Configure required reviewers and tag restrictions for
   both environments before tagging; an environment name alone does not protect
   publication. Publishing permission exists only in that job.
@@ -62,8 +62,8 @@ pnpm release:package
 ```
 
 The directory `artifacts/benchcore-<version>` is allowlisted: compiled API,
-frontend build, runtime, migrations, production dependencies, license,
-changelog and this guide. It excludes `.env`, authoring content, uploaded media,
+frontend build, runtime, migrations, production dependencies, `LICENSE`, `NOTICE`,
+changelog, this guide, `BACKUP.md` and `ONBOARDING.md`. It excludes `.env`, authoring content, uploaded media,
 preview accounts, screenshots, `.git`, tests and development dependencies.
 Existing version directories are not overwritten. Local bundles match the
 build machine's platform; only the GitHub Ubuntu bundle is delivered as Linux x64.
@@ -89,6 +89,10 @@ directories are never overwritten.
    does not migrate, create users, reset passwords or import content.
 6. Run `npm start` behind a TLS reverse proxy. Bind `HOST=127.0.0.1` on a VPS;
    managed hosts may require `HOST=0.0.0.0` and their assigned `PORT`.
+
+For the first administrator, use private-stdin `npm run user:create` or the
+optional operator-token flow in [Onboarding](ONBOARDING.md). Existing installations
+should leave `BOOTSTRAP_TOKEN_HASH` unset.
 
 From the source checkout the equivalent migration command is
 `pnpm beta:migrate`; `pnpm start` launches the same single-port runtime.
@@ -217,8 +221,8 @@ The legacy `beta:*` command names and this guide's filename remain compatible.
 See [0.7.0 preparation](RELEASE_0.7.0.md) for maintenance safety and local versus
 remote validation evidence.
 
-Current workspace metadata is 0.8.0, with stabilization tracked in
-[0.9.0 preparation](RELEASE_0.9.0.md). Example older tags are illustrative,
+Current workspace metadata is 1.0.0-rc.1, with evidence and remaining gates in
+[1.0.0 preparation](RELEASE_1.0.0.md). Example older tags are illustrative,
 not evidence of a published release. This guide describes configured delivery
 and operator procedures; host installation and restore verification are not
 established by static configuration.

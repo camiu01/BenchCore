@@ -22,18 +22,26 @@ describe('release metadata', () => {
 			'v0.7.0',
 			'01.7.0',
 			'0.7.0-beta.01',
-			'0.7.0-rc.1',
+			'0.7.0-rc.01',
+			'0.7.0-rc',
+			'0.7.0-alpha.1',
 			'0.7.0\nbad'
 		]) {
 			expect(() => releaseVersion(version)).toThrow();
 		}
 		expect(() => releaseVersion('0.7.0', 'refs/tags/v0.6.0')).toThrow();
+		expect(releaseVersion('1.0.0-rc.1', 'refs/tags/v1.0.0-rc.1')).toEqual({
+			version: '1.0.0-rc.1',
+			prerelease: true,
+			environment: 'beta-release'
+		});
+		expect(() => releaseVersion('1.0.0-rc.1', 'refs/tags/v1.0.0')).toThrow();
 	});
 
 	it('keeps every workspace version aligned and release publication behind a tag and approval environment', async () => {
 		expect(
 			(await readReleaseVersion(fileURLToPath(new URL('../../', import.meta.url)))).version
-		).toBe('0.8.0');
+		).toBe('1.0.0-rc.1');
 		const workflow = await readFile(
 			new URL('../../.github/workflows/cd.yml', import.meta.url),
 			'utf8'

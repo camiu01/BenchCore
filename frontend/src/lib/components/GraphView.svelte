@@ -22,7 +22,8 @@
 	}
 	let { graph, focus }: Props = $props();
 	let svg: SVGSVGElement;
-	const location = $derived(graphLocation(page.url, focus));
+	const currentUrl = $derived(page.shallow?.url ?? page.url);
+	const location = $derived(graphLocation(currentUrl, focus));
 	const query = $derived(location.query);
 	const focused = $derived(location.focused);
 	let previewTarget = $state<PreviewTarget | null>(null);
@@ -50,20 +51,20 @@
 	 */
 	function selectNode(slug: string | null): void {
 		replaceState(
-			graphLocationUrl(page.url, { ...location, slug, focused: slug !== null && focused }),
+			graphLocationUrl(currentUrl, { ...location, slug, focused: slug !== null && focused }),
 			page.state
 		);
 	}
 
 	/** @brief Switches between the complete map and the selected neighborhood. @return Nothing. */
 	function toggleFocus(): void {
-		replaceState(graphLocationUrl(page.url, { ...location, focused: !focused }), page.state);
+		replaceState(graphLocationUrl(currentUrl, { ...location, focused: !focused }), page.state);
 	}
 
 	/** @brief Applies search from the input or a topic shortcut. @param value Search text. @return Nothing. */
 	function searchGraph(value: string): void {
 		replaceState(
-			graphLocationUrl(page.url, { query: value, slug: null, focused: false }),
+			graphLocationUrl(currentUrl, { query: value, slug: null, focused: false }),
 			page.state
 		);
 	}

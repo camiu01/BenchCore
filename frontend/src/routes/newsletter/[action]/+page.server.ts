@@ -18,7 +18,7 @@ export const load: PageServerLoad = async ({ params, url, setHeaders }) => {
 	}
 	setHeaders({
 		'cache-control': 'no-store',
-		'referrer-policy': 'no-referrer',
+		'referrer-policy': 'same-origin',
 		'x-robots-tag': 'noindex'
 	});
 	const token = tokenSchema.safeParse(url.searchParams.get('token'));

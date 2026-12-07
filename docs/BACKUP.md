@@ -7,8 +7,10 @@
 
 The `backup` CLI exports the **entire PostgreSQL database** and completed managed
 images through the configured storage provider. Content import is not recovery.
-This tooling has isolated unit/protocol tests. A successful real PostgreSQL
-recovery drill is still required before the 0.9.0 release.
+The local candidate passed isolated unit/protocol tests and a native PostgreSQL
+17 recovery drill into local-storage and database-storage targets.
+Actual-host and hosted R2 recovery remain operator gates. See
+[candidate evidence](RELEASE_1.0.0.md).
 
 ## Preconditions
 
@@ -159,10 +161,11 @@ into both targets. It leaves all three test databases intact for inspection;
 only its own temporary backup/media files are removed.
 
 Without these variables the drill is explicitly **skipped**, not passed.
-The operator deferred this real recovery test; no PostgreSQL installation or
-isolated cluster was created during this work.
-This host currently lacks PostgreSQL clients on `PATH`; no real recovery result
-is claimed. Offline R2 protocol tests are not a hosted R2 recovery result.
+The earlier deferral was superseded by explicit authorization for a temporary
+loopback-only PostgreSQL 17 fixture. Native dump/restore, complete table
+snapshots and image recovery passed without touching the configured database
+or installing a system service. Offline R2 protocol tests are not a hosted
+R2 recovery result.
 Record the actual drill command, client/server versions, result, elapsed time,
 counts and isolated application smoke results in the release evidence. Never
 record connection strings, hashes, private rows or factor material.
