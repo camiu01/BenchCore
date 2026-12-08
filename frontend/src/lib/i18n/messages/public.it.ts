@@ -66,7 +66,7 @@ export const publicIt: Record<keyof typeof publicEn, string> = {
 	'public.posts.noMatches': 'Nessun articolo trovato',
 	'public.posts.noneOnPage': 'Nessun articolo in questa pagina',
 	'public.posts.noMatchesBody':
-		'Prova con un\u2019altra parola chiave o azzera la ricerca per vedere tutti gli articoli.',
+		'Prova con altre parole chiave o altri filtri, oppure azzerali per vedere tutti gli articoli.',
 	'public.posts.showAll': 'Mostra tutti gli articoli',
 	'public.posts.pagesAria': 'Pagine degli articoli',
 	'public.posts.sort.popular': 'prima i più apprezzati',

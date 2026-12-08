@@ -59,7 +59,7 @@
 		form = element.closest('form');
 		if (!form) return;
 		const current = form;
-		const enhanced = enhance(current, ({ cancel }) => {
+		const enhanced = enhance(current, ({ cancel, action }) => {
 			if (busy || submitting) {
 				cancel();
 				return;
@@ -75,6 +75,13 @@
 					submitting = false;
 					onbusy(false);
 					await refresh();
+					const target =
+						result.type === 'failure'
+							? '#editor-error'
+							: result.type === 'success' && action.searchParams.has('/preview')
+								? '#editor-preview'
+								: null;
+					if (target) current.parentElement?.querySelector<HTMLElement>(target)?.focus();
 				}
 			};
 		});

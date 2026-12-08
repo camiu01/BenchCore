@@ -10,6 +10,15 @@ Version 1.0.0-rc.1 is prepared locally. No tag, hosted release or deployment is 
 
 ## [Unreleased]
 
+### Fixed
+
+- Offer archive recovery for category and tag filters with no matches, reset
+  non-default tag combinations, and identify Posts in the current navigation.
+- Focus editor previews and action errors, including repeated submissions, and
+  provide a keyboard return link without discarding unsaved changes.
+- Focus registration and password-change errors; disable mobile capitalization
+  and spellchecking for registration identifiers.
+
 ## [1.0.0-rc.1] - 2026-12-07
 
 ### Added

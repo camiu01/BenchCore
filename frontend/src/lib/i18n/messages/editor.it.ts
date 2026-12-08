@@ -37,6 +37,7 @@ export const editorIt: Record<keyof typeof editorEn, string> = {
 	'editor.uploadedAppended': '(aggiunto al contenuto qui sopra).',
 	'editor.preview.title': 'Anteprima dell’articolo',
 	'editor.preview.note': 'Questa è un’anteprima. Salva l’articolo per mantenere le modifiche.',
+	'editor.preview.back': 'Torna alla modifica',
 	'editor.state.submitting': 'Invio in corso…',
 	'editor.state.unsaved': 'Modifiche non salvate',
 	'editor.state.notSaved': 'Non ancora salvato',

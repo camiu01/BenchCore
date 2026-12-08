@@ -124,4 +124,21 @@ describe('admin usability', () => {
 		expect(body).toContain('Yes, delete permanently');
 		expect(body).toContain('Keep post');
 	});
+
+	it('labels the focusable preview and provides a return path to the Markdown field', () => {
+		const { body } = render(PostEditor, {
+			props: {
+				values: blankValues(),
+				isNew: true,
+				previewHtml: '<p>Sanitized preview</p>',
+				uploadedUrl: null,
+				errorMsg: null
+			}
+		});
+		expect(body).toContain('aria-labelledby="editor-preview"');
+		expect(body).toContain('id="editor-preview" class="section-banner" tabindex="-1"');
+		expect(body).toContain('href="#content"');
+		expect(body).toContain('Back to editing');
+		expect(body).toContain('<p>Sanitized preview</p>');
+	});
 });

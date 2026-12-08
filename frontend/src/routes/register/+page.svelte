@@ -5,6 +5,10 @@
 	import { t } from '../../lib/i18n/t.svelte.js';
 	import type { ActionData, PageData } from './$types';
 	let { data, form }: { data: PageData; form: ActionData } = $props();
+	let errorSummary = $state<HTMLParagraphElement>();
+	$effect(() => {
+		if (form?.error) errorSummary?.focus();
+	});
 	const nav = [
 		{ href: '/', label: '[01] index' },
 		{ href: '/login', label: '[02] login' }
@@ -26,8 +30,21 @@
 >
 	<main>
 		<article class="record">
-			{#if form?.error}<p class="error-stamp" role="alert">{form.error}</p>{/if}
-			<form method="POST" action="?/register" class="form-grid">
+			{#if form?.error}<p
+					bind:this={errorSummary}
+					id="register-error"
+					class="error-stamp"
+					role="alert"
+					tabindex="-1"
+				>
+					{form.error}
+				</p>{/if}
+			<form
+				method="POST"
+				action="?/register"
+				class="form-grid"
+				aria-describedby={form?.error ? 'register-error' : undefined}
+			>
 				<label class="field-label" for="name">{t('auth.register.name')}</label>
 				<input
 					class="field-input"
@@ -48,6 +65,8 @@
 					maxlength="32"
 					pattern={'[a-zA-Z][a-zA-Z0-9_\\-]{2,31}'}
 					autocomplete="username"
+					autocapitalize="none"
+					spellcheck={false}
 					aria-describedby="username-help"
 					value={form?.username ?? ''}
 				/>
@@ -63,6 +82,8 @@
 					required
 					maxlength="254"
 					autocomplete="email"
+					autocapitalize="none"
+					spellcheck={false}
 					value={form?.email ?? ''}
 				/>
 				<label class="field-label" for="password">{t('auth.register.password')}</label>

@@ -8,6 +8,7 @@
 	import PostImages from './PostImages.svelte';
 	import PostDeleteConfirmation from './PostDeleteConfirmation.svelte';
 	import EditorStatus from './EditorStatus.svelte';
+	import PostPreview from './PostPreview.svelte';
 	import WikilinkOptions from './WikilinkOptions.svelte';
 	import CategoryField from './CategoryField.svelte';
 	import { removeImageFromEditor } from '../image-manager.js';
@@ -169,7 +170,7 @@
 </script>
 
 {#if errorMsg !== null}
-	<p class="error-stamp" role="alert">{errorMsg}</p>
+	<p id="editor-error" class="error-stamp" role="alert" tabindex="-1">{errorMsg}</p>
 {/if}
 
 <form
@@ -391,12 +392,4 @@
 	</fieldset>
 </form>
 
-{#if previewHtml !== null}
-	<section class="tool-section">
-		<div class="section-banner">{t('editor.preview.title')}</div>
-		<p class="field-help">{t('editor.preview.note')}</p>
-		<!-- Preview HTML is sanitized by the API render pipeline. -->
-		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-		<div class="record"><div class="record-body">{@html previewHtml}</div></div>
-	</section>
-{/if}
+<PostPreview {previewHtml} />

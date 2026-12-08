@@ -62,7 +62,8 @@ export const publicEn = {
 	'public.posts.clear': 'Clear filters',
 	'public.posts.noMatches': 'No matching posts',
 	'public.posts.noneOnPage': 'No posts on this page',
-	'public.posts.noMatchesBody': 'Try a different keyword or clear the search to see all posts.',
+	'public.posts.noMatchesBody':
+		'Try different search terms or filters, or clear them to see all posts.',
 	'public.posts.showAll': 'Show all posts',
 	'public.posts.pagesAria': 'Post pages',
 	'public.posts.sort.popular': 'most liked first',

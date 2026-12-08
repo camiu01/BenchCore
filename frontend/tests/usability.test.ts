@@ -80,6 +80,37 @@ describe('reader usability', () => {
 		expect(body).not.toContain('pnpm dev:api');
 	});
 
+	it.each([{ category: 'Missing' }, { tags: ['Missing'] }])(
+		'offers recovery when non-search filters have no matches: %j',
+		(filters) => {
+			const { body } = render(Posts, {
+				props: { data: { ...posts, search: '', ...filters } }
+			});
+			expect(body).toContain('No matching posts');
+			expect(body).toContain('Clear filters');
+			expect(body).toContain('Show all posts');
+			expect(body).not.toContain('New posts will appear here');
+			expect(body).toContain('href="/posts" aria-current="page"');
+		}
+	);
+
+	it('exposes and resets a non-default tag mode even without selected tags', () => {
+		const { body } = render(Posts, {
+			props: { data: { ...posts, search: '', tagMode: 'or' } }
+		});
+		expect(body).toContain('class="filter-panel" open');
+		expect(body).toContain('Clear filters');
+		expect(body).toContain('Show all posts');
+		expect(body).not.toContain('No matching posts');
+	});
+
+	it('does not imply that an unfiltered empty archive has hidden results', () => {
+		const { body } = render(Posts, { props: { data: { ...posts, search: '' } } });
+		expect(body).toContain('New posts will appear here');
+		expect(body).not.toContain('Clear filters');
+		expect(body).not.toContain('Show all posts');
+	});
+
 	it('offers an alternative when there are no topics', () => {
 		const { body } = render(Topics, { props: { data: { ...base, items: [], online: true } } });
 		expect(body).toContain('There are no topics yet');
@@ -134,6 +165,26 @@ describe('reader usability', () => {
 		expect(body).toContain('aria-describedby="login-error"');
 		expect(body).toContain('code-help login-error');
 		expect(body).toContain('tabindex="-1"');
+	});
+
+	it('makes registration failures focusable without losing entered identifiers', () => {
+		const { body } = render(Register, {
+			props: {
+				data: base,
+				form: {
+					error: 'Check the fields',
+					username: 'reader',
+					email: 'reader@example.test',
+					name: 'Reader'
+				}
+			}
+		});
+		expect(body).toContain('id="register-error"');
+		expect(body).toContain('tabindex="-1"');
+		expect(body).toContain('aria-describedby="register-error"');
+		expect(body).toContain('value="reader@example.test"');
+		expect(body).toContain('autocapitalize="none"');
+		expect(body).toContain('spellcheck="false"');
 	});
 
 	it('gives readers a useful sign-in recovery message during API downtime', async () => {

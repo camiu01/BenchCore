@@ -11,12 +11,18 @@
 	import { currentLocale, t } from '../../lib/i18n/t.svelte.js';
 
 	let { data }: { data: PageData } = $props();
+	const hasFilters = $derived(Boolean(data.search || data.category || data.tags.length));
+	const advancedFilters = $derived(
+		data.tags.length > 0 || data.sort !== 'published' || data.tagMode !== 'and'
+	);
+	const canReset = $derived(hasFilters || advancedFilters);
 
 	const nav = $derived([
 		{ href: '/', label: `[01] ${t('public.nav.index')}` },
-		{ href: '/tags', label: `[02] ${t('public.nav.tags')}` },
-		{ href: '/graph', label: `[03] ${t('public.nav.graph')}` },
-		authenticationLink(data.sessionRole, '04', currentLocale())
+		{ href: '/posts', label: `[02] ${t('public.nav.records')}` },
+		{ href: '/tags', label: `[03] ${t('public.nav.tags')}` },
+		{ href: '/graph', label: `[04] ${t('public.nav.graph')}` },
+		authenticationLink(data.sessionRole, '05', currentLocale())
 	]);
 </script>
 
@@ -54,9 +60,9 @@
 				<button class="btn btn-accent" type="submit">{t('public.posts.searchButton')}</button>
 			</div>
 			<CategoryFilter selected={data.category} items={data.availableCategories} />
-			<details class="filter-panel" open={data.tags.length > 0 || data.sort !== 'published'}>
+			<details class="filter-panel" open={advancedFilters}>
 				<summary>
-					{t('public.posts.filters')}{#if data.tags.length > 0 || data.sort !== 'published'}
+					{t('public.posts.filters')}{#if advancedFilters}
 						<span class="stamp">{t('public.posts.active')}</span>{/if}
 				</summary>
 				<fieldset>
@@ -104,10 +110,7 @@
 			</details>
 			<div class="btn-row">
 				<button class="btn" type="submit">{t('public.posts.apply')}</button>
-				{#if data.search || data.tags.length || data.sort !== 'published'}<a
-						class="btn"
-						href="/posts"
-					>
+				{#if canReset}<a class="btn" href="/posts">
 						{t('public.posts.clear')}
 					</a>{/if}
 			</div>
@@ -124,13 +127,13 @@
 			<article class="record">
 				<div class="record-header">
 					<span class="record-title">
-						{data.search ? t('public.posts.noMatches') : t('public.posts.noneOnPage')}
+						{hasFilters ? t('public.posts.noMatches') : t('public.posts.noneOnPage')}
 					</span>
 				</div>
 				<p class="summary">
-					{data.search ? t('public.posts.noMatchesBody') : t('public.noPosts.body')}
+					{hasFilters ? t('public.posts.noMatchesBody') : t('public.noPosts.body')}
 				</p>
-				{#if data.search || data.page > 1}<a class="btn" href="/posts">
+				{#if canReset || data.page > 1}<a class="btn" href="/posts">
 						{t('public.posts.showAll')}
 					</a>{/if}
 			</article>

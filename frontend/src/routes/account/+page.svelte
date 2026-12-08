@@ -6,6 +6,10 @@
 	import { t } from '../../lib/i18n/t.svelte.js';
 	import type { ActionData, PageData } from './$types';
 	let { data, form }: { data: PageData; form: ActionData } = $props();
+	let errorSummary = $state<HTMLParagraphElement>();
+	$effect(() => {
+		if (form?.error) errorSummary?.focus();
+	});
 	const roleLabels: Record<string, MessageKey> = {
 		admin: 'auth.role.admin',
 		editor: 'auth.role.editor',
@@ -41,8 +45,21 @@
 			<p class="summary">
 				{t('auth.account.summary')}
 			</p>
-			{#if form?.error}<p class="error-stamp" role="alert">{form.error}</p>{/if}
-			<form method="POST" action="?/password" class="form-grid">
+			{#if form?.error}<p
+					bind:this={errorSummary}
+					id="account-error"
+					class="error-stamp"
+					role="alert"
+					tabindex="-1"
+				>
+					{form.error}
+				</p>{/if}
+			<form
+				method="POST"
+				action="?/password"
+				class="form-grid"
+				aria-describedby={form?.error ? 'account-error' : undefined}
+			>
 				<label class="field-label" for="currentPassword">{t('auth.account.currentPassword')}</label>
 				<input
 					class="field-input"

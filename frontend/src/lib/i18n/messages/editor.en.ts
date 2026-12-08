@@ -33,6 +33,7 @@ export const editorEn = {
 	'editor.uploadedAppended': '(appended to the content above).',
 	'editor.preview.title': 'Post preview',
 	'editor.preview.note': 'This is a preview. Save the post to keep your changes.',
+	'editor.preview.back': 'Back to editing',
 	'editor.state.submitting': 'Submitting…',
 	'editor.state.unsaved': 'Unsaved changes',
 	'editor.state.notSaved': 'Not saved yet',
