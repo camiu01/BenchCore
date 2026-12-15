@@ -113,7 +113,7 @@ function resolveWikiLinks(
 		const broken = slug !== '' && knownSlugs !== undefined && !knownSlugs.has(slug);
 		const href = `${slug ? `/posts/${encodeURIComponent(slug)}` : ''}${fragment ? `#${encodeURIComponent(fragment)}` : ''}`;
 		const anchor = `<a href="${href}" class="wikilink${broken ? ' broken' : ''}">${escapeHtml(label)}</a>`;
-		output = output.replace(`<a href="wikilink:${index}">${escapeHtml(label)}</a>`, anchor);
+		output = output.replace(new RegExp(`<a href="wikilink:${index}">[^<]*</a>`), () => anchor);
 	}
 	return output;
 }

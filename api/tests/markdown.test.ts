@@ -103,6 +103,11 @@ describe('validateFrontmatter', () => {
 });
 
 describe('renderMarkdown', () => {
+	it('resolves wikilinks whose label contains quotes', async () => {
+		const { html } = await renderMarkdown('See [[apple|"Apple: the show"]].');
+		expect(html).toContain('<a href="/posts/apple" class="wikilink">&quot;Apple: the show&quot;</a>');
+		expect(html).not.toContain('wikilink:0');
+	});
 	it('lazy-loads article images and ignores author loading attributes', async () => {
 		const rendered = await renderMarkdown('![a](/api/media/x.png)\n\n<img src="/y.png" loading="eager" onerror="x()">');
 		expect(rendered.html.match(/loading="lazy" decoding="async"/g)).toHaveLength(2);
