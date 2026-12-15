@@ -16,7 +16,7 @@ import { canReadPost, READER_CACHE_HEADERS } from '../posts/audience.js';
 import { isReaderMedia } from '../media/read-access.js';
 import { MEDIA_BODY_LIMIT, MEDIA_PREFIX, readBody, sendJson } from './response.js';
 
-const uploadSchema = z.object({
+export const uploadSchema = z.object({
 	filename: z.string().min(1).max(200),
 	mime: z.string().min(1).max(100),
 	contentBase64: z.string().min(1).max(7_500_000)

@@ -8,6 +8,8 @@ import type { ApiDeps } from '../http/types.js';
 import { adminPageSchema } from '../posts/admin-query.js';
 import { createPost, createPostSchema, PostError, updatePost, updatePostSchema } from '../posts/post-service.js';
 import type { PostRow } from '../db/schema.js';
+import { uploadSchema } from '../http/media.js';
+import { MEDIA_PREFIX } from '../http/response.js';
 
 export interface ToolContext {
 	deps: ApiDeps;
@@ -106,6 +108,16 @@ export const TOOLS: Tool[] = [
 			const { id, ...patch } = patchInput.parse(args);
 			await updatePost({ ...context.deps, viewerRole: context.user.role }, id, patch);
 			return postDetail(context.deps, await findPost(context.deps, { id }));
+		}
+	},
+	{
+		name: 'upload_image', scope: 'admin', input: uploadSchema,
+		description: 'Upload one PNG, JPEG, WebP or GIF (max 5 MiB; about 3 MiB on Vercel because of its request limit) as base64. Returns a /api/media URL to use in Markdown or as coverImage.',
+		async run(context, args) {
+			const file = uploadSchema.parse(args);
+			const record = await context.deps.media.save(Buffer.from(file.contentBase64, 'base64'), file.filename, file.mime)
+				.catch(() => { throw new PostError('validation', 'Unsupported or oversized image.'); });
+			return { ...record, url: `${MEDIA_PREFIX}/${record.key}`, markdown: `![${file.filename}](${MEDIA_PREFIX}/${record.key})` };
 		}
 	},
 	{

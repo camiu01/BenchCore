@@ -21,6 +21,8 @@ export const commonEn = {
 	'nav.manageTags': 'Manage tags',
 	'nav.manageUsers': 'Manage users',
 	'nav.reviewComments': 'Review comments',
+	'nav.securityLog': 'Security log',
+	'nav.apiTokens': 'API tokens',
 	'nav.auth.admin': 'admin',
 	'nav.auth.account': 'account',
 	'nav.auth.login': 'login',

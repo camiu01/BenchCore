@@ -4,7 +4,7 @@
  */
 import { bearerIdentity } from '../auth/api-tokens.js';
 import { handleMessage } from '../mcp/protocol.js';
-import { readBody, sendJson } from './response.js';
+import { MEDIA_BODY_LIMIT, readBody, sendJson } from './response.js';
 import type { ApiHandler } from './types.js';
 
 const NO_STORE = { 'cache-control': 'no-store' };
@@ -22,7 +22,7 @@ export const handleMcp: ApiHandler = async (req, res, deps) => {
 		sendJson(res, 401, { error: 'unauthorized' }, { 'www-authenticate': 'Bearer realm="benchcore"', ...NO_STORE });
 		return;
 	}
-	const body = await readBody(req, res);
+	const body = await readBody(req, res, MEDIA_BODY_LIMIT);
 	if (!body) { return; }
 	const response = await handleMessage(deps, identity, body.data);
 	if (!response) { res.writeHead(202, NO_STORE); res.end(); return; }

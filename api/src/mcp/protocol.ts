@@ -69,7 +69,7 @@ async function dispatch(deps: ApiDeps, caller: CallerIdentity, method: string, p
 	if (method === 'initialize') {
 		const requested = typeof params['protocolVersion'] === 'string' ? params['protocolVersion'] : '';
 		return { protocolVersion: PROTOCOL_VERSIONS.includes(requested) ? requested : PROTOCOL_VERSIONS[0],
-			capabilities: { tools: { listChanged: false } }, serverInfo: { name: 'benchcore', version: '1.0.0' },
+			capabilities: { tools: { listChanged: false } }, serverInfo: { name: 'benchcore', version: '1.1.0' },
 			instructions: 'BenchCore blog. Drafts stay private until publish_post; ask the user before publishing.' };
 	}
 	if (method === 'ping') { return {}; }

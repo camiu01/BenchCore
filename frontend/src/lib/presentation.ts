@@ -19,7 +19,9 @@ const navigationLabels = new Map<string, MessageKey>([
 	['/admin/posts/new', 'nav.newPost'],
 	['/admin/tags', 'nav.manageTags'],
 	['/admin/users', 'nav.manageUsers'],
-	['/admin/comments', 'nav.reviewComments']
+	['/admin/comments', 'nav.reviewComments'],
+	['/admin/audit', 'nav.securityLog'],
+	['/admin/tokens', 'nav.apiTokens']
 ]);
 
 /**

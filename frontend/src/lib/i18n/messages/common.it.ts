@@ -23,6 +23,8 @@ export const commonIt: Record<keyof typeof commonEn, string> = {
 	'nav.manageTags': 'Gestisci tag',
 	'nav.manageUsers': 'Gestisci utenti',
 	'nav.reviewComments': 'Modera commenti',
+	'nav.securityLog': 'Registro di sicurezza',
+	'nav.apiTokens': 'Token API',
 	'nav.auth.admin': 'admin',
 	'nav.auth.account': 'account',
 	'nav.auth.login': 'accesso',

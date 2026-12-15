@@ -140,6 +140,18 @@ describe('MCP endpoint', () => {
 		expect((await call(token, 'create_draft', { title: 'x', slug: 'x', contentMarkdown: 'x' })).error?.code).toBe(-32602);
 	});
 
+	it('uploads images for admin tokens only', async () => {
+		const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+		const args = { filename: 'pixel.png', mime: 'image/png', contentBase64: png.toString('base64') };
+		const { token: reader } = await issue('read');
+		expect((await call(reader, 'upload_image', args)).error?.code).toBe(-32602);
+		const { token } = await issue('admin');
+		const uploaded = await call(token, 'upload_image', args);
+		expect(uploaded.result?.structuredContent?.['url']).toMatch(/^\/api\/media\/[a-f0-9]{32}\.png$/);
+		const bad = await call(token, 'upload_image', { ...args, mime: 'text/html' });
+		expect(bad.result?.isError).toBe(true);
+	});
+
 	it('creates drafts, translates and publishes only through the explicit tool', async () => {
 		const { token } = await issue('admin');
 		const created = await call(token, 'create_draft', { title: 'Da MCP', slug: 'da-mcp', contentMarkdown: 'Ciao.',
