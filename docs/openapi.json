@@ -4,7 +4,7 @@
 	"x-brief": "Generated current HTTP contract. Edit api/scripts/openapi, then run pnpm api:spec.",
 	"info": {
 		"title": "BenchCore API",
-		"version": "1.0.0-rc.1",
+		"version": "1.1.0",
 		"license": {
 			"name": "AGPL-3.0-or-later",
 			"identifier": "AGPL-3.0-or-later"
@@ -4327,7 +4327,7 @@
 			"post": {
 				"operationId": "callMcp",
 				"summary": "Send one MCP JSON-RPC message",
-				"description": "Model Context Protocol Streamable HTTP endpoint, stateless: one JSON-RPC message per POST, no sessions and no server-sent events. Requires `Authorization: Bearer bc_…` from a personal token; cookies are refused. Non-browser clients omit Origin; when present it must be trusted. Read tokens list and read posts, drafts included; admin tokens also create drafts, patch posts and their English translation, and publish or unpublish.",
+				"description": "Model Context Protocol Streamable HTTP endpoint, stateless: one JSON-RPC message per POST, no sessions and no server-sent events. Requires `Authorization: Bearer bc_…` from a personal token; cookies are refused. Non-browser clients omit Origin; when present it must be trusted. Read tokens list and read posts, drafts included; admin tokens also create drafts, patch posts and their English translation, upload images, and publish or unpublish. Body limit 8 MiB.",
 				"tags": [
 					"Administration"
 				],

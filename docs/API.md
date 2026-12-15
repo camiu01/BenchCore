@@ -13,7 +13,7 @@ The machine-readable [OpenAPI 3.1 contract](openapi.json) covers every registere
 API operation, including administrator routes. Generate it with `pnpm api:spec`
 and validate it with `pnpm api:spec:check`. [Contract maintenance](API_CONTRACT.md)
 explains ownership, checks and the remaining API v1 freeze gates. The artifact
-describes the current 1.0.0-rc.1 implementation; it does not add `/api/v1` or a hosted
+describes the current 1.1.0 implementation; it does not add `/api/v1` or a hosted
 Swagger UI.
 
 ## Base URLs and conventions
@@ -521,6 +521,7 @@ cookie are refused, and a browser `Origin`, when present, must be trusted.
 | `list_tags_and_categories` | read | Tag names and categories with counts |
 | `create_draft` | admin | Create a draft; status is always `draft` |
 | `update_post` | admin | Patch fields and the English translation; status unchanged |
+| `upload_image` | admin | Store a base64 PNG/JPEG/WebP/GIF (5 MiB; about 3 MiB on Vercel) and return its `/api/media` URL |
 | `publish_post` | admin | Publish now |
 | `unpublish_post` | admin | Move back to draft |
 

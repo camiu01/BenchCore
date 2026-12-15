@@ -5,7 +5,7 @@
 [← README](../README.md) · [Docs index](README.md)
 
 The checked-in [OpenAPI 3.1 JSON](openapi.json) describes the current
-unversioned HTTP API. Its version follows `api/package.json`, currently 1.0.0-rc.1.
+unversioned HTTP API. Its version follows `api/package.json`, currently 1.1.0.
 The contract is an integration artifact, not a declaration that 1.0.0 or API v1
 has shipped.
 

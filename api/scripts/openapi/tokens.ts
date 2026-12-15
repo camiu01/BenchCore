@@ -12,7 +12,7 @@ const mcp: Operation = {
 	...operation({ id: 'callMcp', summary: 'Send one MCP JSON-RPC message', tag: 'Administration',
 		access: 'admin', mutates: true, body: 'McpMessage', result: 'McpResponse', errors: [403],
 		responses: { '202': { description: 'Notification accepted; no response body.' } },
-		description: 'Model Context Protocol Streamable HTTP endpoint, stateless: one JSON-RPC message per POST, no sessions and no server-sent events. Requires `Authorization: Bearer bc_…` from a personal token; cookies are refused. Non-browser clients omit Origin; when present it must be trusted. Read tokens list and read posts, drafts included; admin tokens also create drafts, patch posts and their English translation, and publish or unpublish.' }),
+		description: 'Model Context Protocol Streamable HTTP endpoint, stateless: one JSON-RPC message per POST, no sessions and no server-sent events. Requires `Authorization: Bearer bc_…` from a personal token; cookies are refused. Non-browser clients omit Origin; when present it must be trusted. Read tokens list and read posts, drafts included; admin tokens also create drafts, patch posts and their English translation, upload images, and publish or unpublish. Body limit 8 MiB.' }),
 	security: [{ token: [] }]
 };
 mcp.parameters = mcp.parameters.map((parameter) => parameter.name === 'Origin' ? { ...parameter, required: false } : parameter);

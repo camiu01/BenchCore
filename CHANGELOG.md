@@ -6,9 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 
 Changes follow [Conventional Commits](https://www.conventionalcommits.org/).
-Version 1.0.0-rc.1 is prepared locally. No tag, hosted release or deployment is created.
+Version 1.1.0 is deployed on Vercel from `main` and tagged `v1.1.0`.
 
 ## [Unreleased]
+
+## [1.1.0] - 2026-12-15
 
 ### Added
 
@@ -16,7 +18,8 @@ Version 1.0.0-rc.1 is prepared locally. No tag, hosted release or deployment is 
   audited issue and revocation) managed from `/admin/tokens`.
 - Stateless MCP endpoint `POST /api/mcp` for bearer-token clients: search and
   read posts including drafts, create drafts, patch posts and translations, and
-  publish or unpublish through explicit tools.
+  publish or unpublish through explicit tools; admin tokens can upload images.
+- SVG favicon.
 - Optional English title, summary and body per post, served to English readers
   with per-field fallback to the original, with migration `0010`.
 
@@ -24,6 +27,7 @@ Version 1.0.0-rc.1 is prepared locally. No tag, hosted release or deployment is 
 
 - Public images allow a five-minute private browser cache; article images load
   lazily. Vercel functions run in `cdg1`.
+- Security log and token links in the admin navigation use plain labels.
 
 ### Fixed
 
