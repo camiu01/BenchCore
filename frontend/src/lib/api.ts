@@ -7,6 +7,7 @@
  */
 import { z } from 'zod';
 import { apiFetch } from './server/transport.js';
+import { requestLocale } from './server/request-locale.js';
 import { guestCached } from './guest-cache.js';
 import type { ArchiveQuery } from './posts-query.js';
 
@@ -168,7 +169,7 @@ function getDto<T>(
 	cookie: string | null = null
 ): Promise<T | null> {
 	return cookie === null
-		? guestCached(path, () => fetchDto(schema, path, null))
+		? guestCached(`${requestLocale() ?? ''}|${path}`, () => fetchDto(schema, path, null))
 		: fetchDto(schema, path, cookie);
 }
 

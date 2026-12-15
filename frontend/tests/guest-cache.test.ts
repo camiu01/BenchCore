@@ -4,6 +4,8 @@
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { clearGuestCache, guestCacheTtl, guestCached } from '../src/lib/guest-cache.js';
+import { getTags } from '../src/lib/api.js';
+import { runWithLocale } from '../src/lib/server/request-locale.js';
 
 describe('guest cache', () => {
 	beforeEach(() => clearGuestCache());
@@ -30,5 +32,30 @@ describe('guest cache', () => {
 
 	it('is disabled under test unless configured', () => {
 		expect(guestCacheTtl()).toBe(0);
+	});
+});
+
+describe('guest cache languages', () => {
+	beforeEach(() => clearGuestCache());
+
+	it('keeps English and Italian guest reads apart', async () => {
+		vi.stubEnv('API_GUEST_CACHE_MS', '10000');
+		const fetchMock = vi.fn((_url: string, init?: RequestInit) => {
+			const lang = new Headers(init?.headers).get('accept-language') ?? 'none';
+			return Promise.resolve(
+				Response.json({ items: [{ name: lang, slug: lang, color: '#000000', count: 1 }] })
+			);
+		});
+		vi.stubGlobal('fetch', fetchMock);
+		try {
+			const en = await runWithLocale('en', () => getTags());
+			const it = await runWithLocale('it', () => getTags());
+			expect(en?.items[0]?.name).toBe('en');
+			expect(it?.items[0]?.name).toBe('it');
+			expect(fetchMock).toHaveBeenCalledTimes(2);
+		} finally {
+			vi.unstubAllGlobals();
+			vi.unstubAllEnvs();
+		}
 	});
 });
