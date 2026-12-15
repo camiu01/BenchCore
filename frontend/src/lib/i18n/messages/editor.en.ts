@@ -15,6 +15,9 @@ export const editorEn = {
 	'editor.field.publishAt': 'Schedule publication (blank = none)',
 	'editor.field.cover': 'Cover image (URL or media key)',
 	'editor.field.content': 'Content (Markdown + [[wikilinks]])',
+	'editor.translation.summary': 'English translation (optional)',
+	'editor.translation.help':
+		'Readers who choose English see these fields. Leave a field empty to show the original text.',
 	'editor.field.contentUploadHint':
 		'Place the cursor where images should go, then select files below or drop them here. Images are inserted automatically.',
 	'editor.field.attachImage': 'Attach image (png/jpg/webp/gif, max 5 MiB)',

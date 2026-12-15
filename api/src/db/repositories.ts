@@ -114,6 +114,7 @@ export interface MediaReferencePatch {
 	expectedUpdatedAt: Date;
 	contentMarkdown: string;
 	contentHtml: string;
+	contentMarkdownEn: string | null;
 	coverImage: string | null;
 }
 
@@ -128,8 +129,9 @@ export interface PostSuggestion {
 /**
  * @brief Writable creation fields with nullable groundwork fields defaulted.
  */
-export type PostCreate = Omit<PostRow, 'createdAt' | 'updatedAt' | 'publishAt' | 'category' | 'searchVector' | 'audience'>
-	& Partial<Pick<PostRow, 'publishAt' | 'category' | 'searchVector' | 'audience'>>;
+export type PostCreate = Omit<PostRow, 'createdAt' | 'updatedAt' | 'publishAt' | 'category' | 'searchVector' | 'audience'
+	| 'titleEn' | 'descriptionEn' | 'contentMarkdownEn'>
+	& Partial<Pick<PostRow, 'publishAt' | 'category' | 'searchVector' | 'audience' | 'titleEn' | 'descriptionEn' | 'contentMarkdownEn'>>;
 
 /**
  * @brief Post persistence contract.

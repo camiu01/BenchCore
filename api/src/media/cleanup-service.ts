@@ -17,10 +17,10 @@ const optionsSchema = z.object({
 });
 
 /** @brief Conservatively reserves every mentioned safe key, including absolute URLs and ambiguous prose/code references. @param rows Saved posts. @return Reserved keys. */
-function reservedKeys(rows: { contentMarkdown: string; coverImage: string | null }[]): Set<string> {
+function reservedKeys(rows: { contentMarkdown: string; contentMarkdownEn: string | null; coverImage: string | null }[]): Set<string> {
 	const keys = new Set<string>();
 	for (const row of rows) {
-		for (const value of [row.contentMarkdown, row.coverImage ?? '']) {
+		for (const value of [row.contentMarkdown, row.contentMarkdownEn ?? '', row.coverImage ?? '']) {
 			for (const match of value.matchAll(/[A-Za-z0-9]{32}\.(?:png|jpg|jpeg|webp|gif)/g)) keys.add(match[0]);
 		}
 	}

@@ -7,7 +7,7 @@ import { createPost, getPublishedPost, listPublishedPosts, PostError, updatePost
 import { normalizeSlug } from '../posts/publishing.js';
 import { flattenIssues } from '../markdown/schema.js';
 import { renderMarkdown } from '../markdown/render.js';
-import { apiMessage } from '../i18n/index.js';
+import { apiMessage, requestLocale } from '../i18n/index.js';
 import type { ApiHandler } from './types.js';
 import { getSessionUser, requireUser } from './auth.js';
 import { READER_CACHE_HEADERS } from '../posts/audience.js';
@@ -34,7 +34,7 @@ export const handleListPosts: ApiHandler = async (req, res, deps, url) => {
 		sendJson(res, 400, { error: 'validation', issues: flattenIssues(parsed.error) }); return;
 	}
 	const user = await getSessionUser(req, deps);
-	sendJson(res, 200, await listPublishedPosts({ ...deps, viewerRole: user?.role ?? null }, parsed.data), READER_CACHE_HEADERS);
+	sendJson(res, 200, await listPublishedPosts({ ...deps, viewerRole: user?.role ?? null, locale: requestLocale(req) }, parsed.data), READER_CACHE_HEADERS);
 };
 
 /**
@@ -49,7 +49,7 @@ export const handleListPosts: ApiHandler = async (req, res, deps, url) => {
 export const handleGetPost: ApiHandler = async (req, res, deps, _url, slug) => {
 	const user = await getSessionUser(req, deps);
 	const post = /^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(slug)
-		? await getPublishedPost({ ...deps, viewerRole: user?.role ?? null }, normalizeSlug(slug)) : null;
+		? await getPublishedPost({ ...deps, viewerRole: user?.role ?? null, locale: requestLocale(req) }, normalizeSlug(slug)) : null;
 	sendJson(res, post ? 200 : 404, post ?? { error: 'not_found' }, READER_CACHE_HEADERS);
 };
 
@@ -157,7 +157,8 @@ export const handleAdminPosts: ApiHandler = async (req, res, deps, url, id) => {
 			authorName: row.authorId ? authors.get(row.authorId) ?? null : null,
 			publishedAt: row.publishedAt?.toISOString() ?? null, publishAt: row.publishAt?.toISOString() ?? null,
 			updatedAt: row.updatedAt.toISOString(),
-			...(id ? { contentMarkdown: row.contentMarkdown, contentHtml: row.contentHtml, coverImage: row.coverImage } : {})
+			...(id ? { contentMarkdown: row.contentMarkdown, contentHtml: row.contentHtml, coverImage: row.coverImage,
+				titleEn: row.titleEn, descriptionEn: row.descriptionEn, contentMarkdownEn: row.contentMarkdownEn } : {})
 		});
 	}
 	sendJson(res, 200, id ? items[0] : { items, total: page?.total ?? 0, counts: page?.counts });

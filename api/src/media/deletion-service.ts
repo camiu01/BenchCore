@@ -16,10 +16,10 @@ import { managedImageKey, managedImageKeys, removeImageReferences } from './refe
  */
 export async function imageUsage(posts: PostRepository, key: string) {
 	const rows = (await posts.listAll())
-		.filter((row) => managedImageKeys(row.contentMarkdown, row.coverImage ?? '').includes(key))
+		.filter((row) => managedImageKeys(`${row.contentMarkdown}\n${row.contentMarkdownEn ?? ''}`, row.coverImage ?? '').includes(key))
 		.sort((a, b) => a.id.localeCompare(b.id));
 	const version = createHash('sha256').update(JSON.stringify(rows.map((row) => ({
-		id: row.id, content: row.contentMarkdown, cover: row.coverImage, updatedAt: row.updatedAt
+		id: row.id, content: row.contentMarkdown, contentEn: row.contentMarkdownEn, cover: row.coverImage, updatedAt: row.updatedAt
 	})))).digest('hex');
 	return { rows, version };
 }
@@ -39,12 +39,13 @@ export async function deleteManagedImage(
 	if (usage.version !== version) return 'conflict';
 	const patches = await Promise.all(usage.rows.map(async (row) => {
 		const contentMarkdown = removeImageReferences(row.contentMarkdown, key);
-		if (managedImageKeys(contentMarkdown, '').includes(key)) {
+		const contentMarkdownEn = row.contentMarkdownEn === null ? null : removeImageReferences(row.contentMarkdownEn, key);
+		if (managedImageKeys(`${contentMarkdown}\n${contentMarkdownEn ?? ''}`, '').includes(key)) {
 			throw new Error('image_reference_cleanup_failed');
 		}
 		const rendered = await renderMarkdown(contentMarkdown, { mediaPrefix: '/api/media' });
 		return {
-			id: row.id, expectedUpdatedAt: row.updatedAt, contentMarkdown, contentHtml: rendered.html,
+			id: row.id, expectedUpdatedAt: row.updatedAt, contentMarkdown, contentHtml: rendered.html, contentMarkdownEn,
 			coverImage: managedImageKey(row.coverImage ?? '') === key ? null : row.coverImage
 		};
 	}));

@@ -13,6 +13,6 @@ import { managedImageKeys } from './references.js';
  */
 export async function isReaderMedia(posts: PostRepository, key: string): Promise<boolean> {
 	const rows = (await posts.listMediaCandidates(key))
-		.filter((row) => managedImageKeys(row.contentMarkdown, row.coverImage ?? '').includes(key));
+		.filter((row) => managedImageKeys(`${row.contentMarkdown}\n${row.contentMarkdownEn ?? ''}`, row.coverImage ?? '').includes(key));
 	return rows.length > 0 && rows.every((row) => row.audience === 'readers');
 }

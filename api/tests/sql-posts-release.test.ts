@@ -82,7 +82,7 @@ describe('post SQL release contracts', () => {
 	});
 
 	it('compares media-reference versions and signals conflicts without claiming a partial success', async () => {
-		const patch = { id: 'post', expectedUpdatedAt: now, contentMarkdown: 'New', contentHtml: '<p>New</p>', coverImage: null };
+		const patch = { id: 'post', expectedUpdatedAt: now, contentMarkdown: 'New', contentHtml: '<p>New</p>', contentMarkdownEn: null, coverImage: null };
 		const capture = fixture([[['post']]]);
 		expect(await capture.posts.updateMediaReferences([patch])).toBe(true);
 		expect(capture.queries[0]?.sql).toContain('"posts"."updated_at" =');

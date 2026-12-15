@@ -36,7 +36,10 @@ const detailSchema = z.object({
 	publishedAt: z.iso.datetime({ offset: true }).nullable(),
 	publishAt: z.iso.datetime({ offset: true }).nullable(),
 	coverImage: z.string().nullable(),
-	contentMarkdown: z.string()
+	contentMarkdown: z.string(),
+	titleEn: z.string().nullable().default(null),
+	descriptionEn: z.string().nullable().default(null),
+	contentMarkdownEn: z.string().nullable().default(null)
 });
 const listSchema = z.object({
 	items: z.array(rowSchema),

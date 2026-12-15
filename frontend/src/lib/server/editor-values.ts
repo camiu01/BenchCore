@@ -16,6 +16,9 @@ export interface EditorValues {
 	publishAt: string;
 	coverImage: string;
 	content: string;
+	titleEn: string;
+	descriptionEn: string;
+	contentEn: string;
 }
 
 const payloadSchema = z.object({
@@ -29,7 +32,10 @@ const payloadSchema = z.object({
 	contentMarkdown: z.string(),
 	publishedAt: z.iso.datetime().nullable(),
 	publishAt: z.iso.datetime().nullable(),
-	coverImage: z.string().nullable()
+	coverImage: z.string().nullable(),
+	titleEn: z.string().max(200),
+	descriptionEn: z.string().max(500),
+	contentMarkdownEn: z.string()
 });
 
 /**
@@ -48,7 +54,10 @@ export function blankValues(): EditorValues {
 		publishedAt: '',
 		publishAt: '',
 		coverImage: '',
-		content: ''
+		content: '',
+		titleEn: '',
+		descriptionEn: '',
+		contentEn: ''
 	};
 }
 
@@ -110,7 +119,10 @@ export function payloadFromValues(values: EditorValues): z.infer<typeof payloadS
 		contentMarkdown: values.content,
 		publishedAt: editorDate(values.publishedAt),
 		publishAt: editorDate(values.publishAt),
-		coverImage: values.coverImage.trim() || null
+		coverImage: values.coverImage.trim() || null,
+		titleEn: values.titleEn,
+		descriptionEn: values.descriptionEn,
+		contentMarkdownEn: values.contentEn
 	});
 }
 

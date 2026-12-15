@@ -11,6 +11,8 @@ import { flattenIssues, slugField } from '../markdown/schema.js';
 import { canTransition, isPublic, normalizeSlug } from './publishing.js';
 import { canReadPost, type PostAudience, type ViewerRole } from './audience.js';
 import { PostError, postNotFound, slugConflict } from './post-error.js';
+import { localizedText, translationFields, translationPatch } from './translation.js';
+import type { ApiLocale } from '../i18n/index.js';
 
 export { PostError } from './post-error.js';
 
@@ -23,6 +25,7 @@ export interface PostServiceDeps {
 	users: UserRepository;
 	viewerRole?: ViewerRole;
 	likes?: LikeRepository;
+	locale?: ApiLocale | undefined;
 }
 
 /**
@@ -39,7 +42,8 @@ export const createPostSchema = z.object({
 	publishedAt: z.iso.datetime({ offset: true }).nullable().optional(),
 	publishAt: z.iso.datetime({ offset: true }).nullable().optional(),
 	contentMarkdown: z.string().min(1).max(200_000),
-	coverImage: z.string().max(500).nullable().optional()
+	coverImage: z.string().max(500).nullable().optional(),
+	...translationFields
 });
 
 /**
@@ -126,7 +130,7 @@ async function findBacklinks(
 		.filter((row) => row.slug !== slug && isPublic(row.status, row.publishedAt, now)
 			&& (!row.publishAt || row.publishAt <= now)
 			&& canReadPost(row.audience, deps.viewerRole) && pattern.test(row.contentMarkdown))
-		.map((row) => ({ slug: row.slug, title: row.title }));
+		.map((row) => ({ slug: row.slug, title: localizedText(row, deps.locale).title }));
 }
 
 /**
@@ -143,11 +147,12 @@ async function toListItem(
 	const authorName = row.authorId !== null && authors?.has(row.authorId)
 		? authors.get(row.authorId) ?? null
 		: await resolveAuthorName(deps.users, row.authorId);
+	const text = localizedText(row, deps.locale);
 	return {
 		id: row.id,
 		slug: row.slug,
-		title: row.title,
-		description: canReadPost(row.audience, deps.viewerRole) ? row.description : '',
+		title: text.title,
+		description: canReadPost(row.audience, deps.viewerRole) ? text.description : '',
 		audience: row.audience,
 		locked: !canReadPost(row.audience, deps.viewerRole),
 		tags: row.tags,
@@ -215,7 +220,7 @@ export async function getPublishedPost(
 	if (item.locked) {
 		return { ...item, contentHtml: '', coverImage: null, readingMinutes: 0, backlinks: [] };
 	}
-	const rendered = await renderMarkdown(row.contentMarkdown, { mediaPrefix: '/api/media' });
+	const rendered = await renderMarkdown(localizedText(row, deps.locale).contentMarkdown, { mediaPrefix: '/api/media' });
 	return {
 		...item,
 		contentHtml: rendered.html,
@@ -257,6 +262,7 @@ export async function createPost(
 		contentMarkdown: parsed.contentMarkdown,
 		contentHtml: rendered.html,
 		coverImage: parsed.coverImage ?? null,
+		...translationPatch(parsed, null),
 		authorId: authorId ?? null,
 		...dates
 	});
@@ -352,6 +358,7 @@ async function buildUpdatePatch(deps: PostServiceDeps, row: PostRow,
 		contentMarkdown: parsed.contentMarkdown ?? row.contentMarkdown,
 		contentHtml: rendered?.html ?? row.contentHtml,
 		coverImage: parsed.coverImage === undefined ? row.coverImage : parsed.coverImage,
+		...translationPatch(parsed, row),
 		...publishingDates(parsed, row)
 	};
 }

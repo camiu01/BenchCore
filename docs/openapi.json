@@ -5087,6 +5087,24 @@
 							"string",
 							"null"
 						]
+					},
+					"titleEn": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"descriptionEn": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"contentMarkdownEn": {
+						"type": [
+							"string",
+							"null"
+						]
 					}
 				},
 				"required": [
@@ -5104,7 +5122,10 @@
 					"publishAt",
 					"contentMarkdown",
 					"contentHtml",
-					"coverImage"
+					"coverImage",
+					"titleEn",
+					"descriptionEn",
+					"contentMarkdownEn"
 				]
 			},
 			"AdminPostPage": {
@@ -6429,6 +6450,39 @@
 								"type": "null"
 							}
 						]
+					},
+					"titleEn": {
+						"anyOf": [
+							{
+								"type": "string",
+								"maxLength": 200
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"descriptionEn": {
+						"anyOf": [
+							{
+								"type": "string",
+								"maxLength": 500
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"contentMarkdownEn": {
+						"anyOf": [
+							{
+								"type": "string",
+								"maxLength": 200000
+							},
+							{
+								"type": "null"
+							}
+						]
 					}
 				},
 				"required": [
@@ -6525,6 +6579,39 @@
 							{
 								"type": "string",
 								"maxLength": 500
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"titleEn": {
+						"anyOf": [
+							{
+								"type": "string",
+								"maxLength": 200
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"descriptionEn": {
+						"anyOf": [
+							{
+								"type": "string",
+								"maxLength": 500
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"contentMarkdownEn": {
+						"anyOf": [
+							{
+								"type": "string",
+								"maxLength": 200000
 							},
 							{
 								"type": "null"
