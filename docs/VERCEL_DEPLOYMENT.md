@@ -57,6 +57,7 @@ Set these environment variables for the intended deployment environments:
 | `DATABASE_POOL_LIFETIME_SECONDS` | Optional integer 30–3600; default 300 on both targets |
 | `SITE_URL` | Exact canonical HTTPS origin, no path |
 | `PUBLIC_SITE_URL` | Same canonical HTTPS origin |
+| `GOOGLE_SITE_VERIFICATION` | Optional Search Console token; renders a `google-site-verification` meta tag |
 | `PUBLIC_API_URL` | Optional standalone Node/development setting; Vercel server calls use the injected binding instead |
 | `API_ALLOWED_ORIGINS` | Comma-separated exact HTTPS origins, including any branch aliases used for mutations |
 | `MEDIA_STORAGE` | `r2` |

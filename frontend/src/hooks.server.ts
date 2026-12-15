@@ -34,8 +34,21 @@ function resolveWithLanguage(
 ): Promise<Response> {
 	return resolve(event, {
 		transformPageChunk: ({ html }) =>
-			html.replace('<html lang="en"', `<html lang="${event.locals.locale}"`)
+			html
+				.replace('<html lang="en"', `<html lang="${event.locals.locale}"`)
+				.replace('</head>', `${siteVerificationTag()}</head>`)
 	});
+}
+
+/**
+ * @brief Builds the optional Google Search Console tag from GOOGLE_SITE_VERIFICATION.
+ * @return Meta tag, or an empty string when unset or malformed.
+ */
+function siteVerificationTag(): string {
+	const token = process.env['GOOGLE_SITE_VERIFICATION']?.trim() ?? '';
+	return /^[A-Za-z0-9_-]{10,100}$/.test(token)
+		? `<meta name="google-site-verification" content="${token}" />`
+		: '';
 }
 /**
  * @brief Applies existing page authentication and nonce-backed response security.
