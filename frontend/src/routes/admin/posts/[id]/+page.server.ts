@@ -42,7 +42,10 @@ export const load: PageServerLoad = async ({ params, request }) => {
 		publishedAt: post.publishedAt ?? '',
 		publishAt: post.publishAt ?? '',
 		coverImage: post.coverImage ?? '',
-		content: post.contentMarkdown
+		content: post.contentMarkdown,
+		titleEn: post.titleEn ?? '',
+		descriptionEn: post.descriptionEn ?? '',
+		contentEn: post.contentMarkdownEn ?? ''
 	};
 	return {
 		values,

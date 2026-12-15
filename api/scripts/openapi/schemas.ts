@@ -115,7 +115,10 @@ export const responseSchemas = {
 		adminPost.extend({
 			contentMarkdown: text,
 			contentHtml: text,
-			coverImage: text.nullable()
+			coverImage: text.nullable(),
+			titleEn: text.nullable(),
+			descriptionEn: text.nullable(),
+			contentMarkdownEn: text.nullable()
 		})
 	),
 	AdminPostPage: input(

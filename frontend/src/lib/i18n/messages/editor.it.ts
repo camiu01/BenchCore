@@ -19,6 +19,9 @@ export const editorIt: Record<keyof typeof editorEn, string> = {
 	'editor.field.publishAt': 'Programma la pubblicazione (vuoto = nessuna)',
 	'editor.field.cover': 'Immagine di copertina (URL o chiave media)',
 	'editor.field.content': 'Contenuto (Markdown + [[wikilinks]])',
+	'editor.translation.summary': 'Traduzione inglese (facoltativa)',
+	'editor.translation.help':
+		'Chi sceglie l’inglese vede questi campi. Lascia un campo vuoto per mostrare il testo originale.',
 	'editor.field.contentUploadHint':
 		'Posiziona il cursore dove vuoi le immagini, poi seleziona i file qui sotto o trascinali qui. Le immagini vengono inserite in automatico.',
 	'editor.field.attachImage': 'Allega immagine (png/jpg/webp/gif, max 5 MiB)',

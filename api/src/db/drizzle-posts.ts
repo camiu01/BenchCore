@@ -202,6 +202,7 @@ class DrizzlePosts implements PostRepository {
 	async listMediaCandidates(key: string) {
 		return this.db.select().from(posts).where(or(
 			sql`position(${key} in ${posts.contentMarkdown}) > 0`,
+			sql`position(${key} in coalesce(${posts.contentMarkdownEn}, '')) > 0`,
 			sql`position(${key} in ${posts.coverImage}) > 0`
 		));
 	}

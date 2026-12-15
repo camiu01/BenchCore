@@ -7,6 +7,7 @@
 	import DateTimeField from './DateTimeField.svelte';
 	import PostImages from './PostImages.svelte';
 	import PostDeleteConfirmation from './PostDeleteConfirmation.svelte';
+	import TranslationFields from './TranslationFields.svelte';
 	import EditorStatus from './EditorStatus.svelte';
 	import WikilinkOptions from './WikilinkOptions.svelte';
 	import CategoryField from './CategoryField.svelte';
@@ -305,6 +306,11 @@
 					<WikilinkOptions matches={wikiMatches} active={wikiActive} onselect={insertWikilink} />
 				</div>
 			</div>
+			<TranslationFields
+				bind:titleEn={draft.titleEn}
+				bind:descriptionEn={draft.descriptionEn}
+				bind:contentEn={draft.contentEn}
+			/>
 		</div>
 		<div class="btn-row editor-actions">
 			<button class="btn btn-accent" type="submit" formaction="?/save" disabled={editingMedia}>

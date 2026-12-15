@@ -15,7 +15,10 @@ const fields = {
 	publishedAt: 'published_at',
 	publishAt: 'publish_at',
 	coverImage: 'cover_image',
-	content: 'content'
+	content: 'content',
+	titleEn: 'titleEn',
+	descriptionEn: 'descriptionEn',
+	contentEn: 'contentEn'
 };
 
 /** @brief Normalizes persisted field representations. @param key Field. @param value Text. @return Comparable text. */

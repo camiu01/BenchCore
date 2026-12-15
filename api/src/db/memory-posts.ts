@@ -78,6 +78,7 @@ class MemoryPosts implements PostRepository {
 		const now = new Date();
 		const row: PostRow = {
 			...input, audience: input.audience ?? 'public', category: input.category ?? null, publishAt: input.publishAt ?? null,
+			titleEn: input.titleEn ?? null, descriptionEn: input.descriptionEn ?? null, contentMarkdownEn: input.contentMarkdownEn ?? null,
 			searchVector: `${input.title} ${input.description} ${input.contentMarkdown}`,
 			createdAt: now, updatedAt: now
 		};
@@ -184,7 +185,7 @@ class MemoryPosts implements PostRepository {
 	 */
 	async listMediaCandidates(key: string) {
 		return [...this.rows.values()].filter((row) =>
-			row.contentMarkdown.includes(key) || row.coverImage?.includes(key));
+			row.contentMarkdown.includes(key) || row.contentMarkdownEn?.includes(key) || row.coverImage?.includes(key));
 	}
 
 	/**
