@@ -156,6 +156,10 @@ describe('private R2 uploads', () => {
 		const provider = createR2Storage(env, { send } as unknown as R2Client, signer);
 		const url = new URL((await provider.readUrl!(key))!);
 		expect(url.searchParams.get('X-Amz-Expires')).toBe('60');
+		expect(url.searchParams.get('response-cache-control')).toBe('private, no-store');
+		const cached = new URL((await provider.readUrl!(key, true))!);
+		expect(cached.searchParams.get('X-Amz-Expires')).toBe('600');
+		expect(cached.searchParams.get('response-cache-control')).toBe('private, max-age=300');
 		const ticket = signUploadTicket({ record, owner, expires: Date.now() + 60_000 }, env.R2_UPLOAD_SECRET);
 		expect(await provider.direct!.complete(ticket, owner)).toEqual(record);
 		expect(send.mock.calls.every(([command]) => command instanceof GetObjectCommand)).toBe(true);

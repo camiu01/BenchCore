@@ -147,12 +147,15 @@ export async function renderMarkdown(
 		],
 		allowedAttributes: {
 			a: ['href', 'title'],
-			img: ['src', 'alt', 'title'],
+			img: ['src', 'alt', 'title', 'loading', 'decoding'],
 			code: ['class'],
 			th: ['align'],
 			td: ['align']
 		},
-		allowedClasses: { code: ['language-*'] }
+		allowedClasses: { code: ['language-*'] },
+		transformTags: {
+			img: (tagName, attribs) => ({ tagName, attribs: { ...attribs, loading: 'lazy', decoding: 'async' } })
+		}
 	});
 	const linked = resolveWikiLinks(clean, tokenizedLinksLabels(tokenized.source), tokenized.links, options.knownSlugs);
 	const prefixed =

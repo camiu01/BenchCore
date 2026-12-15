@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 import type { IncomingMessage } from 'node:http';
 import type { ServerResponse } from 'node:http';
 import { flattenIssues } from '../markdown/schema.js';
-import { sanitizeKey } from '../media/storage.js';
+import { PUBLIC_MEDIA_CACHE, sanitizeKey } from '../media/storage.js';
 import { imageUsage } from '../media/deletion-service.js';
 import { apiMessage } from '../i18n/index.js';
 import type { ApiDeps, ApiHandler } from './types.js';
@@ -85,9 +85,9 @@ export const handleMedia: ApiHandler = async (req, res, deps, _url, key) => {
  */
 async function sendMedia(req: IncomingMessage, res: ServerResponse, deps: ApiDeps, key: string, restricted: boolean): Promise<void> {
 	if (deps.media.readUrl) {
-		const location = await deps.media.readUrl(key);
+		const location = await deps.media.readUrl(key, !restricted);
 		if (!location) { sendJson(res, 404, { error: 'not_found' }); return; }
-		res.writeHead(307, { location, 'cache-control': 'private, no-store' }); res.end(); return;
+		res.writeHead(307, { location, 'cache-control': restricted ? 'private, no-store' : PUBLIC_MEDIA_CACHE }); res.end(); return;
 	}
 	const file = await deps.media.load(key);
 	if (!file) { sendJson(res, 404, { error: 'not_found' }); return; }

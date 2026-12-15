@@ -103,6 +103,12 @@ describe('validateFrontmatter', () => {
 });
 
 describe('renderMarkdown', () => {
+	it('lazy-loads article images and ignores author loading attributes', async () => {
+		const rendered = await renderMarkdown('![a](/api/media/x.png)\n\n<img src="/y.png" loading="eager" onerror="x()">');
+		expect(rendered.html.match(/loading="lazy" decoding="async"/g)).toHaveLength(2);
+		expect(rendered.html).not.toContain('eager');
+		expect(rendered.html).not.toContain('onerror');
+	});
 	it('renders headings and paragraphs', async () => {
 		const rendered = await renderMarkdown('# Hi\n\nHello.');
 		expect(rendered.html).toContain('<h1 id="hi">');

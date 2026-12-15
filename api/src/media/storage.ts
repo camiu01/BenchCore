@@ -22,6 +22,10 @@ const ALLOWED_MIME: Record<string, string> = {
 
 /** Maximum accepted upload size: 5 MiB. */
 export const MAX_MEDIA_BYTES = 5 * 1024 * 1024;
+/** @brief Seconds a browser may reuse a public image before asking the API again. */
+export const PUBLIC_MEDIA_SECONDS = 300;
+/** @brief Browser-only cache policy for public images; shared caches stay disabled. */
+export const PUBLIC_MEDIA_CACHE = `private, max-age=${PUBLIC_MEDIA_SECONDS}`;
 
 /** @brief Validated sidecar metadata, never trusted as a filesystem path. */
 export const mediaRecord = z.object({
@@ -75,8 +79,8 @@ export interface StorageProvider {
 		/** @brief Checks the object and publishes metadata for the same administrator. */
 		complete(ticket: string, owner: string): Promise<StoredMedia>;
 	};
-	/** @brief Optional redirect URL for files larger than serverless response limits. */
-	readUrl?(key: string): Promise<string | null>;
+	/** @brief Optional redirect URL for files larger than serverless response limits; `cacheable` lets browsers keep public images briefly. */
+	readUrl?(key: string, cacheable?: boolean): Promise<string | null>;
 	/**
 	 * @brief Stores an upload and returns its record.
 	 * @param data The file bytes.

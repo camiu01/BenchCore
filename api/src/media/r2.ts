@@ -6,7 +6,7 @@ import { randomUUID } from 'node:crypto';
 import { CopyObjectCommand, DeleteObjectCommand, GetObjectCommand, HeadObjectCommand, ListObjectsV2Command,
 	PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { mediaRecord, sanitizeKey, validateUpload, type StorageProvider, type StoredMedia } from './storage.js';
+import { mediaRecord, PUBLIC_MEDIA_CACHE, PUBLIC_MEDIA_SECONDS, sanitizeKey, validateUpload, type StorageProvider, type StoredMedia } from './storage.js';
 import { r2Settings, signUploadTicket, verifyUploadTicket, type R2Settings } from './r2-settings.js';
 
 const privateRecord = mediaRecord.extend({ objectKey: mediaRecord.shape.key });
@@ -166,14 +166,16 @@ class R2Storage implements StorageProvider {
 	/**
 	 * @brief Redirects public media to short-lived R2 GET URLs, avoiding function payload limits.
 	 * @param key Opaque key.
+	 * @param cacheable Whether browsers may keep the bytes for the public media window.
 	 * @return Signed read URL or null for uncompleted objects.
 	 */
-	async readUrl(key: string): Promise<string | null> {
+	async readUrl(key: string, cacheable = false): Promise<string | null> {
 		const record = await this.metadata(key);
 		if (!record) { return null; }
 		return this.signer(this.client as S3Client, new GetObjectCommand({ Bucket: this.settings.bucket,
 			Key: `objects/${record.objectKey}`, ResponseContentType: record.mime,
-			ResponseCacheControl: 'private, no-store' }), { expiresIn: 60 });
+			ResponseCacheControl: cacheable ? PUBLIC_MEDIA_CACHE : 'private, no-store' }),
+		{ expiresIn: cacheable ? PUBLIC_MEDIA_SECONDS * 2 : 60 });
 	}
 
 	/**
