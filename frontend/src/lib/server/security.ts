@@ -45,7 +45,7 @@ export function secureResponse(
 		path === '/language' ||
 		path.startsWith('/api/') ||
 		response.status >= 400 ||
-		event.request.method !== 'GET'
+		!['GET', 'HEAD'].includes(event.request.method)
 	) {
 		response.headers.set('cache-control', 'no-store');
 		response.headers.set('x-robots-tag', 'noindex, nofollow');

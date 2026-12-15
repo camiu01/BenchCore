@@ -63,6 +63,15 @@ describe('session and response protection', () => {
 		expect(fetcher).toHaveBeenCalledTimes(3);
 	});
 
+	it('lets crawlers index public posts fetched with HEAD', () => {
+		const url = new URL('/posts/example', 'https://example.com');
+		const response = secureResponse(new Response('ok'), {
+			url,
+			request: new Request(url, { method: 'HEAD' })
+		});
+		expect(response.headers.get('x-robots-tag')).toBeNull();
+	});
+
 	it.each(['/admin', '/admin/posts/new', '/login', '/logout'])('never caches %s', (path) => {
 		const url = new URL(path, 'https://example.com');
 		const response = secureResponse(new Response(null, { status: 303 }), {
