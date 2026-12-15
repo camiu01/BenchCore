@@ -12,6 +12,7 @@ import { responseSchemas } from './schemas.js';
 import { errorResponses, operation, type Paths } from './helpers.js';
 import { setupPaths, setupSchemas } from './setup.js';
 import { diagnosticPaths, diagnosticSchemas } from './diagnostics.js';
+import { tokenPaths, tokenSchemas } from './tokens.js';
 
 const manifest: { version: string } = JSON.parse(
 	readFileSync(new URL('../../package.json', import.meta.url), 'utf8')
@@ -32,7 +33,8 @@ const paths: Paths = {
 	...authPaths,
 	...postPaths,
 	...mediaPaths,
-	...publishingPaths
+	...publishingPaths,
+	...tokenPaths
 };
 
 export const openapi = {
@@ -74,7 +76,13 @@ export const openapi = {
 				in: 'cookie',
 				name: SESSION_COOKIE,
 				description:
-					'Opaque HttpOnly SameSite=Lax cookie obtained from login; Secure in production. No bearer-token API exists. Admin role is documented per operation, not an OAuth scope.'
+					'Opaque HttpOnly SameSite=Lax cookie obtained from login; Secure in production. Admin role is documented per operation, not an OAuth scope.'
+			},
+			token: {
+				type: 'http',
+				scheme: 'bearer',
+				description:
+					'Personal API token (`bc_` prefix) issued by an administrator. Accepted only by the MCP endpoint; scope read or admin.'
 			}
 		},
 		schemas: {
@@ -85,6 +93,7 @@ export const openapi = {
 			...postSchemas,
 			...mediaSchemas,
 			...publishingSchemas,
+			...tokenSchemas,
 			Health: {
 				type: 'object',
 				required: ['status'],

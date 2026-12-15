@@ -24,7 +24,8 @@
 		{ href: '/admin/comments', label: `[04] ${t('admin.nav.comments')}` },
 		{ href: '/admin/users', label: `[05] ${t('admin.nav.users')}` },
 		{ href: '/account', label: `[06] ${t('admin.nav.account')}` },
-		{ href: '/admin/audit', label: `[07] ${t('security.audit')}` }
+		{ href: '/admin/audit', label: `[07] ${t('security.audit')}` },
+		{ href: '/admin/tokens', label: `[08] ${t('security.tokens.nav')}` }
 	]);
 </script>
 

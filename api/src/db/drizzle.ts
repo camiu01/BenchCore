@@ -13,13 +13,15 @@ import type {
 	TagRepository,
 	UserRepository,
 	CommentRepository,
-	LikeRepository
+	LikeRepository,
+	TokenRepository
 } from './repositories.js';
 import { postTags, sessions, tags, users, type TagRow } from './schema.js';
 
 export { createDrizzlePosts } from './drizzle-posts.js';
 import { createDrizzleUsers } from './drizzle-users.js';
 import { createDrizzleSecurity } from './drizzle-security.js';
+import { createDrizzleTokens } from './drizzle-tokens.js';
 import type { SecurityRepository } from './security-repository.js';
 export { createDrizzleUsers } from './drizzle-users.js';
 
@@ -149,6 +151,7 @@ export function createDrizzleRepos(db: AppDb): {
 	comments: CommentRepository;
 	likes: LikeRepository;
 	security: SecurityRepository;
+	tokens: TokenRepository;
 } {
 	const users = createDrizzleUsers(db);
 	const sessions = createDrizzleSessions(db);
@@ -160,6 +163,7 @@ export function createDrizzleRepos(db: AppDb): {
 		tags,
 		comments: createDrizzleComments(db),
 		likes: createDrizzleLikes(db),
-		security: createDrizzleSecurity(db)
+		security: createDrizzleSecurity(db),
+		tokens: createDrizzleTokens(db)
 	};
 }

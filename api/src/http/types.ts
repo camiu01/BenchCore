@@ -9,6 +9,7 @@ import type {
 	PostRepository,
 	SessionRepository,
 	TagRepository,
+	TokenRepository,
 	UserRepository
 } from '../db/repositories.js';
 import type { PasswordResetDelivery } from '../auth/password-reset-delivery.js';
@@ -28,6 +29,7 @@ export interface ApiDeps {
 	comments: CommentRepository;
 	likes: LikeRepository;
 	security: SecurityRepository;
+	tokens?: TokenRepository;
 	totpKey?: string;
 	media: StorageProvider;
 	passwordReset?: { delivery: PasswordResetDelivery; siteUrl: string };

@@ -3,7 +3,7 @@
 
 # TODO
 
-> Last reviewed: 2026-12-07
+> Last reviewed: 2026-12-15
 
 BenchCore roadmap. Open items carry their target version in parentheses.
 Release history lives in [CHANGELOG.md](CHANGELOG.md); setup and structure in [README.md](README.md).
@@ -18,7 +18,10 @@ A completed contract is not itself a production-readiness or API-freeze claim.
   PUT updates, stable errors, null/omission semantics and UUID/slug lookups. (1.0.0)
 - [ ] **Live integration gaps** — close live Node/Vercel integration gaps and add contract regressions for
   identified risks before declaring API v1 stable. (1.0.0)
-- [ ] **Public API tokens** — Blocked: deferred, do not implement yet.
+- [ ] **MCP OAuth** — add OAuth 2.1 authorization on top of personal tokens so the MCP endpoint can be
+  used as a claude.ai connector.
+- [x] **Personal API tokens and MCP** — admin-issued read/admin bearer tokens and a stateless MCP
+  endpoint for post tools.
 - [x] **Versioning policy** — document a prospective major/minor/patch policy preserving `/api/*`,
   partial PUT and null/omission semantics; stable approval remains separate.
 - [x] **Generic health and private diagnostics** — retain generic public probes; add administrator-only

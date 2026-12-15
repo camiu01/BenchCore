@@ -61,6 +61,19 @@ export function securityHeaders(res: ServerResponse, secure: boolean): void {
 }
 
 /**
+ * @brief Accepts trusted browser origins, plus origin-less bearer calls to the MCP endpoint.
+ * @param req Request.
+ * @param url Parsed URL.
+ * @param origins Trusted origins.
+ * @return Whether the mutation may proceed.
+ */
+function originAllowed(req: IncomingMessage, url: URL, origins: Set<string>): boolean {
+	const origin = req.headers.origin;
+	if (origin) { return origins.has(origin); }
+	return url.pathname === '/api/mcp' && /^Bearer /.test(req.headers.authorization ?? '') && !req.headers.cookie;
+}
+
+/**
  * @brief Creates a rate limiter isolated to a server instance; proxy headers are not trusted.
  * @param deps API dependencies and limits.
  * @return Guard that sends 403 or 429 when requests are rejected.
@@ -80,7 +93,7 @@ export function createSecurityGuard(deps: ApiDeps): (req: IncomingMessage, res: 
 	return (req, res, url) => {
 		const now = Date.now();
 		const mutating = !['GET', 'HEAD', 'OPTIONS'].includes(req.method ?? 'GET');
-		if (mutating && (!req.headers.origin || !origins.has(req.headers.origin))) {
+		if (mutating && !originAllowed(req, url, origins)) {
 			sendJson(res, 403, { error: 'forbidden', message: apiMessage(req, 'origin.untrusted') });
 			return false;
 		}

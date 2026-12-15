@@ -19,11 +19,13 @@ import type {
 	PostRepository,
 	SessionRepository,
 	TagRepository,
+	TokenRepository,
 	UserRepository
 } from '../src/db/repositories.js';
 import { createLocalStorage, type StorageProvider } from '../src/media/storage.js';
 import type { ApiDeps } from '../src/server.js';
 import { createMemorySecurity } from '../src/db/memory-security.js';
+import { createMemoryTokens } from '../src/db/memory-tokens.js';
 import type { SecurityEvent, SecurityRepository } from '../src/db/security-repository.js';
 
 /**
@@ -38,6 +40,7 @@ export interface TestRepos {
 	likes: LikeRepository;
 	media: StorageProvider;
 	security: SecurityRepository;
+	tokens: TokenRepository;
 }
 
 /**
@@ -59,6 +62,7 @@ export function createTestRepos(): TestRepos {
 		tags,
 		comments: createMemoryComments(),
 		likes,
+		tokens: createMemoryTokens(users),
 		media: createLocalStorage(mkdtempSync(join(tmpdir(), 'blog-media-')))
 	};
 }

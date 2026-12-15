@@ -61,7 +61,9 @@ const auditSchema = z.object({
 					'totp.disabled',
 					'posts.deleted',
 					'comment.moderated',
-					'comment.deleted'
+					'comment.deleted',
+					'token.created',
+					'token.revoked'
 				]),
 				actorId: z.uuid().nullable(),
 				targetId: z.uuid().nullable(),

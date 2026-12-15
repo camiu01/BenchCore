@@ -109,6 +109,11 @@ describe('current OpenAPI contract', () => {
 		const ids = operations.map(({ operation }) => operation.operationId);
 		expect(new Set(ids).size).toBe(ids.length);
 		for (const { key, method, operation } of operations) {
+			if (key === 'POST /api/mcp') {
+				expect(operation.security, key).toEqual([{ token: [] }]);
+				expect(operation.parameters, key).toContainEqual(expect.objectContaining({ name: 'Origin', required: false }));
+				continue;
+			}
 			if (['post', 'put', 'patch', 'delete'].includes(method)) {
 				expect(operation.parameters, key).toContainEqual(
 					expect.objectContaining({

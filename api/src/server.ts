@@ -24,6 +24,8 @@ import {
 } from './http/accounts.js';
 import { handlePrepareUpload, handleCompleteUpload } from './http/direct-media.js';
 import { handleGraph } from './http/graph.js';
+import { handleMcp } from './http/mcp.js';
+import { handleAdminTokens } from './http/tokens.js';
 import { handlePostPreview } from './http/post-preview.js';
 import { handleObsidianImport } from './http/obsidian.js';
 import { handleCategories, handleAdminCategories } from './http/categories.js';
@@ -84,6 +86,9 @@ const routes: { path: RegExp; handlers: Record<string, ApiHandler> }[] = [
 	{ path: /^\/api\/admin\/comments$/, handlers: { GET: handleAdminComments } },
 	{ path: /^\/api\/admin\/comments\/([^/]+)$/, handlers: { PATCH: handleAdminComment, DELETE: handleAdminComment } },
 	{ path: /^\/api\/admin\/users$/, handlers: { GET: handleUsers, POST: handleUsers } },
+	{ path: /^\/api\/admin\/tokens$/, handlers: { GET: handleAdminTokens, POST: handleAdminTokens } },
+	{ path: /^\/api\/admin\/tokens\/([^/]+)$/, handlers: { DELETE: handleAdminTokens } },
+	{ path: /^\/api\/mcp$/, handlers: { POST: handleMcp } },
 	{ path: /^\/api\/admin\/media\/([^/]+)$/, handlers: { GET: handleAdminMedia, DELETE: handleAdminMedia } },
 	{ path: /^\/api\/admin\/users\/([^/]+)$/, handlers: { PATCH: handleUsers } },
 	{ path: /^\/api\/render$/, handlers: { POST: handleRenderPreview } },

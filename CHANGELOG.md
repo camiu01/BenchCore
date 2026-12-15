@@ -10,7 +10,25 @@ Version 1.0.0-rc.1 is prepared locally. No tag, hosted release or deployment is 
 
 ## [Unreleased]
 
+### Added
+
+- Personal API tokens (`bc_` prefix, SHA-256 at rest, read or admin scope,
+  audited issue and revocation) managed from `/admin/tokens`.
+- Stateless MCP endpoint `POST /api/mcp` for bearer-token clients: search and
+  read posts including drafts, create drafts, patch posts and translations, and
+  publish or unpublish through explicit tools.
+- Optional English title, summary and body per post, served to English readers
+  with per-field fallback to the original, with migration `0010`.
+
+### Changed
+
+- Public images allow a five-minute private browser cache; article images load
+  lazily. Vercel functions run in `cdg1`.
+
 ### Fixed
+
+- Key the frontend guest read cache by language so readers no longer receive
+  another visitor's language.
 
 - Offer archive recovery for category and tag filters with no matches, reset
   non-default tag combinations, and identify Posts in the current navigation.

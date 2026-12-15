@@ -85,6 +85,10 @@ not accept a slug for mutation even though the public route shares the prefix.
 | GET | `/api/admin/users` | Administrator session | Account page, `limit` 1–100 and bounded `offset` |
 | POST | `/api/admin/users` | Administrator + trusted Origin | Create an explicit reader/admin account |
 | PATCH | `/api/admin/users/:id` | Administrator + trusted Origin | Change role or activation, revoke sessions |
+| GET | `/api/admin/tokens` | Administrator session | Personal token metadata, never digests |
+| POST | `/api/admin/tokens` | Administrator + trusted Origin | Issue a `bc_` token, shown once |
+| DELETE | `/api/admin/tokens/:id` | Administrator + trusted Origin | Revoke a token |
+| POST | `/api/mcp` | Personal token (Bearer), no cookie | One MCP JSON-RPC message |
 | POST | `/api/posts` | Administrator + trusted Origin | Create post |
 | PUT | `/api/posts/:id` | Administrator + trusted Origin | Partial-field update |
 | DELETE | `/api/posts/:id` | Administrator + trusted Origin | Delete post |
@@ -496,3 +500,33 @@ without exposing subscriber existence or SMTP failure. Confirm/unsubscribe
 return 200 `{ "accepted": true }` or 400 `{ "accepted": false }` for rejected
 tokens. Invalid shapes return 400; unavailable delivery returns 503.
 Saving a campaign does not send it; sends require explicit `confirmation: "SEND"`.
+
+## Personal tokens and MCP
+
+Administrators issue personal tokens at `/admin/tokens` (or
+`POST /api/admin/tokens` with `{ "name": "Claude Desktop", "scope": "read" }`).
+The plain `bc_…` value is returned once; only its SHA-256 digest is stored.
+`DELETE /api/admin/tokens/:id` revokes it at the next request. Issuance and
+revocation are audited. Tokens of deactivated or demoted owners stop working.
+
+`POST /api/mcp` is a stateless Model Context Protocol endpoint (Streamable
+HTTP, one JSON-RPC message per request, no sessions or server-sent events).
+It accepts only `Authorization: Bearer bc_…`; requests carrying a session
+cookie are refused, and a browser `Origin`, when present, must be trusted.
+
+| Tool | Scope | Effect |
+| --- | --- | --- |
+| `search_posts` | read | List posts of any status with optional search and status filter |
+| `get_post` | read | Read one post by id or slug, drafts included |
+| `list_tags_and_categories` | read | Tag names and categories with counts |
+| `create_draft` | admin | Create a draft; status is always `draft` |
+| `update_post` | admin | Patch fields and the English translation; status unchanged |
+| `publish_post` | admin | Publish now |
+| `unpublish_post` | admin | Move back to draft |
+
+Example client configuration (Claude Code):
+
+```bash
+claude mcp add --transport http benchcore https://example.com/api/mcp \
+  --header "Authorization: Bearer bc_..."
+```

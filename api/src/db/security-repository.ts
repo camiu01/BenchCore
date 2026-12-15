@@ -3,7 +3,8 @@
  * @brief Atomic second-factor persistence, bounded security history and audited post deletion.
  */
 export type SecurityAction = 'user.created' | 'user.changed' | 'password.changed' | 'password.reset'
-	| 'sessions.revoked' | 'totp.enabled' | 'totp.disabled' | 'posts.deleted' | 'comment.moderated' | 'comment.deleted';
+	| 'sessions.revoked' | 'totp.enabled' | 'totp.disabled' | 'posts.deleted' | 'comment.moderated' | 'comment.deleted'
+	| 'token.created' | 'token.revoked';
 
 export interface SecurityEventInput {
 	action: SecurityAction;
