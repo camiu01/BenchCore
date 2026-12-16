@@ -30,7 +30,7 @@ describe('SSR social metadata', () => {
 		expect(head).toContain('property="article:published_time" content="2026-01-01T00:00:00Z"');
 		expect(head).toContain('property="article:modified_time" content="2026-10-19T00:00:00Z"');
 	});
-	it('uses summary cards without fabricating images or article dates for tag archives', () => {
+	it('falls back to the site card without article dates for tag archives', () => {
 		const { head } = render(Seo, {
 			props: {
 				title: 'Engineering',
@@ -41,11 +41,12 @@ describe('SSR social metadata', () => {
 			}
 		});
 		expect(head).toContain('property="og:type" content="website"');
-		expect(head).toContain('name="twitter:card" content="summary"');
+		expect(head).toContain('name="twitter:card" content="summary_large_image"');
 		expect(head).toContain(
 			'rel="canonical" href="https://canonical.example/tags/engineering?page=2"'
 		);
-		expect(head).not.toContain('og:image');
+		expect(head).toContain('property="og:image" content="https://canonical.example/og-default.png"');
+		expect(head).toContain('property="og:image:width" content="1200"');
 		expect(head).not.toContain('article:published_time');
 	});
 });

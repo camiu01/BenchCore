@@ -1,5 +1,6 @@
 <!-- @file Seo.svelte @brief Engineering-log page and presentation component. -->
 <script lang="ts">
+	import { page } from '$app/state';
 	import { PROJECT_NAME } from '../branding.js';
 	/**
 	 * Reusable SEO head block: title, description, canonical,
@@ -26,6 +27,9 @@
 		publishedTime = null,
 		modifiedTime = null
 	}: Props = $props();
+
+	/** Post cover when present, else the site-wide card served from static/. */
+	const ogImage = $derived(image ?? new URL('/og-default.png', canonical ?? page.url.origin).href);
 </script>
 
 <svelte:head>
@@ -48,13 +52,13 @@
 	{#if type === 'article' && modifiedTime}
 		<meta property="article:modified_time" content={modifiedTime} />
 	{/if}
-	{#if image !== null}
-		<meta property="og:image" content={image} />
+	<meta property="og:image" content={ogImage} />
+	{#if image === null}
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
 	{/if}
-	<meta name="twitter:card" content={image !== null ? 'summary_large_image' : 'summary'} />
+	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={title} />
 	<meta name="twitter:description" content={description} />
-	{#if image !== null}
-		<meta name="twitter:image" content={image} />
-	{/if}
+	<meta name="twitter:image" content={ogImage} />
 </svelte:head>
