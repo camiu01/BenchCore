@@ -9,6 +9,7 @@ export interface AdminPageQuery {
 	offset: number;
 	search?: string | undefined;
 	status?: 'draft' | 'published' | 'archived' | undefined;
+	authorId?: string | undefined;
 }
 export interface AdminPostCounts { all: number; draft: number; published: number; archived: number; }
 export interface AdminPostPage { items: PostWithTags[]; total: number; counts: AdminPostCounts; }

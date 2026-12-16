@@ -12,6 +12,7 @@ import { apiFetch } from '../../lib/server/transport.js';
 import { sessionSchema } from '../../lib/server/session.js';
 import { postReturnPath } from '../../lib/server/return-path.js';
 import { serverT } from '../../lib/server/server-t.js';
+import { canAuthor } from '../../lib/roles.js';
 
 /**
  * @brief Redirects authenticated visitors to the dashboard.
@@ -21,7 +22,7 @@ import { serverT } from '../../lib/server/server-t.js';
 export const load: PageServerLoad = ({ locals, url }) => {
 	const next = postReturnPath(url.searchParams.get('next'));
 	if (locals.user !== null) {
-		throw redirect(303, next ?? (locals.user.role === 'admin' ? '/admin' : '/account'));
+		throw redirect(303, next ?? (canAuthor(locals.user.role) ? '/admin' : '/account'));
 	}
 	const notice = url.searchParams.has('passwordReset')
 		? serverT('auth.login.notice.passwordReset')
@@ -90,8 +91,7 @@ export const actions: Actions = {
 		}
 		throw redirect(
 			303,
-			postReturnPath(form.get('next')) ??
-				(result.data.user.role === 'admin' ? '/admin' : '/account')
+			postReturnPath(form.get('next')) ?? (canAuthor(result.data.user.role) ? '/admin' : '/account')
 		);
 	}
 };

@@ -18,7 +18,7 @@ export function authenticationLink(
 	index: string,
 	locale: Locale = DEFAULT_LOCALE
 ) {
-	if (role === 'admin') {
+	if (role === 'admin' || role === 'writer') {
 		return { href: '/admin', label: `[${index}] ${translate(locale, 'nav.auth.admin')}` };
 	}
 	if (role === 'reader') {

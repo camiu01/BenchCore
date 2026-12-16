@@ -118,6 +118,7 @@ export const adminIt: Record<keyof typeof adminEn, string> = {
 	'admin.users.emailLogin': 'Accesso con email',
 	'admin.users.role': 'Ruolo',
 	'admin.users.reader': 'Lettore',
+	'admin.users.writer': 'Scrittore (solo i propri post)',
 	'admin.users.administrator': 'Amministratore',
 	'admin.users.legacyEditor': 'Editor obsoleto, scegli un nuovo ruolo',
 	'admin.users.accountState': "Stato dell'account",

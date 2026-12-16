@@ -20,7 +20,7 @@ export const user = z.object({
 	email: z.email(),
 	username: text.nullable(),
 	name: text,
-	role: z.enum(['admin', 'reader']),
+	role: z.enum(['admin', 'writer', 'reader']),
 	isActive: z.boolean(),
 	createdAt: date
 });

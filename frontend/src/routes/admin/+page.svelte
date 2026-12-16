@@ -8,6 +8,7 @@
 	import { currentLocale, t } from '../../lib/i18n/t.svelte.js';
 	import type { MessageKey } from '../../lib/i18n/translate.js';
 	import { publicationDate } from '../../lib/presentation.js';
+	import { canOpenAdmin } from '../../lib/roles.js';
 
 	let { data, form = null }: { data: PageData & LayoutData; form?: ActionData } = $props();
 	const filters = [
@@ -17,16 +18,25 @@
 		{ value: 'archived', key: 'admin.deck.filter.archived' }
 	] as const satisfies { value: AdminStatus; key: MessageKey }[];
 
-	const nav = $derived([
-		{ href: '/', label: `[01] ${t('admin.nav.index')}` },
-		{ href: '/admin/posts/new', label: `[02] ${t('admin.nav.newRecord')}` },
-		{ href: '/admin/tags', label: `[03] ${t('admin.nav.tags')}` },
-		{ href: '/admin/comments', label: `[04] ${t('admin.nav.comments')}` },
-		{ href: '/admin/users', label: `[05] ${t('admin.nav.users')}` },
-		{ href: '/account', label: `[06] ${t('admin.nav.account')}` },
-		{ href: '/admin/audit', label: `[07] ${t('security.audit')}` },
-		{ href: '/admin/tokens', label: `[08] ${t('security.tokens.nav')}` }
-	]);
+	const isAdmin = $derived(data.user?.role === 'admin');
+	const nav = $derived(
+		[
+			{ href: '/', label: `[01] ${t('admin.nav.index')}` },
+			{ href: '/admin/posts/new', label: `[02] ${t('admin.nav.newRecord')}` },
+			{ href: '/admin/tags', label: `[03] ${t('admin.nav.tags')}` },
+			{ href: '/admin/comments', label: `[04] ${t('admin.nav.comments')}` },
+			{ href: '/admin/users', label: `[05] ${t('admin.nav.users')}` },
+			{ href: '/account', label: `[06] ${t('admin.nav.account')}` },
+			{ href: '/admin/audit', label: `[07] ${t('security.audit')}` },
+			{ href: '/admin/tokens', label: `[08] ${t('security.tokens.nav')}` }
+		].filter(
+			(item) =>
+				isAdmin ||
+				canOpenAdmin('writer', item.href) ||
+				item.href === '/' ||
+				item.href === '/account'
+		)
+	);
 </script>
 
 <Seo
@@ -62,11 +72,11 @@
 			</div>
 			<a class="btn btn-accent" href="/admin/posts/new">{t('admin.deck.newPost')}</a>
 		</div>
-		<p>
-			<a class="btn" href="/admin/import">{t('vault.title')}</a>
-			<a class="btn" href="/admin/categories">{t('publishing.categories')}</a>
-			<a class="btn" href="/admin/newsletter">{t('newsletter.title')}</a>
-		</p>
+		{#if isAdmin}<p>
+				<a class="btn" href="/admin/import">{t('vault.title')}</a>
+				<a class="btn" href="/admin/categories">{t('publishing.categories')}</a>
+				<a class="btn" href="/admin/newsletter">{t('newsletter.title')}</a>
+			</p>{/if}
 		{#if !data.online}
 			<article class="record">
 				<div class="record-header">
@@ -123,15 +133,15 @@
 			<ul class="admin-post-list" aria-label={t('admin.deck.yourPosts')}>
 				{#each data.items as post (post.id)}
 					<li class="admin-post-card">
-						<label class="admin-post-selection">
-							<input
-								type="checkbox"
-								name="ids"
-								value={post.id}
-								form="bulk-delete"
-								aria-label={t('security.selectPost', { title: post.title })}
-							/>
-						</label>
+						{#if isAdmin}<label class="admin-post-selection">
+								<input
+									type="checkbox"
+									name="ids"
+									value={post.id}
+									form="bulk-delete"
+									aria-label={t('security.selectPost', { title: post.title })}
+								/>
+							</label>{/if}
 						<div class="admin-post-content">
 							<a class="admin-post-title" href="/admin/posts/{post.id}">{post.title}</a>
 							<p class="field-help">
@@ -166,7 +176,7 @@
 					</li>
 				{/each}
 			</ul>
-			{#if data.items.length}
+			{#if data.items.length && isAdmin}
 				<article class="record">
 					<h3>{t('security.bulkTitle')}</h3>
 					<p class="summary" id="bulk-delete-help">{t('security.bulkHelp')}</p>

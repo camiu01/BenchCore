@@ -10,6 +10,7 @@ import { createPost, createPostSchema, PostError, updatePost, updatePostSchema }
 import type { PostRow } from '../db/schema.js';
 import { uploadSchema } from '../http/media.js';
 import { MEDIA_PREFIX } from '../http/response.js';
+import { canManagePost, ownPostsFilter } from '../auth/roles.js';
 
 export interface ToolContext {
 	deps: ApiDeps;
@@ -33,13 +34,13 @@ const patchInput = updatePostSchema.omit({ status: true, publishAt: true, publis
 
 /**
  * @brief Finds a post by id or slug, including drafts.
- * @param deps Repositories.
+ * @param context Repositories and the token owner; writers reach only their own posts.
  * @param ref Validated reference.
  * @return The post row.
  */
-async function findPost(deps: ApiDeps, ref: z.infer<typeof postRef>): Promise<PostRow> {
+async function findPost({ deps, user }: ToolContext, ref: z.infer<typeof postRef>): Promise<PostRow> {
 	const row = ref.id ? await deps.posts.findById(ref.id) : ref.slug ? await deps.posts.findBySlug(ref.slug) : null;
-	if (!row) { throw new PostError('not_found', 'Post not found'); }
+	if (!row || !canManagePost(user, row)) { throw new PostError('not_found', 'Post not found'); }
 	return row;
 }
 
@@ -65,6 +66,7 @@ async function postDetail(deps: ApiDeps, row: PostRow) {
  * @return Updated post.
  */
 async function setStatus(context: ToolContext, id: string, status: 'draft' | 'published' | 'archived') {
+	await findPost(context, { id });
 	const updated = await updatePost({ ...context.deps, viewerRole: context.user.role }, id, { status });
 	return { id: updated.id, slug: updated.slug, status };
 }
@@ -73,8 +75,8 @@ export const TOOLS: Tool[] = [
 	{
 		name: 'search_posts', scope: 'read', input: adminPageSchema,
 		description: 'List posts of any status, newest first. Optional text search and status filter.',
-		async run({ deps }, args) {
-			const page = await deps.posts.listAdmin(adminPageSchema.parse(args));
+		async run({ deps, user }, args) {
+			const page = await deps.posts.listAdmin({ ...adminPageSchema.parse(args), authorId: ownPostsFilter(user) });
 			return { total: page.total, counts: page.counts, items: page.items.map((row) => ({ id: row.id, slug: row.slug,
 				title: row.title, status: row.status, category: row.category, tags: row.tags,
 				updatedAt: row.updatedAt.toISOString() })) };
@@ -83,7 +85,7 @@ export const TOOLS: Tool[] = [
 	{
 		name: 'get_post', scope: 'read', input: postRef,
 		description: 'Read one post by id or slug, drafts included, with Markdown and English translation.',
-		async run({ deps }, args) { return postDetail(deps, await findPost(deps, postRef.parse(args))); }
+		async run(context, args) { return postDetail(context.deps, await findPost(context, postRef.parse(args))); }
 	},
 	{
 		name: 'list_tags_and_categories', scope: 'read', input: z.object({}),
@@ -98,7 +100,7 @@ export const TOOLS: Tool[] = [
 		async run(context, args) {
 			const created = await createPost({ ...context.deps, viewerRole: context.user.role },
 				{ ...draftInput.parse(args), status: 'draft' }, context.user.id);
-			return postDetail(context.deps, await findPost(context.deps, { id: created.id }));
+			return postDetail(context.deps, await findPost(context, { id: created.id }));
 		}
 	},
 	{
@@ -106,8 +108,9 @@ export const TOOLS: Tool[] = [
 		description: 'Patch post fields (text, tags, category, cover, English translation). Status is unchanged.',
 		async run(context, args) {
 			const { id, ...patch } = patchInput.parse(args);
+			await findPost(context, { id });
 			await updatePost({ ...context.deps, viewerRole: context.user.role }, id, patch);
-			return postDetail(context.deps, await findPost(context.deps, { id }));
+			return postDetail(context.deps, await findPost(context, { id }));
 		}
 	},
 	{

@@ -13,5 +13,5 @@ export const READER_CACHE_HEADERS = { 'cache-control': 'private, no-store', vary
  * @return Whether full content may be returned.
  */
 export function canReadPost(audience: PostAudience, role: ViewerRole = null): boolean {
-	return audience === 'public' || role === 'admin' || role === 'reader';
+	return audience === 'public' || role === 'admin' || role === 'writer' || role === 'reader';
 }

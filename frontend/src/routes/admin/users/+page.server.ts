@@ -47,7 +47,7 @@ export const actions: Actions = {
 				email: z.email().max(254),
 				name: z.string().trim().min(1).max(200),
 				password: z.string().min(8).max(200),
-				role: z.enum(['admin', 'reader'])
+				role: z.enum(['admin', 'writer', 'reader'])
 			})
 			.safeParse(
 				Object.fromEntries(
@@ -77,7 +77,7 @@ export const actions: Actions = {
 		const parsed = z
 			.object({
 				id: z.uuid(),
-				role: z.enum(['admin', 'reader']),
+				role: z.enum(['admin', 'writer', 'reader']),
 				isActive: z.enum(['true', 'false'])
 			})
 			.safeParse({ id: form.get('id'), role: form.get('role'), isActive: form.get('isActive') });

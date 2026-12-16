@@ -14,6 +14,7 @@ export const authEn = {
 	'auth.role.admin': 'administrator',
 	'auth.role.editor': 'editor',
 	'auth.role.reader': 'reader',
+	'auth.role.writer': 'writer',
 	'auth.login.notice.passwordReset': 'Password reset. You can now sign in.',
 	'auth.login.notice.passwordChanged': 'Password changed. Sign in again.',
 	'auth.login.notice.registered': 'Account created. You can now sign in.',

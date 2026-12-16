@@ -243,7 +243,8 @@ class MemoryPosts implements PostRepository {
 	async listAdmin(options: Parameters<PostRepository['listAdmin']>[0]) {
 		const search = options.search?.trim().toLowerCase() ?? '';
 		const matching = [...this.rows.values()].filter((row) =>
-			row.title.toLowerCase().includes(search) || row.slug.toLowerCase().includes(search));
+			(!options.authorId || row.authorId === options.authorId)
+			&& (row.title.toLowerCase().includes(search) || row.slug.toLowerCase().includes(search)));
 		const counts = { all: matching.length, draft: 0, published: 0, archived: 0 };
 		for (const row of matching) counts[row.status]++;
 		const filtered = matching.filter((row) => !options.status || row.status === options.status)
@@ -255,10 +256,12 @@ class MemoryPosts implements PostRepository {
 	/**
 	 * @brief Lists a bounded lightweight post index.
 	 * @param limit Maximum rows.
+	 * @param authorId Optional writer filter.
 	 * @return Suggestion fields only.
 	 */
-	async listSuggestions(limit: number) {
+	async listSuggestions(limit: number, authorId?: string) {
 		const rows = [...this.rows.values()]
+			.filter((row) => !authorId || row.status === 'published' || row.authorId === authorId)
 			.sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime() || b.id.localeCompare(a.id))
 			.slice(0, limit)
 			.map(({ id, slug, title }) => ({ id, slug, title }));

@@ -4759,6 +4759,7 @@
 						"type": "string",
 						"enum": [
 							"admin",
+							"writer",
 							"reader"
 						]
 					},
@@ -4810,6 +4811,7 @@
 								"type": "string",
 								"enum": [
 									"admin",
+									"writer",
 									"reader"
 								]
 							},
@@ -4868,6 +4870,7 @@
 									"type": "string",
 									"enum": [
 										"admin",
+										"writer",
 										"reader"
 									]
 								},
@@ -6467,6 +6470,7 @@
 						"type": "string",
 						"enum": [
 							"admin",
+							"writer",
 							"reader"
 						]
 					}
@@ -6542,6 +6546,7 @@
 						"type": "string",
 						"enum": [
 							"admin",
+							"writer",
 							"reader"
 						]
 					},

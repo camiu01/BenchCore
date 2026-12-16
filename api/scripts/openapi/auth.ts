@@ -23,7 +23,7 @@ export const authSchemas = {
 			'Exactly one identifier; the legacy email field also accepts a username. A fresh six-digit code is required when TOTP is enabled.'
 	},
 	Registration: input(registrationSchema),
-	CreateUser: input(registrationSchema.extend({ role: z.enum(['admin', 'reader']) })),
+	CreateUser: input(registrationSchema.extend({ role: z.enum(['admin', 'writer', 'reader']) })),
 	PasswordChange: {
 		...input(passwordChangeSchema),
 		description: 'The new password must differ from the current password.'

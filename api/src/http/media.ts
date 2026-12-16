@@ -11,7 +11,7 @@ import { PUBLIC_MEDIA_CACHE, sanitizeKey } from '../media/storage.js';
 import { imageUsage } from '../media/deletion-service.js';
 import { apiMessage } from '../i18n/index.js';
 import type { ApiDeps, ApiHandler } from './types.js';
-import { getSessionUser, requireUser } from './auth.js';
+import { getSessionUser, requireAuthor, requireUser } from './auth.js';
 import { canReadPost, READER_CACHE_HEADERS } from '../posts/audience.js';
 import { isReaderMedia } from '../media/read-access.js';
 import { MEDIA_BODY_LIMIT, MEDIA_PREFIX, readBody, sendJson } from './response.js';
@@ -32,7 +32,7 @@ export const uploadSchema = z.object({
  * @return Nothing.
  */
 export const handleUploadMedia: ApiHandler = async (req, res, deps) => {
-	if (!await requireUser(req, res, deps)) { return; }
+	if (!await requireAuthor(req, res, deps)) { return; }
 	const body = await readBody(req, res, MEDIA_BODY_LIMIT);
 	if (!body) { return; }
 	const parsed = uploadSchema.safeParse(body.data);

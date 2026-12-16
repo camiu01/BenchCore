@@ -7,6 +7,7 @@ import { z } from 'zod';
 import type { UserRepository } from '../db/repositories.js';
 import type { UserRow } from '../db/schema.js';
 import { usernameField } from './credentials.js';
+import { ROLES, type Role } from './roles.js';
 import { hashPassword, verifyPassword } from './password.js';
 
 export const registrationSchema = z.object({
@@ -20,7 +21,7 @@ export const passwordChangeSchema = z.object({
 	newPassword: z.string().min(8).max(200)
 }).strict().refine((input) => input.currentPassword !== input.newPassword, 'choose a different password');
 export const userPatchSchema = z.object({
-	role: z.enum(['admin', 'reader']).optional(),
+	role: z.enum(ROLES).optional(),
 	isActive: z.boolean().optional()
 }).strict().refine((patch) => patch.role !== undefined || patch.isActive !== undefined, 'provide a change');
 
@@ -33,7 +34,7 @@ export const userPatchSchema = z.object({
  * @return Owner or null when identity is unavailable.
  */
 export async function registerUser(users: UserRepository, input: z.infer<typeof registrationSchema>,
-	role: 'reader' | 'admin' = 'reader', actorId: string | null = null): Promise<UserRow | null> {
+	role: Role = 'reader', actorId: string | null = null): Promise<UserRow | null> {
 	if (await users.findByUsername(input.username) || await users.findByEmail(input.email)) { return null; }
 	try {
 		return await users.create({ id: randomUUID(), username: input.username, email: input.email, name: input.name,

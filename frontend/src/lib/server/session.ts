@@ -12,7 +12,7 @@ export const sessionSchema = z.object({
 			id: z.string().uuid(),
 			email: z.string().email(),
 			name: z.string(),
-			role: z.enum(['admin', 'editor', 'reader'])
+			role: z.enum(['admin', 'writer', 'editor', 'reader'])
 		})
 		.nullable()
 });

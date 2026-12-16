@@ -7,7 +7,9 @@
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 	const nav = $derived([
 		{ href: '/admin', label: `[01] ${t('admin.nav.admin')}` },
-		{ href: '/admin/audit', label: `[02] ${t('security.audit')}` }
+		...(data.user?.role === 'admin'
+			? [{ href: '/admin/audit', label: `[02] ${t('security.audit')}` }]
+			: [])
 	]);
 </script>
 

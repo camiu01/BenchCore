@@ -10,7 +10,9 @@
 
 	const nav = $derived([
 		{ href: '/admin', label: `[01] ${t('admin.nav.deck')}` },
-		{ href: '/admin/tags', label: `[02] ${t('admin.nav.tags')}` },
+		...(data.user?.role === 'admin'
+			? [{ href: '/admin/tags', label: `[02] ${t('admin.nav.tags')}` }]
+			: []),
 		{ href: '/', label: `[03] ${t('admin.nav.index')}` }
 	]);
 

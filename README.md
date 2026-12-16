@@ -264,7 +264,7 @@ and [Newsletter and categories](docs/NEWSLETTER.md).
 | Interface language | Italian or English through the language picker. |
 | Post visibility | Administrator-selected `draft`, `published`, or `archived`, plus `public` or `readers` audience. |
 | Organization | Tags with editable colors and one optional main category per post. |
-| Accounts and TOTP | Administrators manage reader/admin roles and activation; administrators can enroll TOTP when the server key is configured. |
+| Accounts and TOTP | Administrators manage reader, writer and admin roles and activation; writers author and publish only their own posts; administrators can enroll TOTP when the server key is configured. |
 
 ### Environment and service configuration
 

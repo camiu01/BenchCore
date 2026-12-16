@@ -8,6 +8,7 @@ import { resolveSessionUser } from './lib/server/session.js';
 import { secureResponse } from './lib/server/security.js';
 import { LOCALE_COOKIE, resolveLocale } from './lib/i18n/locale.js';
 import { runWithLocale } from './lib/server/request-locale.js';
+import { canOpenAdmin } from './lib/roles.js';
 
 /**
  * @brief Guards private routes and same-origin mutations before resolving a request.
@@ -84,7 +85,7 @@ const handlePage: Handle = async ({ event, resolve }) => {
 	}
 	if (
 		(event.url.pathname === '/admin' || event.url.pathname.startsWith('/admin/')) &&
-		event.locals.user?.role !== 'admin'
+		!canOpenAdmin(event.locals.user?.role, event.url.pathname)
 	) {
 		return secureResponse(new Response('Administrator access required', { status: 403 }), event);
 	}

@@ -4,7 +4,7 @@
  */
 import { issueToken, revokeToken, tokenDto } from '../auth/api-tokens.js';
 import { flattenIssues } from '../markdown/schema.js';
-import { requireUser } from './auth.js';
+import { requireAuthor } from './auth.js';
 import { readBody, sendJson } from './response.js';
 import type { ApiHandler } from './types.js';
 
@@ -20,16 +20,17 @@ const NO_STORE = { 'cache-control': 'no-store' };
  * @return Nothing.
  */
 export const handleAdminTokens: ApiHandler = async (req, res, deps, _url, id) => {
-	const user = await requireUser(req, res, deps);
+	const user = await requireAuthor(req, res, deps);
 	if (!user) { return; }
 	if (!deps.tokens) { sendJson(res, 404, { error: 'not_found' }); return; }
 	const tokenDeps = { tokens: deps.tokens, security: deps.security };
+	const visible = (await deps.tokens.list()).filter((row) => user.role === 'admin' || row.userId === user.id);
 	if (req.method === 'DELETE') {
-		if (!await revokeToken(tokenDeps, user, id)) { sendJson(res, 404, { error: 'not_found' }); return; }
+		if (!visible.some((row) => row.id === id) || !await revokeToken(tokenDeps, user, id)) { sendJson(res, 404, { error: 'not_found' }); return; }
 		res.writeHead(204); res.end(); return;
 	}
 	if (req.method === 'GET') {
-		sendJson(res, 200, { items: (await deps.tokens.list()).map(tokenDto) }, NO_STORE); return;
+		sendJson(res, 200, { items: visible.map(tokenDto) }, NO_STORE); return;
 	}
 	const body = await readBody(req, res);
 	if (!body) { return; }

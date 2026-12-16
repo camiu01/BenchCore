@@ -9,6 +9,7 @@ import type { TokenRepository } from '../db/repositories.js';
 import type { ApiTokenRow, TokenScope, UserRow } from '../db/schema.js';
 import type { SecurityRepository } from '../db/security-repository.js';
 import { hashToken } from './session.js';
+import { canAuthor } from './roles.js';
 
 /** @brief Visible prefix that makes leaked tokens easy to recognise and scan for. */
 export const TOKEN_PREFIX = 'bc_';
@@ -80,7 +81,7 @@ export async function bearerIdentity(req: IncomingMessage, tokens: TokenReposito
 	const match = /^Bearer ([A-Za-z0-9_-]{20,200})$/.exec(req.headers.authorization ?? '');
 	if (!tokens || !match?.[1]?.startsWith(TOKEN_PREFIX)) { return null; }
 	const row = await tokens.findByTokenHash(hashToken(match[1]));
-	if (!row || !row.user.isActive || row.user.role !== 'admin') { return null; }
+	if (!row || !row.user.isActive || !canAuthor(row.user.role)) { return null; }
 	await tokens.touch(row.id);
 	return { user: row.user, scope: row.scope, tokenId: row.id };
 }

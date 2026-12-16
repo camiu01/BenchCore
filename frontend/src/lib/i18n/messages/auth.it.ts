@@ -15,6 +15,7 @@ export const authIt: Record<keyof typeof authEn, string> = {
 	'auth.role.admin': 'amministratore',
 	'auth.role.editor': 'editor',
 	'auth.role.reader': 'lettore',
+	'auth.role.writer': 'scrittore',
 	'auth.login.notice.passwordReset': 'Password reimpostata. Ora puoi accedere.',
 	'auth.login.notice.passwordChanged': 'Password cambiata. Accedi di nuovo.',
 	'auth.login.notice.registered': 'Account creato. Ora puoi accedere.',

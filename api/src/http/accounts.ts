@@ -15,6 +15,7 @@ import { apiMessage } from '../i18n/index.js';
 import type { ApiHandler } from './types.js';
 import { getSessionUser, requireUser, userDto } from './auth.js';
 import { readBody, sendJson } from './response.js';
+import { ROLES } from '../auth/roles.js';
 
 /**
  * @brief Registers a reader without creating an automatic session or admin privilege.
@@ -99,7 +100,7 @@ export const handleUsers: ApiHandler = async (req, res, deps, url, key) => {
 	const body = await readBody(req, res);
 	if (!body) { return; }
 	if (req.method === 'POST') {
-		const parsed = registrationSchema.extend({ role: z.enum(['admin', 'reader']) }).safeParse(body.data);
+		const parsed = registrationSchema.extend({ role: z.enum(ROLES) }).safeParse(body.data);
 		if (!parsed.success) { sendJson(res, 400, { error: 'validation' }); return; }
 		const user = await registerUser(deps.users, parsed.data, parsed.data.role, actor.id);
 		sendJson(res, user ? 201 : 409, user ? { user: userDto(user) } : { error: 'conflict' }); return;

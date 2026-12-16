@@ -113,6 +113,7 @@ export const adminEn = {
 	'admin.users.emailLogin': 'Email login',
 	'admin.users.role': 'Role',
 	'admin.users.reader': 'Reader',
+	'admin.users.writer': 'Writer (own posts only)',
 	'admin.users.administrator': 'Administrator',
 	'admin.users.legacyEditor': 'Legacy editor, choose a new role',
 	'admin.users.accountState': 'Account state',

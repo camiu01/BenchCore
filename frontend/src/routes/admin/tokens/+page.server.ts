@@ -8,21 +8,22 @@ import { siteBase } from '../../../lib/site.js';
 import { serverT } from '../../../lib/server/server-t.js';
 import { createToken, listTokens, revokeToken } from '../../../lib/server/token-api.js';
 import type { Actions, PageServerLoad } from './$types';
+import { canAuthor } from '../../../lib/roles.js';
 
 /**
- * @brief Rejects non-administrators.
+ * @brief Rejects accounts that cannot author posts.
  * @param role Current role.
  * @return Nothing; throws for other roles.
  */
-function requireAdmin(role: string | undefined): void {
-	if (role !== 'admin') {
+function requireAuthor(role: string | undefined): void {
+	if (!canAuthor(role)) {
 		throw error(403, serverT('admin.error.adminRequired'));
 	}
 }
 
 /** @brief Loads token metadata. @param event Session. @return Tokens and the MCP endpoint. */
 export const load: PageServerLoad = async ({ request, locals }) => {
-	requireAdmin(locals.user?.role);
+	requireAuthor(locals.user?.role);
 	const items = await listTokens(request.headers.get('cookie'));
 	return { items: items ?? [], online: items !== null, endpoint: `${siteBase()}/api/mcp` };
 };
@@ -30,7 +31,7 @@ export const load: PageServerLoad = async ({ request, locals }) => {
 export const actions: Actions = {
 	/** @brief Issues a token and shows it once. @param event Form and session. @return Token or feedback. */
 	create: async ({ request, locals }) => {
-		requireAdmin(locals.user?.role);
+		requireAuthor(locals.user?.role);
 		const form = await request.formData();
 		const parsed = z
 			.object({ name: z.string().trim().min(1).max(80), scope: z.enum(['read', 'admin']) })
@@ -43,7 +44,7 @@ export const actions: Actions = {
 	},
 	/** @brief Revokes a token. @param event Form and session. @return Feedback on failure. */
 	revoke: async ({ request, locals }) => {
-		requireAdmin(locals.user?.role);
+		requireAuthor(locals.user?.role);
 		const id = z.uuid().safeParse((await request.formData()).get('id'));
 		if (!id.success || !(await revokeToken(request.headers.get('cookie'), id.data))) {
 			return fail(400, { error: serverT('security.tokens.failed') });

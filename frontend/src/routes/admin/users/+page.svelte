@@ -45,7 +45,9 @@
 					<input type="hidden" name="id" value={account.id} />
 					<label class="field-label" for="role-{account.id}">{t('admin.users.role')}</label>
 					<select class="field-input" id="role-{account.id}" name="role" value={account.role}>
-						<option value="reader">{t('admin.users.reader')}</option><option value="admin">
+						<option value="reader">{t('admin.users.reader')}</option><option value="writer"
+							>{t('admin.users.writer')}</option
+						><option value="admin">
 							{t('admin.users.administrator')}
 						</option>
 						{#if account.role === 'editor'}<option value="editor" disabled>
@@ -132,7 +134,9 @@
 				/>
 				<label class="field-label" for="newRole">{t('admin.users.role')}</label>
 				<select class="field-input" id="newRole" name="role">
-					<option value="reader">{t('admin.users.reader')}</option><option value="admin">
+					<option value="reader">{t('admin.users.reader')}</option><option value="writer"
+						>{t('admin.users.writer')}</option
+					><option value="admin">
 						{t('admin.users.administrator')}
 					</option>
 				</select>

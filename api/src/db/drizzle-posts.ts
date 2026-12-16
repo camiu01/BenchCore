@@ -171,7 +171,8 @@ class DrizzlePosts implements PostRepository {
 	async listAdmin(options: Parameters<PostRepository['listAdmin']>[0]) {
 		const search = options.search?.trim();
 		const pattern = adminSearchPattern(search ?? '');
-		const searched = search ? or(ilike(posts.title, pattern), ilike(posts.slug, pattern)) : undefined;
+		const text = search ? or(ilike(posts.title, pattern), ilike(posts.slug, pattern)) : undefined;
+		const searched = and(text, options.authorId ? eq(posts.authorId, options.authorId) : undefined);
 		const visible = and(searched, options.status ? eq(posts.status, options.status) : undefined);
 		const rows = await this.db.select().from(posts).where(visible)
 			.orderBy(desc(posts.updatedAt), desc(posts.id)).limit(options.limit).offset(options.offset);
@@ -254,12 +255,14 @@ class DrizzlePosts implements PostRepository {
 	/**
 	 * @brief Lists a bounded lightweight post index.
 	 * @param limit Maximum rows.
+	 * @param authorId Optional writer filter.
 	 * @return Suggestion fields only.
 	 */
-	async listSuggestions(limit: number) {
+	async listSuggestions(limit: number, authorId?: string) {
 		const rows = await this.db
 			.select({ id: posts.id, slug: posts.slug, title: posts.title })
 			.from(posts)
+			.where(authorId ? or(eq(posts.status, 'published'), eq(posts.authorId, authorId)) : undefined)
 			.orderBy(desc(posts.updatedAt), desc(posts.id))
 			.limit(limit);
 		if (!rows.length) return [];

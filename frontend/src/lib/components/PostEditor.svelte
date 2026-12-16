@@ -24,6 +24,8 @@
 		type WikilinkSuggestion
 	} from '../wikilink-suggestions.js';
 	interface Props {
+		/** Whether the delete action is offered; writers archive instead. */
+		canDelete?: boolean;
 		values: EditorValues;
 		savedValues?: EditorValues;
 		previewHtml: string | null;
@@ -36,6 +38,7 @@
 	}
 	let {
 		values,
+		canDelete = true,
 		savedValues = values,
 		previewHtml,
 		uploadedUrl,
@@ -326,7 +329,7 @@
 			>
 				{t('editor.action.preview')}
 			</button>
-			{#if !isNew}
+			{#if !isNew && canDelete}
 				<button
 					class="btn danger"
 					type="button"

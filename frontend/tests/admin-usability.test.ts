@@ -15,7 +15,12 @@ const data: ComponentProps<typeof Admin>['data'] = {
 	locale: 'en' as const,
 	siteBase: 'https://example.test',
 	sessionRole: 'admin',
-	user: null,
+	user: {
+		id: '00000000-0000-4000-8000-000000000001',
+		email: 'admin@example.test',
+		name: 'Admin',
+		role: 'admin'
+	},
 	directUploads: false,
 	schedulerEnabled: false,
 	online: true,

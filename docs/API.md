@@ -34,6 +34,12 @@ admin reads and writes require an administrator's opaque session cookie.
 authenticated reader. Reader-only published responses are redacted for guests
 rather than returning the unpublished-post 404.
 
+A `writer` session reaches a subset of the admin routes: create, edit, preview
+and publish posts, upload media, and manage personal tokens. Writers see and
+change only posts they authored; anyone else's post returns the same 404.
+They cannot delete posts, delete media, or use the user, tag, category,
+comment, import, newsletter, audit or diagnostics routes (403).
+
 Password recovery and newsletter dependencies share wiring across standalone API,
 unified `pnpm start` and Vercel entrypoints. Newsletter
 mutations return 503 when their required dependencies are unavailable.
@@ -83,7 +89,7 @@ not accept a slug for mutation even though the public route shares the prefix.
 | PATCH | `/api/admin/comments/:id` | Administrator + trusted Origin | Change moderation status |
 | DELETE | `/api/admin/comments/:id` | Administrator + trusted Origin | Delete a comment |
 | GET | `/api/admin/users` | Administrator session | Account page, `limit` 1–100 and bounded `offset` |
-| POST | `/api/admin/users` | Administrator + trusted Origin | Create an explicit reader/admin account |
+| POST | `/api/admin/users` | Administrator + trusted Origin | Create an explicit reader, writer or admin account |
 | PATCH | `/api/admin/users/:id` | Administrator + trusted Origin | Change role or activation, revoke sessions |
 | GET | `/api/admin/tokens` | Administrator session | Personal token metadata, never digests |
 | POST | `/api/admin/tokens` | Administrator + trusted Origin | Issue a `bc_` token, shown once |
@@ -238,7 +244,7 @@ endpoint always returns the same 202 response for a
 valid email shape, whether or not an active account exists. Recovery links
 expire after one hour and can be used once. Only SHA-256 token hashes are
 stored; a successful reset revokes all existing sessions.
-Role/activation PATCH accepts only `role: "reader" | "admin"` and/or
+Role/activation PATCH accepts only `role: "reader" | "writer" | "admin"` and/or
 `isActive: boolean`. Removing the final active administrator returns 409.
 User DTOs never expose hashes, plaintext passwords or session versions.
 
@@ -506,7 +512,9 @@ Saving a campaign does not send it; sends require explicit `confirmation: "SEND"
 Administrators issue personal tokens at `/admin/tokens` (or
 `POST /api/admin/tokens` with `{ "name": "Claude Desktop", "scope": "read" }`).
 The plain `bc_…` value is returned once; only its SHA-256 digest is stored.
-`DELETE /api/admin/tokens/:id` revokes it at the next request. Issuance and
+`DELETE /api/admin/tokens/:id` revokes it at the next request. Writers can
+issue tokens too; they list and revoke only their own, and their MCP tools reach
+only their own posts. Issuance and
 revocation are audited. Tokens of deactivated or demoted owners stop working.
 
 `POST /api/mcp` is a stateless Model Context Protocol endpoint (Streamable

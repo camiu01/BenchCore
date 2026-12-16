@@ -4,7 +4,7 @@
  */
 import { z } from 'zod';
 import { MAX_MEDIA_BYTES } from '../media/storage.js';
-import { requireUser } from './auth.js';
+import { requireAuthor } from './auth.js';
 import { readBody, sendJson, MEDIA_PREFIX } from './response.js';
 import { apiMessage } from '../i18n/index.js';
 import type { ApiHandler } from './types.js';
@@ -20,7 +20,7 @@ const completeSchema = z.object({ ticket: z.string().min(1).max(4096) }).strict(
  * @return Nothing.
  */
 export const handlePrepareUpload: ApiHandler = async (req, res, deps) => {
-	const user = await requireUser(req, res, deps);
+	const user = await requireAuthor(req, res, deps);
 	if (!user) { return; }
 	if (!deps.media.direct) { sendJson(res, 404, { error: 'not_found' }); return; }
 	const body = await readBody(req, res, 16 * 1024);
@@ -37,7 +37,7 @@ export const handlePrepareUpload: ApiHandler = async (req, res, deps) => {
  * @return Nothing.
  */
 export const handleCompleteUpload: ApiHandler = async (req, res, deps) => {
-	const user = await requireUser(req, res, deps);
+	const user = await requireAuthor(req, res, deps);
 	if (!user) { return; }
 	if (!deps.media.direct) { sendJson(res, 404, { error: 'not_found' }); return; }
 	const body = await readBody(req, res, 16 * 1024);

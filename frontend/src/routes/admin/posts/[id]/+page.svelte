@@ -12,7 +12,9 @@
 	const nav = $derived([
 		{ href: '/admin', label: `[01] ${t('admin.nav.deck')}` },
 		{ href: '/admin/posts/new', label: `[02] ${t('admin.nav.newRecord')}` },
-		{ href: '/admin/tags', label: `[03] ${t('admin.nav.tags')}` }
+		...(data.user?.role === 'admin'
+			? [{ href: '/admin/tags', label: `[03] ${t('admin.nav.tags')}` }]
+			: [])
 	]);
 	const statusLabel = $derived(t(postStatusKeys[data.status]).toUpperCase());
 
@@ -46,6 +48,7 @@
 			</div>
 			<PostEditor
 				{values}
+				canDelete={data.user?.role === 'admin'}
 				savedValues={data.values}
 				{previewHtml}
 				{uploadedUrl}

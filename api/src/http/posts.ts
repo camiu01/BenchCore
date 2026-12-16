@@ -9,7 +9,8 @@ import { flattenIssues } from '../markdown/schema.js';
 import { renderMarkdown } from '../markdown/render.js';
 import { apiMessage, requestLocale } from '../i18n/index.js';
 import type { ApiHandler } from './types.js';
-import { getSessionUser, requireUser } from './auth.js';
+import { getSessionUser, requireAuthor, requireUser } from './auth.js';
+import { canManagePost, ownPostsFilter } from '../auth/roles.js';
 import { READER_CACHE_HEADERS } from '../posts/audience.js';
 import { MEDIA_PREFIX, readBody, sendJson } from './response.js';
 import { adminPageSchema } from '../posts/admin-query.js';
@@ -63,10 +64,13 @@ export const handleGetPost: ApiHandler = async (req, res, deps, _url, slug) => {
  * @return Nothing.
  */
 export const handleWritePost: ApiHandler = async (req, res, deps, _url, id) => {
-	const user = await requireUser(req, res, deps);
+	const user = await requireAuthor(req, res, deps);
 	if (!user) { return; }
 	if (id && !z.uuid().safeParse(id).success) { sendJson(res, 404, { error: 'not_found' }); return; }
+	const existing = id ? await deps.posts.findById(id) : null;
+	if (id && (!existing || !canManagePost(user, existing))) { sendJson(res, 404, { error: 'not_found' }); return; }
 	if (req.method === 'DELETE') {
+		if (user.role !== 'admin') { sendJson(res, 403, { error: 'forbidden' }); return; }
 		if (!await deps.security.deletePosts(user.id, [id])) { sendJson(res, 404, { error: 'not_found' }); return; }
 		res.writeHead(204); res.end(); return;
 	}
@@ -135,17 +139,18 @@ export const handleAdminTags: ApiHandler = async (req, res, deps, _url, id) => {
  * @return Nothing.
  */
 export const handleAdminPosts: ApiHandler = async (req, res, deps, url, id) => {
-	if (!await requireUser(req, res, deps)) { return; }
+	const user = await requireAuthor(req, res, deps);
+	if (!user) { return; }
 	if (id && !z.uuid().safeParse(id).success) { sendJson(res, 404, { error: 'not_found' }); return; }
 	const query = adminPageSchema.safeParse(Object.fromEntries(url.searchParams));
 	if (!id && !query.success) { sendJson(res, 400, { error: 'validation' }); return; }
-	const page = !id && query.success ? await deps.posts.listAdmin(query.data) : null;
+	const page = !id && query.success ? await deps.posts.listAdmin({ ...query.data, authorId: ownPostsFilter(user) }) : null;
 	const rows = id ? [await deps.posts.findById(id)] : page?.items ?? [];
 	const pageTags = new Map(page?.items.map((row) => [row.id, row.tags]));
 	const authors = new Map<string, string | null>();
 	const items = [];
 	for (const row of rows) {
-		if (!row) { sendJson(res, 404, { error: 'not_found' }); return; }
+		if (!row || !canManagePost(user, row)) { sendJson(res, 404, { error: 'not_found' }); return; }
 		if (row.authorId && !authors.has(row.authorId)) {
 			authors.set(row.authorId, (await deps.users.findById(row.authorId))?.name ?? null);
 		}
@@ -172,8 +177,9 @@ export const handleAdminPosts: ApiHandler = async (req, res, deps, url, id) => {
  * @return Nothing.
  */
 export const handleAdminPostSuggestions: ApiHandler = async (req, res, deps) => {
-	if (!await requireUser(req, res, deps)) { return; }
-	sendJson(res, 200, { items: await deps.posts.listSuggestions(200) });
+	const user = await requireAuthor(req, res, deps);
+	if (!user) { return; }
+	sendJson(res, 200, { items: await deps.posts.listSuggestions(200, ownPostsFilter(user)) });
 };
 
 /**
@@ -184,7 +190,7 @@ export const handleAdminPostSuggestions: ApiHandler = async (req, res, deps) => 
  * @return Nothing.
  */
 export const handleRenderPreview: ApiHandler = async (req, res, deps) => {
-	if (!await requireUser(req, res, deps)) { return; }
+	if (!await requireAuthor(req, res, deps)) { return; }
 	const body = await readBody(req, res);
 	if (!body) { return; }
 	const parsed = previewSchema.safeParse(body.data);

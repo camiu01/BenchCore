@@ -13,7 +13,7 @@ export const accountSchema = z.object({
 	email: z.email(),
 	username: z.string().nullable(),
 	name: z.string(),
-	role: z.enum(['admin', 'reader', 'editor']),
+	role: z.enum(['admin', 'writer', 'reader', 'editor']),
 	isActive: z.boolean(),
 	createdAt: z.iso.datetime({ offset: true })
 });

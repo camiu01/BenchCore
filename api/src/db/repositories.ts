@@ -69,7 +69,7 @@ export type UserCreate = Omit<UserRow, 'createdAt' | 'username' | 'isActive' | '
 	& Partial<Pick<UserRow, 'username' | 'isActive' | 'sessionVersion'>>;
 
 /** @brief Explicit administrator-editable fields; passwords require a separate operation. */
-export interface UserPatch { role?: 'admin' | 'reader'; isActive?: boolean; }
+export interface UserPatch { role?: 'admin' | 'writer' | 'reader'; isActive?: boolean; }
 
 /**
  * @brief Session persistence contract.
@@ -229,9 +229,10 @@ export interface PostRepository {
 	/**
 	 * @brief Lists a bounded lightweight post index for editor suggestions.
 	 * @param limit Maximum rows.
+	 * @param authorId When set, only published posts and this author's own.
 	 * @return Post identifiers, slugs and titles.
 	 */
-	listSuggestions(limit: number): Promise<PostSuggestion[]>;
+	listSuggestions(limit: number, authorId?: string): Promise<PostSuggestion[]>;
 	/**
 	 * @brief Atomically publishes due drafts and clears their schedules.
 	 * @param now The reference time.

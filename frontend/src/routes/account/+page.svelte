@@ -4,6 +4,7 @@
 	import Seo from '../../lib/components/Seo.svelte';
 	import type { MessageKey } from '../../lib/i18n/translate.js';
 	import { t } from '../../lib/i18n/t.svelte.js';
+	import { canAuthor } from '../../lib/roles.js';
 	import type { ActionData, PageData } from './$types';
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 	let errorSummary = $state<HTMLParagraphElement>();
@@ -13,6 +14,7 @@
 	const roleLabels: Record<string, MessageKey> = {
 		admin: 'auth.role.admin',
 		editor: 'auth.role.editor',
+		writer: 'auth.role.writer',
 		reader: 'auth.role.reader'
 	};
 	const roleKey = $derived(roleLabels[data.user.role]);
@@ -22,7 +24,7 @@
 		{ href: '/posts', label: 'Posts' },
 		{ href: '/tags', label: 'Topics' },
 		{ href: '/graph', label: 'Connections' },
-		...(data.user.role === 'admin' ? [{ href: '/admin', label: '[02] admin' }] : [])
+		...(canAuthor(data.user.role) ? [{ href: '/admin', label: '[02] admin' }] : [])
 	]);
 </script>
 

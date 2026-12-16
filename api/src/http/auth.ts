@@ -14,6 +14,7 @@ import { apiMessage } from '../i18n/index.js';
 import type { ApiDeps, ApiHandler } from './types.js';
 import { readBody, sendJson } from './response.js';
 import { verifyLoginFactor } from '../auth/factor-service.js';
+import { canAuthor } from '../auth/roles.js';
 
 let dummyHash: Promise<string> | undefined;
 
@@ -57,6 +58,20 @@ export async function requireUser(req: IncomingMessage, res: ServerResponse, dep
 	const user = await getSessionUser(req, deps);
 	if (!user) { sendJson(res, 401, { error: 'unauthorized' }); return null; }
 	if (user.role !== 'admin') { sendJson(res, 403, { error: 'forbidden' }); return null; }
+	return user;
+}
+
+/**
+ * @brief Requires an administrator or a writer; ownership is checked per post.
+ * @param req Incoming request.
+ * @param res Response stream.
+ * @param deps Repositories.
+ * @return Author or null after a denial.
+ */
+export async function requireAuthor(req: IncomingMessage, res: ServerResponse, deps: ApiDeps): Promise<UserRow | null> {
+	const user = await getSessionUser(req, deps);
+	if (!user) { sendJson(res, 401, { error: 'unauthorized' }); return null; }
+	if (!canAuthor(user.role)) { sendJson(res, 403, { error: 'forbidden' }); return null; }
 	return user;
 }
 
