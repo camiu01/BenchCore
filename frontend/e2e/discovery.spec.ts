@@ -63,7 +63,7 @@ test('post and tag social metadata is present in SSR HTML', async ({ page, reque
 		expect(metadata['og:description']).toBeTruthy();
 		expect(metadata['twitter:title']).toBe(metadata['og:title']);
 		expect(metadata['twitter:description']).toBe(metadata['og:description']);
-		expect(metadata['twitter:card']).toBe('summary');
+		expect(metadata['twitter:card']).toBe('summary_large_image');
 		expect(metadata['og:type']).toBe(path.startsWith('/posts/') ? 'article' : 'website');
 	}
 	const guest = await request.get('/posts/private-engineering');

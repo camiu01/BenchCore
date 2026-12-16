@@ -45,7 +45,9 @@ describe('SSR social metadata', () => {
 		expect(head).toContain(
 			'rel="canonical" href="https://canonical.example/tags/engineering?page=2"'
 		);
-		expect(head).toContain('property="og:image" content="https://canonical.example/og-default.png"');
+		expect(head).toContain(
+			'property="og:image" content="https://canonical.example/og-default.png"'
+		);
 		expect(head).toContain('property="og:image:width" content="1200"');
 		expect(head).not.toContain('article:published_time');
 	});
