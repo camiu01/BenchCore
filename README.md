@@ -13,7 +13,7 @@
 
 <img src="docs/images/site.png" alt="BenchCore home page with the post list, light theme" width="480" />
 
-[Website](https://benchcore-ten.vercel.app) · [What it does](#what-it-does) · [Getting started](#getting-started) · [Usage](#usage) · [Configuration](#configuration) · [How it works](#how-it-works) · [Limitations](#limitations) · [Development](#development) · [License](#license)
+[Website](https://benchcore.camiu01.dev) · [What it does](#what-it-does) · [Getting started](#getting-started) · [Usage](#usage) · [Configuration](#configuration) · [How it works](#how-it-works) · [Limitations](#limitations) · [Development](#development) · [License](#license)
 
 </div>
 
