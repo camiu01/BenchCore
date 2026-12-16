@@ -221,6 +221,18 @@ Use `pnpm build:vercel` only for the separately configured Vercel target.
 | Subscribe to an enabled newsletter | Give explicit consent, then confirm by pressing the email-link page's button. Registration never subscribes an account. |
 | Administrator: save a newsletter campaign | Save an immutable preview, not a send. Each approved `SEND` action processes at most five recipients. |
 
+### Claude over MCP
+
+`POST /api/mcp` lets an MCP client search, draft and publish posts with a personal
+`bc_…` token issued at `/admin/tokens`; see [Personal tokens and MCP](docs/API.md#personal-tokens-and-mcp).
+For Claude Code, install the [BenchCore plugin](https://github.com/camiu01/benchcore-plugin),
+which asks for the token and configures the server:
+
+```bash
+claude plugin marketplace add camiu01/benchcore-plugin
+claude plugin install benchcore@benchcore
+```
+
 To create a draft authoring file, save this example as `content/posts/first-note.md`:
 
 ```markdown
