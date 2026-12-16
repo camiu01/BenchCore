@@ -221,7 +221,7 @@ The legacy `beta:*` command names and this guide's filename remain compatible.
 See [0.7.0 preparation](RELEASE_0.7.0.md) for maintenance safety and local versus
 remote validation evidence.
 
-Current workspace metadata is 1.1.0, with evidence and remaining gates in
+Current workspace metadata is 1.1.1, with evidence and remaining gates in
 [1.0.0 preparation](RELEASE_1.0.0.md). Example older tags are illustrative,
 not evidence of a published release. This guide describes configured delivery
 and operator procedures; host installation and restore verification are not

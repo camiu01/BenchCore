@@ -51,7 +51,7 @@ procedure is not evidence that it passed on a deployed host.
 
 ### Version and scope
 
-Current guides target **1.1.0**, with optional secure onboarding,
+Current guides target **1.1.1**, with optional secure onboarding,
 administrator diagnostics, offline recovery and enforced coverage.
 Earlier release-preparation guides retain their historical results.
 The unified Node runtime and Vercel/private-R2 target retain their documented

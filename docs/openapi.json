@@ -4,7 +4,7 @@
 	"x-brief": "Generated current HTTP contract. Edit api/scripts/openapi, then run pnpm api:spec.",
 	"info": {
 		"title": "BenchCore API",
-		"version": "1.1.0",
+		"version": "1.1.1",
 		"license": {
 			"name": "AGPL-3.0-or-later",
 			"identifier": "AGPL-3.0-or-later"
