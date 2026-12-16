@@ -13,7 +13,7 @@ The machine-readable [OpenAPI 3.1 contract](openapi.json) covers every registere
 API operation, including administrator routes. Generate it with `pnpm api:spec`
 and validate it with `pnpm api:spec:check`. [Contract maintenance](API_CONTRACT.md)
 explains ownership, checks and the remaining API v1 freeze gates. The artifact
-describes the current 1.1.1 implementation; it does not add `/api/v1` or a hosted
+describes the current 1.2.0 implementation; it does not add `/api/v1` or a hosted
 Swagger UI.
 
 ## Base URLs and conventions

@@ -6,14 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 
 Changes follow [Conventional Commits](https://www.conventionalcommits.org/).
-Version 1.1.1 is deployed on Vercel from `main` and tagged `v1.1.1`.
+Version 1.2.0 is deployed on Vercel from `main` and tagged `v1.2.0`.
 
 ## [Unreleased]
 
-## [1.1.1] - 2026-12-16
+## [1.2.0] - 2026-12-16
 
 ### Added
 
+- `writer` role: writers create, edit, preview and publish only their own
+  posts, upload images and issue their own personal tokens; MCP tools follow
+  the same ownership rule. Deletion and every other admin area stay with
+  administrators.
 - Optional `GOOGLE_SITE_VERIFICATION` renders a Search Console meta tag.
 - README links the Claude Code plugin
   ([camiu01/benchcore-plugin](https://github.com/camiu01/benchcore-plugin))
@@ -23,6 +27,8 @@ Version 1.1.1 is deployed on Vercel from `main` and tagged `v1.1.1`.
 
 - Public pages are no longer marked noindex for HEAD requests.
 - Wikilinks whose label contains quotes resolve again.
+- Every page emits `og:image`, falling back to a default social card.
+- Header layout on mobile.
 
 ## [1.1.0] - 2026-12-15
 
