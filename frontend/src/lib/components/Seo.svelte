@@ -15,6 +15,9 @@
 		type?: 'article' | 'website';
 		publishedTime?: string | null;
 		modifiedTime?: string | null;
+		/** Article headline and author for BlogPosting structured data. */
+		headline?: string;
+		author?: string | null;
 	}
 
 	let {
@@ -25,11 +28,31 @@
 		noindex = false,
 		type = 'article',
 		publishedTime = null,
-		modifiedTime = null
+		modifiedTime = null,
+		headline = title,
+		author = null
 	}: Props = $props();
 
 	/** Post cover when present, else the site-wide card served from static/. */
 	const ogImage = $derived(image ?? new URL('/og-default.png', canonical ?? page.url.origin).href);
+
+	/** schema.org BlogPosting for articles; "<" is escaped so text cannot close the script. */
+	const jsonLd = $derived(
+		type === 'article' && publishedTime
+			? JSON.stringify({
+					'@context': 'https://schema.org',
+					'@type': 'BlogPosting',
+					headline,
+					description,
+					image: ogImage,
+					datePublished: publishedTime,
+					dateModified: modifiedTime ?? publishedTime,
+					...(canonical ? { url: canonical, mainEntityOfPage: canonical } : {}),
+					...(author ? { author: { '@type': 'Person', name: author } } : {}),
+					publisher: { '@type': 'Organization', name: PROJECT_NAME }
+				}).replace(/</g, '\\u003c')
+			: null
+	);
 </script>
 
 <svelte:head>
@@ -61,4 +84,8 @@
 	<meta name="twitter:title" content={title} />
 	<meta name="twitter:description" content={description} />
 	<meta name="twitter:image" content={ogImage} />
+	{#if jsonLd}
+		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+		{@html `<script type="application/ld+json">${jsonLd}</script>`}
+	{/if}
 </svelte:head>

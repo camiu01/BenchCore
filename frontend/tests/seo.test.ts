@@ -30,6 +30,28 @@ describe('SSR social metadata', () => {
 		expect(head).toContain('property="article:published_time" content="2026-01-01T00:00:00Z"');
 		expect(head).toContain('property="article:modified_time" content="2026-10-19T00:00:00Z"');
 	});
+	it('emits escaped BlogPosting structured data for articles only', () => {
+		const { head } = render(Seo, {
+			props: {
+				title: 'Circuits | BenchCore',
+				headline: 'Circuits </script><script>alert(1)</script>',
+				description: 'Research',
+				canonical: 'https://canonical.example/posts/circuits',
+				publishedTime: '2026-01-01T00:00:00Z',
+				author: 'Ada'
+			}
+		});
+		const json = head.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1];
+		expect(json).toBeDefined();
+		expect(json).not.toContain('<');
+		const data = JSON.parse(json!);
+		expect(data['@type']).toBe('BlogPosting');
+		expect(data.headline).toBe('Circuits </script><script>alert(1)</script>');
+		expect(data.author).toEqual({ '@type': 'Person', name: 'Ada' });
+		expect(data.dateModified).toBe('2026-01-01T00:00:00Z');
+		const site = render(Seo, { props: { title: 'Tags', description: 'x', type: 'website' } });
+		expect(site.head).not.toContain('application/ld+json');
+	});
 	it('falls back to the site card without article dates for tag archives', () => {
 		const { head } = render(Seo, {
 			props: {

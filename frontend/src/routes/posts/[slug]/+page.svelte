@@ -45,6 +45,8 @@
 	image={data.coverAbsolute}
 	publishedTime={data.post.publishedAt}
 	modifiedTime={data.post.updatedAt}
+	headline={data.post.title}
+	author={data.post.authorName}
 />
 
 <DocShell
