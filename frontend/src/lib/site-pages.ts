@@ -12,6 +12,7 @@ export const PUBLIC_SITE_PATHS = [
 	'/about',
 	'/help',
 	'/privacy',
+	'/terms',
 	'/cookies'
 ] as const;
 
@@ -19,6 +20,7 @@ export const FOOTER_LINKS = [
 	{ href: '/about', label: 'pages.about.label' },
 	{ href: '/help', label: 'pages.help.label' },
 	{ href: '/privacy', label: 'pages.privacy.label' },
+	{ href: '/terms', label: 'pages.terms.label' },
 	{ href: '/cookies', label: 'pages.cookies.label' },
 	{ href: '/rss.xml', label: 'pages.rss.label' },
 	{ href: '/sitemap.xml', label: 'pages.sitemap.label' }

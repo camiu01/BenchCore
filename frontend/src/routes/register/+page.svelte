@@ -116,6 +116,12 @@
 					<button class="btn btn-accent" type="submit">{t('auth.register.submit')}</button>
 					<a class="btn" href="/login">{t('auth.register.signIn')}</a>
 				</div>
+				<p class="field-help">
+					{t('auth.register.legal')}
+					<a href="/terms">{t('auth.register.terms')}</a>
+					·
+					<a href="/privacy">{t('auth.register.privacy')}</a>
+				</p>
 			</form>
 		</article>
 	</main>

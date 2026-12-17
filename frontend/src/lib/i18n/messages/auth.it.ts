@@ -58,6 +58,12 @@ export const authIt: Record<keyof typeof authEn, string> = {
 	'auth.register.confirmation': 'Conferma password',
 	'auth.register.submit': 'Crea account →',
 	'auth.register.signIn': 'Hai già un account? Accedi',
+	'auth.register.legal':
+		'Creando un account dichiari di avere almeno 14 anni e accetti i',
+	'auth.register.terms':
+		'termini d’uso',
+	'auth.register.privacy':
+		'informativa privacy',
 	'auth.forgot.error.invalidEmail': 'Inserisci un indirizzo email valido.',
 	'auth.forgot.error.unavailable': 'Il recupero password non è disponibile. Riprova più tardi.',
 	'auth.forgot.seoTitle': 'Recupera password | BenchCore',

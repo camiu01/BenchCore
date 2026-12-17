@@ -92,6 +92,10 @@ export const INFO_PAGES = {
 		intro: 'pages.privacy.intro',
 		sections: [
 			{
+				heading: 'pages.privacy.purposesTitle',
+				paragraphs: ['pages.privacy.purposes', 'pages.privacy.age']
+			},
+			{
 				heading: 'pages.privacy.accountTitle',
 				paragraphs: ['pages.privacy.account', 'pages.privacy.audit']
 			},
@@ -110,6 +114,7 @@ export const INFO_PAGES = {
 				links: [{ href: '/newsletter', label: 'newsletter.title' }]
 			},
 			{ heading: 'pages.privacy.providersTitle', paragraphs: ['pages.privacy.providers'] },
+			{ heading: 'pages.privacy.retentionTitle', paragraphs: ['pages.privacy.retention'] },
 			{
 				heading: 'pages.privacy.controlTitle',
 				paragraphs: ['pages.privacy.control', 'pages.privacy.warning'],
@@ -117,6 +122,31 @@ export const INFO_PAGES = {
 					{ href: '/account/security', label: 'security.title' },
 					{ href: '/help', label: 'pages.help.label' }
 				]
+			},
+			{
+				heading: 'pages.privacy.rightsTitle',
+				paragraphs: ['pages.privacy.rights'],
+				links: [
+					{ href: 'mailto:lorenzo.camuso@gmail.com', label: 'pages.privacy.contact' },
+					{ href: 'https://www.garanteprivacy.it', label: 'pages.privacy.garante' }
+				]
+			}
+		]
+	},
+	terms: {
+		ref: 'TERMS',
+		path: '/terms',
+		title: 'pages.terms.title',
+		description: 'pages.terms.description',
+		intro: 'pages.terms.intro',
+		sections: [
+			{ heading: 'pages.terms.accountTitle', paragraphs: ['pages.terms.account'] },
+			{ heading: 'pages.terms.commentsTitle', paragraphs: ['pages.terms.comments'] },
+			{ heading: 'pages.terms.licenseTitle', paragraphs: ['pages.terms.license'] },
+			{
+				heading: 'pages.terms.liabilityTitle',
+				paragraphs: ['pages.terms.liability'],
+				links: [{ href: '/privacy', label: 'pages.privacy.label' }]
 			}
 		]
 	}

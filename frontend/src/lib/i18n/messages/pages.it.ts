@@ -55,9 +55,9 @@ export const pagesIt: Record<keyof typeof pagesEn, string> = {
 	'pages.help.accountLink': 'Apri il tuo account',
 	'pages.privacy.title': 'Privacy e dati',
 	'pages.privacy.description':
-		'Cosa salva l’applicazione BenchCore, cosa rimane pubblico e come funzionano le preferenze del browser.',
+		'Chi gestisce i dati su BenchCore, quali dati raccoglie, perché, per quanto tempo e con quali fornitori.',
 	'pages.privacy.intro':
-		'Questa pagina descrive la gestione dei dati dell’applicazione. I fornitori di hosting, email e archiviazione possono avere politiche proprie.',
+		'Informativa ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 (GDPR). Titolare del trattamento: Lorenzo Camuso (Camiu), persona fisica, che gestisce questo blog a titolo personale e non commerciale. Contatto: lorenzo.camuso@gmail.com.',
 	'pages.privacy.accountTitle': 'Dati dell’account e della sicurezza',
 	'pages.privacy.account':
 		'Un account contiene nome utente, email, nome visualizzato, ruolo e stato. Le password sono salvate come hash. Anche i token di sessione e recupero sono salvati come hash; le chiavi degli autenticatori degli amministratori sono cifrate.',
@@ -71,14 +71,58 @@ export const pagesIt: Record<keyof typeof pagesEn, string> = {
 	'pages.privacy.browserTitle': 'Dati nel browser',
 	'pages.privacy.browser':
 		'I cookie del sito servono per accesso, scelta della lingua e mi piace. L’archiviazione locale ricorda il tema e la chiusura dell’avviso sui cookie. BenchCore non include script pubblicitari o di analisi del traffico.',
-	'pages.privacy.providersTitle': 'Hosting e risorse esterne',
+	'pages.privacy.providersTitle':
+		'Fornitori e trasferimenti',
 	'pages.privacy.providers':
-		'Il server o il proxy possono conservare log degli accessi. Il recupero password, se attivo, invia email tramite il fornitore configurato. Le immagini possono provenire dall’archiviazione del sito o da un URL esterno; aprirle può inviare una richiesta a quel fornitore.',
-	'pages.privacy.controlTitle': 'Le tue scelte',
+		'Uso solo i fornitori tecnici necessari: hosting del sito (Vercel Inc., Stati Uniti; le funzioni girano a Parigi), database (Aiven Oy, Finlandia), archiviazione delle immagini (Cloudflare R2, Cloudflare Inc., Stati Uniti) ed email per il recupero password e la newsletter (Zoho Mail, Zoho Corporation B.V., Paesi Bassi). I trasferimenti verso gli Stati Uniti avvengono con il Data Privacy Framework UE-USA o con le clausole contrattuali standard (artt. 44-49 GDPR). I dati non sono venduti né usati per pubblicità. Le immagini caricate da URL esterni arrivano dal loro fornitore, che riceve il tuo indirizzo IP.',
+	'pages.privacy.controlTitle':
+		'Le tue scelte',
 	'pages.privacy.control':
-		'Puoi uscire, revocare tutte le sessioni, cambiare password e cancellare i dati del browser. Cancellare i cookie non elimina l’account o i contributi pubblicati. Per la rimozione di account o contenuti, contatta il gestore di questa installazione; non esiste un modulo di eliminazione automatica.',
+		'Puoi uscire, revocare tutte le sessioni, cambiare password e cancellare i dati del browser. Cancellare i cookie non elimina l’account. Per eliminare l’account o i tuoi contributi scrivi a lorenzo.camuso@gmail.com: rispondo entro 30 giorni.',
 	'pages.privacy.warning':
 		'Non pubblicare dati privati dell’account, password o link di recupero nel registro pubblico delle segnalazioni.',
+	'pages.privacy.purposesTitle':
+		'Finalità e basi giuridiche',
+	'pages.privacy.purposes':
+		'Account, accesso, commenti e mi piace servono a fornirti il servizio che richiedi (art. 6.1.b GDPR). Recupero password, limiti ai tentativi, registro di sicurezza e log dell’hosting servono a proteggere il sito e gli account: legittimo interesse (art. 6.1.f). La newsletter si basa sul tuo consenso (art. 6.1.a), che puoi revocare in ogni momento. Non profilo gli utenti.',
+	'pages.privacy.age':
+		'Per creare un account devi avere almeno 14 anni (art. 2-quinquies D.Lgs. 196/2003).',
+	'pages.privacy.retentionTitle':
+		'Per quanto tempo',
+	'pages.privacy.retention':
+		'Account e contributi: finché l’account esiste, poi vengono eliminati su richiesta entro 30 giorni. Sessioni: 30 giorni. Iscrizione alla newsletter: fino alla disiscrizione. Registro di sicurezza: al massimo 12 mesi. Log dell’hosting: secondo i tempi del fornitore, di norma pochi giorni.',
+	'pages.privacy.rightsTitle':
+		'I tuoi diritti',
+	'pages.privacy.rights':
+		'Puoi chiedere accesso, rettifica, cancellazione, limitazione e portabilità dei dati e opporti al trattamento (artt. 15-22 GDPR) scrivendo a lorenzo.camuso@gmail.com. Puoi anche proporre reclamo al Garante per la protezione dei dati personali.',
+	'pages.privacy.contact':
+		'Scrivimi',
+	'pages.privacy.garante':
+		'Garante privacy',
+	'pages.terms.label':
+		'Termini',
+	'pages.terms.title':
+		'Termini d’uso',
+	'pages.terms.description':
+		'Regole per account, commenti e contenuti pubblicati su BenchCore.',
+	'pages.terms.intro':
+		'BenchCore è un blog personale e non commerciale di Lorenzo Camuso. Usarlo è gratuito; creando un account accetti queste regole.',
+	'pages.terms.accountTitle':
+		'Account',
+	'pages.terms.account':
+		'Per registrarti devi avere almeno 14 anni e usare dati veri. Sei responsabile della tua password. Posso sospendere o chiudere account usati per spam, abusi o violazioni di queste regole.',
+	'pages.terms.commentsTitle':
+		'Commenti e moderazione',
+	'pages.terms.comments':
+		'I commenti vengono pubblicati dopo l’approvazione. Non sono ammessi contenuti illegali, offensivi o discriminatori, spam, pubblicità o dati personali di altre persone. Posso rifiutare o rimuovere qualsiasi commento. Per segnalare un contenuto scrivi a lorenzo.camuso@gmail.com.',
+	'pages.terms.licenseTitle':
+		'Contenuti e licenza',
+	'pages.terms.license':
+		'I tuoi commenti restano tuoi: pubblicandoli mi concedi una licenza gratuita e non esclusiva per mostrarli su questo sito. Articoli e allegati appartengono ai rispettivi autori, salvo licenza indicata. Il codice di BenchCore è distribuito con licenza AGPL-3.0.',
+	'pages.terms.liabilityTitle':
+		'Responsabilità',
+	'pages.terms.liability':
+		'Articoli e progetti sono condivisi così come sono, a scopo informativo e senza garanzia. Lavorare su circuiti, batterie e alimentatori comporta rischi: segui le istruzioni a tuo rischio. Le modifiche a queste regole vengono pubblicate su questa pagina.',
 	'pages.error.notFoundTitle': 'Pagina non trovata',
 	'pages.error.notFoundDescription':
 		'Questo indirizzo non corrisponde a una pagina pubblica. Riparti dall’archivio o cerca un record.',

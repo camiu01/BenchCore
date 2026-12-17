@@ -17,7 +17,7 @@ export const newsletterIt = {
 	'newsletter.requested':
 		'Se l’indirizzo può essere iscritto, riceverai un’email di conferma. Controlla anche lo spam. Un’iscrizione già confermata non riceve un’altra conferma.',
 	'newsletter.failed': 'Operazione non riuscita. Controlla i campi e riprova.',
-	'newsletter.disabled': 'Invio email non configurato. Nessuna newsletter può essere inviata.',
+	'newsletter.disabled': 'La newsletter non è ancora attiva: per ora non raccolgo iscrizioni.',
 	'newsletter.confirmTitle': 'Conferma iscrizione',
 	'newsletter.unsubscribeTitle': 'Disiscriviti',
 	'newsletter.confirmHelp': 'Premi il pulsante per attivare l’iscrizione che hai richiesto.',

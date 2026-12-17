@@ -17,7 +17,7 @@ export const newsletterEn = {
 	'newsletter.requested':
 		'If your address can be subscribed, a confirmation email will arrive. Check your inbox and spam folder. An existing confirmed subscription does not receive another confirmation.',
 	'newsletter.failed': 'The request could not be completed. Check the fields and try again.',
-	'newsletter.disabled': 'Email delivery is not configured. No newsletter emails can be sent.',
+	'newsletter.disabled': 'The newsletter is not active yet, so no sign-ups are collected for now.',
 	'newsletter.confirmTitle': 'Confirm subscription',
 	'newsletter.unsubscribeTitle': 'Unsubscribe',
 	'newsletter.confirmHelp': 'Press the button to activate the subscription you requested.',
