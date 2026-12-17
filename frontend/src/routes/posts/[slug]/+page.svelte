@@ -36,12 +36,12 @@
 	]);
 	const cover = $derived(data.cover);
 	const canonical = $derived(`${data.siteBase}/posts/${encodeURIComponent(data.post.slug)}`);
+	const outline = $derived(postOutline(data.post.locked ? '' : data.post.contentHtml, t));
 	const localizedBody = $derived(
 		currentLocale() === 'en'
 			? outline.html.replace(/href="\/(posts|tags)([/?"])/g, 'href="/en/$1$2')
 			: outline.html
 	);
-	const outline = $derived(postOutline(data.post.locked ? '' : data.post.contentHtml, t));
 </script>
 
 <Seo

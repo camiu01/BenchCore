@@ -15,7 +15,7 @@ const PUBLIC = /^\/(?:posts|tags|graph|about|help|privacy|terms|cookies|newslett
  * @return True for public reading pages.
  */
 export function isLocalizedPath(path: string): boolean {
-	return PUBLIC.test(path);
+	return PUBLIC.test(path) && !path.startsWith('/newsletter/');
 }
 
 /**

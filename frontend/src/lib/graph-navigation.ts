@@ -13,7 +13,7 @@ export function graphLocation(
 ) {
 	const requested = url.searchParams.get('focus');
 	const slug = requested && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(requested) ? requested : null;
-	const selected = url.pathname === '/graph' ? slug : fallback;
+	const selected = /^(?:\/en)?\/graph$/.test(url.pathname) ? slug : fallback;
 	return {
 		query: url.searchParams.get('q') ?? '',
 		slug: selected,
