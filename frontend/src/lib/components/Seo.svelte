@@ -39,7 +39,7 @@
 	/** schema.org BlogPosting for articles; "<" is escaped so text cannot close the script. */
 	const jsonLd = $derived(
 		type === 'article' && publishedTime
-			? JSON.stringify({
+			? `<script type="application/ld+json">${JSON.stringify({
 					'@context': 'https://schema.org',
 					'@type': 'BlogPosting',
 					headline,
@@ -50,7 +50,7 @@
 					...(canonical ? { url: canonical, mainEntityOfPage: canonical } : {}),
 					...(author ? { author: { '@type': 'Person', name: author } } : {}),
 					publisher: { '@type': 'Organization', name: PROJECT_NAME }
-				}).replace(/</g, '\\u003c')
+				}).replace(/</g, '\\u003c')}<\/script>`
 			: null
 	);
 </script>
@@ -86,6 +86,6 @@
 	<meta name="twitter:image" content={ogImage} />
 	{#if jsonLd}
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-		{@html `<script type="application/ld+json">${jsonLd}</script>`}
+		{@html jsonLd}
 	{/if}
 </svelte:head>
