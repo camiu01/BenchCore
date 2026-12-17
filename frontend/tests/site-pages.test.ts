@@ -15,6 +15,7 @@ import { secureResponse } from '../src/lib/server/security.js';
 import { GET as robotsGet } from '../src/routes/robots.txt/+server.js';
 import { GET as sitemapGet } from '../src/routes/sitemap.xml/+server.js';
 import { setTestLocale } from './support/locale.js';
+import { localizeHref } from '../src/lib/i18n/paths.js';
 
 afterEach(() => {
 	setTestLocale('en');
@@ -33,15 +34,19 @@ describe('public site pages', () => {
 				const result = render(InformationPage, {
 					props: { content, siteBase: 'https://site.example.test', sessionRole: null }
 				});
-				expect(result.head).toContain(`href="https://site.example.test${content.path}"`);
+				expect(result.head).toContain(
+					`href="https://site.example.test${localizeHref(content.path, locale)}"`
+				);
 				expect(result.head).toContain('property="og:type" content="website"');
 				expect(result.head).not.toContain('name="robots"');
 				expect(result.body.match(/<h1\b/g)).toHaveLength(1);
 				expect(result.body.match(/<h2\b/g)).toHaveLength(content.sections.length);
 				for (const link of FOOTER_LINKS) {
-					expect(result.body).toContain(`href="${link.href}"`);
+					expect(result.body).toContain(`href="${localizeHref(link.href, locale)}"`);
 				}
-				expect(result.body).toContain(`href="${content.path}" aria-current="page"`);
+				expect(result.body).toContain(
+					`href="${localizeHref(content.path, locale)}" aria-current="page"`
+				);
 				expect(result.body).not.toContain('{ref}');
 			}
 		}
@@ -96,7 +101,7 @@ describe('error recovery', () => {
 			expect(result.body).toContain('name="search"');
 			expect(result.body).toContain('for="missing-page-search"');
 			expect(result.body).toContain('id="missing-page-search"');
-			expect(result.body).toContain('href="/help"');
+			expect(result.body).toContain(`href="${localizeHref('/help', locale)}"`);
 		}
 	);
 

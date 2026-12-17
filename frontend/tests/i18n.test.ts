@@ -93,8 +93,30 @@ describe('request language propagation', () => {
 		expect(sent).toEqual(['it', 'en', null]);
 	});
 
+	it('redirects readers who chose Italian but lets crawlers stay on English URLs', async () => {
+		const request = (cookie?: string) => {
+			const url = new URL('http://localhost:5173/posts?page=2');
+			return {
+				url,
+				isDataRequest: false,
+				locals: { user: null },
+				cookies: { get: (name: string) => (name === 'lang' ? cookie : undefined) },
+				request: new Request(url)
+			} as unknown as Parameters<typeof handle>[0]['event'];
+		};
+		const resolve = vi.fn(async () => new Response('ok'));
+		const chose = await handle({ event: request('it'), resolve } as unknown as Parameters<
+			typeof handle
+		>[0]);
+		expect(chose.status).toBe(307);
+		expect(chose.headers.get('location')).toBe('/it/posts?page=2');
+		const crawler = request();
+		await handle({ event: crawler, resolve } as unknown as Parameters<typeof handle>[0]);
+		expect(crawler.locals.locale).toBe('en');
+	});
+
 	it('sets locals and the document language in the hook', async () => {
-		const url = new URL('http://localhost:5173/');
+		const url = new URL('http://localhost:5173/it');
 		const event = {
 			url,
 			locals: { user: null },
@@ -136,7 +158,7 @@ describe('language endpoint', () => {
 
 	it('stores the choice for a year and returns to the same local page', async () => {
 		const { thrown, cookies } = await choose({ lang: 'it', return: '/posts?tag=a&sort=title' });
-		expect(thrown).toMatchObject({ status: 303, location: '/posts?tag=a&sort=title' });
+		expect(thrown).toMatchObject({ status: 303, location: '/it/posts?tag=a&sort=title' });
 		expect(cookies.set).toHaveBeenCalledWith(
 			'lang',
 			'it',
