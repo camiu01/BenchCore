@@ -35,29 +35,29 @@
 					</p>{/if}
 				{#if !data.enabled}<p role="status">{t('newsletter.disabled')}</p>
 				{:else}
-				<form method="POST" class="form-grid">
-					<label class="field-label" for="newsletter-email">{t('newsletter.email')}</label>
-					<input
-						class="field-input"
-						id="newsletter-email"
-						name="email"
-						type="email"
-						maxlength="254"
-						autocomplete="email"
-						required
-					/>
-					<div class="honeypot" aria-hidden="true">
-						<label for="newsletter-website">Website</label>
-						<input id="newsletter-website" name="website" tabindex="-1" autocomplete="off" />
-					</div>
-					<label>
-						<input type="checkbox" name="consent" value="yes" required />
-						{t('newsletter.consent')}
-					</label>
-					<button class="btn btn-accent" type="submit">
-						{t('newsletter.subscribe')}
-					</button>
-				</form>
+					<form method="POST" class="form-grid">
+						<label class="field-label" for="newsletter-email">{t('newsletter.email')}</label>
+						<input
+							class="field-input"
+							id="newsletter-email"
+							name="email"
+							type="email"
+							maxlength="254"
+							autocomplete="email"
+							required
+						/>
+						<div class="honeypot" aria-hidden="true">
+							<label for="newsletter-website">Website</label>
+							<input id="newsletter-website" name="website" tabindex="-1" autocomplete="off" />
+						</div>
+						<label>
+							<input type="checkbox" name="consent" value="yes" required />
+							{t('newsletter.consent')}
+						</label>
+						<button class="btn btn-accent" type="submit">
+							{t('newsletter.subscribe')}
+						</button>
+					</form>
 				{/if}
 			{/if}
 		</article>

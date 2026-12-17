@@ -59,10 +59,8 @@ export const authEn = {
 	'auth.register.signIn': 'Already have an account? Sign in',
 	'auth.register.legal':
 		'By creating an account you confirm you are at least 14 years old and accept the',
-	'auth.register.terms':
-		'terms of use',
-	'auth.register.privacy':
-		'privacy notice',
+	'auth.register.terms': 'terms of use',
+	'auth.register.privacy': 'privacy notice',
 	'auth.forgot.error.invalidEmail': 'Enter a valid email address.',
 	'auth.forgot.error.unavailable': 'Password recovery is unavailable. Please retry later.',
 	'auth.forgot.seoTitle': 'Recover password | BenchCore',

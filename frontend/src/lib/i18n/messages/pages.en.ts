@@ -70,56 +70,42 @@ export const pagesEn = {
 	'pages.privacy.browserTitle': 'Browser storage',
 	'pages.privacy.browser':
 		'First-party cookies support login, language selection and likes. Local storage remembers your theme and whether you dismissed the cookie notice. BenchCore does not include advertising or analytics scripts.',
-	'pages.privacy.providersTitle':
-		'Providers and transfers',
+	'pages.privacy.providersTitle': 'Providers and transfers',
 	'pages.privacy.providers':
 		'Only the technical providers that are needed: site hosting (Vercel Inc., United States; functions run in Paris), database (Aiven Oy, Finland), image storage (Cloudflare R2, Cloudflare Inc., United States) and email for password recovery and the newsletter (Zoho Mail, Zoho Corporation B.V., Netherlands). Transfers to the United States rely on the EU-US Data Privacy Framework or standard contractual clauses (Articles 44-49 GDPR). Data is never sold or used for advertising. Images loaded from external URLs come from their provider, which receives your IP address.',
-	'pages.privacy.controlTitle':
-		'Your choices',
+	'pages.privacy.controlTitle': 'Your choices',
 	'pages.privacy.control':
 		'You can sign out, revoke all device sessions, change your password and clear browser storage. Clearing cookies does not delete your account. To delete your account or your contributions, write to lorenzo.camuso@gmail.com: I reply within 30 days.',
 	'pages.privacy.warning':
 		'Do not post private account details, passwords or recovery links in the public issue tracker.',
-	'pages.privacy.purposesTitle':
-		'Purposes and legal bases',
+	'pages.privacy.purposesTitle': 'Purposes and legal bases',
 	'pages.privacy.purposes':
 		'Accounts, sign-in, comments and likes provide the service you ask for (Art. 6(1)(b) GDPR). Password recovery, attempt limits, the security log and hosting logs protect the site and its accounts: legitimate interest (Art. 6(1)(f)). The newsletter relies on your consent (Art. 6(1)(a)), which you can withdraw at any time. Users are not profiled.',
 	'pages.privacy.age':
 		'You must be at least 14 years old to create an account (Art. 2-quinquies, Italian Legislative Decree 196/2003).',
-	'pages.privacy.retentionTitle':
-		'How long',
+	'pages.privacy.retentionTitle': 'How long',
 	'pages.privacy.retention':
 		'Accounts and contributions: while the account exists, then deleted on request within 30 days. Sessions: 30 days. Newsletter subscription: until you unsubscribe. Security log: at most 12 months. Hosting logs: per the provider’s schedule, usually a few days.',
-	'pages.privacy.rightsTitle':
-		'Your rights',
+	'pages.privacy.rightsTitle': 'Your rights',
 	'pages.privacy.rights':
 		'You can request access, rectification, erasure, restriction and portability of your data and object to processing (Articles 15-22 GDPR) by writing to lorenzo.camuso@gmail.com. You can also lodge a complaint with the Italian Data Protection Authority (Garante).',
-	'pages.privacy.contact':
-		'Email me',
-	'pages.privacy.garante':
-		'Garante privacy',
-	'pages.terms.label':
-		'Terms',
-	'pages.terms.title':
-		'Terms of use',
-	'pages.terms.description':
-		'Rules for accounts, comments and content published on BenchCore.',
+	'pages.privacy.contact': 'Email me',
+	'pages.privacy.garante': 'Garante privacy',
+	'pages.terms.label': 'Terms',
+	'pages.terms.title': 'Terms of use',
+	'pages.terms.description': 'Rules for accounts, comments and content published on BenchCore.',
 	'pages.terms.intro':
 		'BenchCore is a personal, non-commercial blog by Lorenzo Camuso. It is free to use; by creating an account you accept these rules.',
-	'pages.terms.accountTitle':
-		'Accounts',
+	'pages.terms.accountTitle': 'Accounts',
 	'pages.terms.account':
 		'You must be at least 14 years old and use truthful details. You are responsible for your password. Accounts used for spam, abuse or breaches of these rules may be suspended or closed.',
-	'pages.terms.commentsTitle':
-		'Comments and moderation',
+	'pages.terms.commentsTitle': 'Comments and moderation',
 	'pages.terms.comments':
 		'Comments are published after approval. Illegal, offensive or discriminatory content, spam, advertising and other people’s personal data are not allowed. Any comment may be rejected or removed. To report content, write to lorenzo.camuso@gmail.com.',
-	'pages.terms.licenseTitle':
-		'Content and licence',
+	'pages.terms.licenseTitle': 'Content and licence',
 	'pages.terms.license':
 		'Your comments remain yours: by publishing them you grant a free, non-exclusive licence to display them on this site. Articles and attachments belong to their authors unless a licence is stated. BenchCore’s code is released under the AGPL-3.0 licence.',
-	'pages.terms.liabilityTitle':
-		'Liability',
+	'pages.terms.liabilityTitle': 'Liability',
 	'pages.terms.liability':
 		'Articles and projects are shared as they are, for information and without warranty. Working on circuits, batteries and power supplies carries risks: follow the instructions at your own risk. Changes to these rules are published on this page.',
 	'pages.error.notFoundTitle': 'Page not found',
