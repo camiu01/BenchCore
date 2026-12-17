@@ -1,5 +1,6 @@
 <!-- @file +page.svelte @brief Public explorer for shared topics and post links. -->
 <script lang="ts">
+	import { lh } from '../../lib/i18n/t.svelte.js';
 	import DocShell from '../../lib/components/DocShell.svelte';
 	import GraphView from '../../lib/components/GraphView.svelte';
 	import Seo from '../../lib/components/Seo.svelte';
@@ -40,14 +41,14 @@
 			<p class="error-stamp" role="alert">
 				{t('public.graph.unavailable')}
 			</p>
-			<a class="btn" href="/graph">{t('public.tryAgain')}</a>
+			<a class="btn" href={lh(`/graph`)}>{t('public.tryAgain')}</a>
 		{:else if data.graph.nodes.length === 0}
 			<article class="record">
 				<div class="record-header">
 					<span class="record-title">{t('public.graph.emptyTitle')}</span>
 				</div>
 				<p class="summary">{t('public.graph.emptyBody')}</p>
-				<a class="btn" href="/posts">{t('public.browsePosts')}</a>
+				<a class="btn" href={lh(`/posts`)}>{t('public.browsePosts')}</a>
 			</article>
 		{:else}
 			{#key data.graph}

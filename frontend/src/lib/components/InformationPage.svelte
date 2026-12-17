@@ -4,7 +4,7 @@
 	import Seo from './Seo.svelte';
 	import type { InformationPage } from '../info-pages.js';
 	import { authenticationLink } from '../navigation.js';
-	import { currentLocale, t } from '../i18n/t.svelte.js';
+	import { lh, currentLocale, t } from '../i18n/t.svelte.js';
 
 	interface Props {
 		content: InformationPage;
@@ -48,7 +48,7 @@
 				{#if section.links}
 					<div class="information-links">
 						{#each section.links as link (link.href)}
-							<a class="btn" href={link.href}>{t(link.label)}</a>
+							<a class="btn" href={lh(link.href)}>{t(link.label)}</a>
 						{/each}
 					</div>
 				{/if}

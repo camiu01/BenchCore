@@ -1,5 +1,6 @@
 <!-- @file +page.svelte @brief Engineering-log page and presentation component. -->
 <script lang="ts">
+	import { lh } from '../../../lib/i18n/t.svelte.js';
 	import type { PageData } from './$types';
 	import DocShell from '../../../lib/components/DocShell.svelte';
 	import Seo from '../../../lib/components/Seo.svelte';
@@ -35,6 +36,11 @@
 	]);
 	const cover = $derived(data.cover);
 	const canonical = $derived(`${data.siteBase}/posts/${encodeURIComponent(data.post.slug)}`);
+	const localizedBody = $derived(
+		currentLocale() === 'en'
+			? outline.html.replace(/href="\/(posts|tags)([/?"])/g, 'href="/en/$1$2')
+			: outline.html
+	);
 	const outline = $derived(postOutline(data.post.locked ? '' : data.post.contentHtml, t));
 </script>
 
@@ -64,8 +70,8 @@
 >
 	<main>
 		<nav class="breadcrumb" aria-label={t('public.post.breadcrumb')}>
-			<a href="/">{t('public.post.breadcrumbIndex')}</a><span aria-hidden="true">/</span><a
-				href="/posts"
+			<a href={lh(`/`)}>{t('public.post.breadcrumbIndex')}</a><span aria-hidden="true">/</span><a
+				href={lh(`/posts`)}
 			>
 				{t('public.post.breadcrumbPosts')}
 			</a><span aria-hidden="true">/</span><span aria-current="page">{data.post.slug}</span>
@@ -82,7 +88,7 @@
 					{#if data.post.category}<tr>
 							<td class="label">{t('publishing.category')}</td>
 							<td>
-								<a href="/posts?category={encodeURIComponent(data.post.category)}">
+								<a href={lh(`/posts?category=${encodeURIComponent(data.post.category)}`)}>
 									{data.post.category}
 								</a>
 							</td>
@@ -105,7 +111,9 @@
 						<tr>
 							<td class="label">{t('public.field.tags')}</td>
 							<td>
-								{#each data.post.tags as tag, index (tag)}<a href="/tags/{encodeURIComponent(tag)}">
+								{#each data.post.tags as tag, index (tag)}<a
+										href={lh(`/tags/${encodeURIComponent(tag)}`)}
+									>
 										{tag}
 									</a>{#if index < data.post.tags.length - 1},
 									{/if}{/each}
@@ -125,7 +133,7 @@
 				<PostOutline headings={outline.headings} />
 				<!-- contentHtml is sanitized by the API render pipeline before storage. -->
 				<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-				<div class="record-body" use:linkedPostPreviews={previews}>{@html outline.html}</div>
+				<div class="record-body" use:linkedPostPreviews={previews}>{@html localizedBody}</div>
 			{/if}
 		</article>
 
@@ -147,7 +155,7 @@
 								<td class="item">{link.title}</td>
 								<td class="dim">
 									<a
-										href="/posts/{encodeURIComponent(link.slug)}"
+										href={lh(`/posts/${encodeURIComponent(link.slug)}`)}
 										aria-label={t('public.readAria', { title: link.title })}
 									>
 										{t('public.read')}

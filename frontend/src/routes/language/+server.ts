@@ -10,6 +10,7 @@ import {
 	isLocale
 } from '../../lib/i18n/locale.js';
 import { safeLocalPath } from '../../lib/server/local-path.js';
+import { localizeHref, splitLocalePath } from '../../lib/i18n/paths.js';
 import type { RequestHandler } from './$types';
 
 /**
@@ -20,12 +21,16 @@ import type { RequestHandler } from './$types';
 export const POST: RequestHandler = async ({ request, cookies, url }) => {
 	const form = await request.formData();
 	const lang = form.get('lang');
-	cookies.set(LOCALE_COOKIE, isLocale(lang) ? lang : DEFAULT_LOCALE, {
+	const chosen = isLocale(lang) ? lang : DEFAULT_LOCALE;
+	cookies.set(LOCALE_COOKIE, chosen, {
 		path: '/',
 		maxAge: LOCALE_COOKIE_MAX_AGE,
 		sameSite: 'lax',
 		httpOnly: true,
 		secure: url.protocol === 'https:'
 	});
-	redirect(303, safeLocalPath(form.get('return')));
+	const target = safeLocalPath(form.get('return'));
+	const { locale, path } = splitLocalePath(target.split('?')[0] ?? '/');
+	const query = target.includes('?') ? target.slice(target.indexOf('?')) : '';
+	redirect(303, locale === null ? target : localizeHref(path + query, chosen));
 };

@@ -1,5 +1,6 @@
 <!-- @file +page.svelte @brief Explicit opt-in newsletter subscription, separate from account creation. -->
 <script lang="ts">
+	import { lh } from '../../lib/i18n/t.svelte.js';
 	import DocShell from '../../lib/components/DocShell.svelte';
 	import Seo from '../../lib/components/Seo.svelte';
 	import { t } from '../../lib/i18n/t.svelte.js';
@@ -27,7 +28,7 @@
 		<article class="record">
 			<h2>{t('newsletter.subscribe')}</h2>
 			<p>{t('newsletter.privacy')}</p>
-			<p><a href="/privacy">{t('pages.privacy.label')}</a></p>
+			<p><a href={lh(`/privacy`)}>{t('pages.privacy.label')}</a></p>
 			{#if form?.accepted}<p class="summary" role="status">{t('newsletter.requested')}</p>
 			{:else}
 				{#if form && !form.accepted}<p class="error-stamp" role="alert">

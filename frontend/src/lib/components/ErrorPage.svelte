@@ -3,7 +3,7 @@
 	import DocShell from './DocShell.svelte';
 	import Seo from './Seo.svelte';
 	import { errorCopy } from '../error-page.js';
-	import { t } from '../i18n/t.svelte.js';
+	import { lh, t } from '../i18n/t.svelte.js';
 
 	let { status }: { status: number } = $props();
 	const copy = $derived(errorCopy(status));
@@ -39,8 +39,8 @@
 			<p class="status-code" aria-hidden="true">{status}</p>
 			<p class="summary">{t(copy.body)}</p>
 			<div class="recovery-links">
-				<a class="btn" href="/">{t('pages.error.home')}</a>
-				<a class="btn" href="/posts">{t('pages.error.archive')}</a>
+				<a class="btn" href={lh(`/`)}>{t('pages.error.home')}</a>
+				<a class="btn" href={lh(`/posts`)}>{t('pages.error.archive')}</a>
 				{#if status === 401 || status === 403}
 					<a class="btn" href="/login">{t('pages.error.signIn')}</a>
 				{:else if status !== 404}

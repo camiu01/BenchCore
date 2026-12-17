@@ -1,5 +1,6 @@
 <!-- @file +page.svelte @brief Engineering-log page and presentation component. -->
 <script lang="ts">
+	import { lh } from '../../lib/i18n/t.svelte.js';
 	import CategoryFilter from '../../lib/components/CategoryFilter.svelte';
 	import type { PageData } from './$types';
 	import DocShell from '../../lib/components/DocShell.svelte';
@@ -110,7 +111,7 @@
 			</details>
 			<div class="btn-row">
 				<button class="btn" type="submit">{t('public.posts.apply')}</button>
-				{#if canReset}<a class="btn" href="/posts">
+				{#if canReset}<a class="btn" href={lh(`/posts`)}>
 						{t('public.posts.clear')}
 					</a>{/if}
 			</div>
@@ -121,7 +122,7 @@
 					<span class="record-title">{t('public.postsUnavailable.title')}</span>
 				</div>
 				<p class="summary">{t('public.postsUnavailable.body')}</p>
-				<a class="btn" href={archiveHref(data)}>{t('public.tryAgain')}</a>
+				<a class="btn" href={lh(archiveHref(data))}>{t('public.tryAgain')}</a>
 			</article>
 		{:else if data.items.length === 0}
 			<article class="record">
@@ -133,7 +134,7 @@
 				<p class="summary">
 					{hasFilters ? t('public.posts.noMatchesBody') : t('public.noPosts.body')}
 				</p>
-				{#if canReset || data.page > 1}<a class="btn" href="/posts">
+				{#if canReset || data.page > 1}<a class="btn" href={lh(`/posts`)}>
 						{t('public.posts.showAll')}
 					</a>{/if}
 			</article>
@@ -142,7 +143,7 @@
 				<article class="record">
 					<div class="record-header">
 						<span class="record-title">
-							<a href="/posts/{encodeURIComponent(post.slug)}">{post.title}</a>
+							<a href={lh(`/posts/${encodeURIComponent(post.slug)}`)}>{post.title}</a>
 						</span>
 						<span class="stamp">
 							{post.audience === 'readers' ? t('public.readersOnly') : t('public.published')}
@@ -175,7 +176,9 @@
 								<tr>
 									<td class="label">{t('public.field.tags')}</td>
 									<td>
-										{#each post.tags as tag, index (tag)}<a href="/tags/{encodeURIComponent(tag)}">
+										{#each post.tags as tag, index (tag)}<a
+												href={lh(`/tags/${encodeURIComponent(tag)}`)}
+											>
 												{tag}
 											</a>{#if index < post.tags.length - 1},
 											{/if}{/each}
@@ -187,7 +190,7 @@
 					<div class="card-actions">
 						<a
 							class="btn"
-							href="/posts/{encodeURIComponent(post.slug)}"
+							href={lh(`/posts/${encodeURIComponent(post.slug)}`)}
 							aria-label={t('public.readAria', { title: post.title })}
 						>
 							{t('public.read')}
@@ -202,10 +205,10 @@
 					{t('public.pagePosition', { page: data.page, total: data.totalPages })}
 				</span>
 				{#if data.page > 1}
-					<a class="btn" href={archiveHref(data, data.page - 1)}>{t('public.previous')}</a>
+					<a class="btn" href={lh(archiveHref(data, data.page - 1))}>{t('public.previous')}</a>
 				{/if}
 				{#if data.page < data.totalPages}
-					<a class="btn" href={archiveHref(data, data.page + 1)}>{t('public.next')}</a>
+					<a class="btn" href={lh(archiveHref(data, data.page + 1))}>{t('public.next')}</a>
 				{/if}
 			</nav>
 		{/if}

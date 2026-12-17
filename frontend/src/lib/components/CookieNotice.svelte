@@ -1,7 +1,7 @@
 <!-- @file CookieNotice.svelte @brief Non-blocking notice about the only browser storage BenchCore uses. -->
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { t } from '../i18n/t.svelte.js';
+	import { lh, t } from '../i18n/t.svelte.js';
 	import { acknowledgeNotice, isNoticeAcknowledged } from '../cookie-notice.js';
 
 	let visible = $state(false);
@@ -29,7 +29,7 @@
 			<button class="btn btn-accent" type="button" onclick={accept}>
 				{t('cookieNotice.accept')}
 			</button>
-			<a class="btn" href="/cookies">{t('cookieNotice.details')}</a>
+			<a class="btn" href={lh(`/cookies`)}>{t('cookieNotice.details')}</a>
 		</div>
 	</section>
 {/if}

@@ -2,7 +2,7 @@
 <script lang="ts">
 	import { loadPostPreview, previewCover, type PostPreview } from '../post-preview.js';
 	import type { PreviewController, PreviewTarget } from '../linked-previews.js';
-	import { t } from '../i18n/t.svelte.js';
+	import { lh, t } from '../i18n/t.svelte.js';
 	let { target, controller }: { target: PreviewTarget; controller: PreviewController } = $props();
 	let preview = $state<PostPreview | null>(null);
 	let loading = $state(true);
@@ -62,7 +62,9 @@
 		{/if}
 		{#if preview.tags.length}<p class="field-help">{preview.tags.join(' · ')}</p>{/if}
 	{:else}<p role="status">{t('public.preview.unavailable')}</p>{/if}
-	<a class="btn" href="/posts/{encodeURIComponent(target.slug)}">{t('public.preview.open')}</a>
+	<a class="btn" href={lh(`/posts/${encodeURIComponent(target.slug)}`)}>
+		{t('public.preview.open')}
+	</a>
 </div>
 
 <style>

@@ -1,5 +1,6 @@
 <!-- @file +page.svelte @brief Engineering-log page and presentation component. -->
 <script lang="ts">
+	import { lh } from '../../../lib/i18n/t.svelte.js';
 	import ReaderGate from '../../../lib/components/ReaderGate.svelte';
 	import type { PageData } from './$types';
 	import DocShell from '../../../lib/components/DocShell.svelte';
@@ -34,26 +35,26 @@
 	activeHref="/tags"
 >
 	<main>
-		<p><a href="/tags">{t('public.tag.allTopics')}</a></p>
+		<p><a href={lh(`/tags`)}>{t('public.tag.allTopics')}</a></p>
 		{#if !data.online}
 			<article class="record">
 				<div class="record-header">
 					<span class="record-title">{t('public.postsUnavailable.title')}</span>
 				</div>
 				<p class="summary">{t('public.postsUnavailable.body')}</p>
-				<a class="btn" href="/tags/{encodeURIComponent(data.tag)}">{t('public.tryAgain')}</a>
+				<a class="btn" href={lh(`/tags/${encodeURIComponent(data.tag)}`)}>{t('public.tryAgain')}</a>
 			</article>
 		{:else if data.items.length === 0}
 			<p class="summary">
 				{t('public.tag.noneOnPage')}
 			</p>
-			<a class="btn" href="/posts">{t('public.browsePosts')}</a>
+			<a class="btn" href={lh(`/posts`)}>{t('public.browsePosts')}</a>
 		{:else}
 			{#each data.items as post (post.id)}
 				<article class="record">
 					<div class="record-header">
 						<span class="record-title">
-							<a href="/posts/{encodeURIComponent(post.slug)}">{post.title}</a>
+							<a href={lh(`/posts/${encodeURIComponent(post.slug)}`)}>{post.title}</a>
 						</span>
 						<span class="stamp">
 							{post.audience === 'readers' ? t('public.readersOnly') : t('public.published')}
@@ -71,12 +72,12 @@
 					{t('public.pagePosition', { page: data.page, total: data.totalPages })}
 				</span>
 				{#if data.page > 1}
-					<a class="btn" href="/tags/{encodeURIComponent(data.tag)}?page={data.page - 1}">
+					<a class="btn" href={lh(`/tags/${encodeURIComponent(data.tag)}?page=${data.page - 1}`)}>
 						{t('public.previous')}
 					</a>
 				{/if}
 				{#if data.page < data.totalPages}
-					<a class="btn" href="/tags/{encodeURIComponent(data.tag)}?page={data.page + 1}">
+					<a class="btn" href={lh(`/tags/${encodeURIComponent(data.tag)}?page=${data.page + 1}`)}>
 						{t('public.next')}
 					</a>
 				{/if}

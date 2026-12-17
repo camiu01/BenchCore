@@ -1,5 +1,6 @@
 <!-- @file +page.svelte @brief Engineering-log page and presentation component. -->
 <script lang="ts">
+	import { lh } from '../../lib/i18n/t.svelte.js';
 	import type { PageData } from './$types';
 	import DocShell from '../../lib/components/DocShell.svelte';
 	import Seo from '../../lib/components/Seo.svelte';
@@ -39,16 +40,16 @@
 					<span class="record-title">{t('public.tags.unavailable')}</span>
 				</div>
 				<p class="summary">{t('public.tags.unavailableBody')}</p>
-				<a class="btn" href="/tags">{t('public.tryAgain')}</a>
+				<a class="btn" href={lh(`/tags`)}>{t('public.tryAgain')}</a>
 			</article>
 		{:else if data.items.length === 0}
 			<p class="summary">{t('public.tags.empty')}</p>
-			<a class="btn" href="/posts">{t('public.browsePosts')}</a>
+			<a class="btn" href={lh(`/posts`)}>{t('public.browsePosts')}</a>
 		{:else}
 			<ul class="topic-grid" aria-label={t('public.tags.listAria')}>
 				{#each data.items as tag (tag.slug)}
 					<li>
-						<a class="topic-card" href="/tags/{encodeURIComponent(tag.name)}">
+						<a class="topic-card" href={lh(`/tags/${encodeURIComponent(tag.name)}`)}>
 							<TagChip label={tag.name} color={tag.color} />
 							<span class="topic-count">
 								{t(tag.count === 1 ? 'public.tags.countOne' : 'public.tags.countMany', {

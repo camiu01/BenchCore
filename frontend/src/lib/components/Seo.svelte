@@ -2,6 +2,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { PROJECT_NAME } from '../branding.js';
+	import { localizeHref } from '../i18n/paths.js';
+	import { currentLocale } from '../i18n/t.svelte.js';
 	/**
 	 * Reusable SEO head block: title, description, canonical,
 	 * Open Graph and Twitter/X card metadata.
@@ -33,6 +35,17 @@
 		author = null
 	}: Props = $props();
 
+	/** Same page in each language; the canonical follows the language being shown. */
+	const alternates = $derived.by(() => {
+		if (!canonical) return null;
+		const url = new URL(canonical);
+		const it = localizeHref(url.pathname + url.search, 'it');
+		const en = localizeHref(it, 'en');
+		if (en === it) return null;
+		return { it: url.origin + (it === '/' ? '' : it), en: url.origin + en };
+	});
+	const canonicalHref = $derived(alternates ? alternates[currentLocale()] : canonical);
+
 	/** Post cover when present, else the site-wide card served from static/. */
 	const ogImage = $derived(image ?? new URL('/og-default.png', canonical ?? page.url.origin).href);
 
@@ -47,7 +60,8 @@
 					image: ogImage,
 					datePublished: publishedTime,
 					dateModified: modifiedTime ?? publishedTime,
-					...(canonical ? { url: canonical, mainEntityOfPage: canonical } : {}),
+					inLanguage: currentLocale(),
+					...(canonicalHref ? { url: canonicalHref, mainEntityOfPage: canonicalHref } : {}),
 					...(author ? { author: { '@type': 'Person', name: author } } : {}),
 					publisher: { '@type': 'Organization', name: PROJECT_NAME }
 				}).replace(/</g, '\\u003c')}<\/script>`
@@ -61,9 +75,14 @@
 	{#if noindex}
 		<meta name="robots" content="noindex, nofollow" />
 	{/if}
-	{#if canonical}
-		<link rel="canonical" href={canonical} />
-		<meta property="og:url" content={canonical} />
+	{#if canonicalHref}
+		<link rel="canonical" href={canonicalHref} />
+		<meta property="og:url" content={canonicalHref} />
+	{/if}
+	{#if alternates}
+		<link rel="alternate" hreflang="it" href={alternates.it} />
+		<link rel="alternate" hreflang="en" href={alternates.en} />
+		<link rel="alternate" hreflang="x-default" href={alternates.it} />
 	{/if}
 	<meta property="og:type" content={type} />
 	<meta property="og:site_name" content={PROJECT_NAME} />

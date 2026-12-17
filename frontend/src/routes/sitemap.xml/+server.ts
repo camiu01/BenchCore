@@ -6,6 +6,7 @@ import { getPostsPage, getTags } from '../../lib/api.js';
 import { siteBase } from '../../lib/site.js';
 import { escapeXml } from '../../lib/server/xml.js';
 import { PUBLIC_SITE_PATHS } from '../../lib/site-pages.js';
+import { localizeHref } from '../../lib/i18n/paths.js';
 import type { RequestHandler } from './$types';
 
 /**
@@ -16,7 +17,16 @@ import type { RequestHandler } from './$types';
  */
 function entry(loc: string, lastmod?: string): string {
 	const modified = lastmod === undefined ? '' : `<lastmod>${escapeXml(lastmod)}</lastmod>`;
-	return `<url><loc>${escapeXml(loc)}</loc>${modified}</url>\n`;
+	const url = new URL(loc);
+	const path = url.pathname === '/' ? '' : url.pathname;
+	const it = url.origin + path;
+	const en = url.origin + localizeHref(path || '/', 'en');
+	const links =
+		`<xhtml:link rel="alternate" hreflang="it" href="${escapeXml(it)}"/>` +
+		`<xhtml:link rel="alternate" hreflang="en" href="${escapeXml(en)}"/>`;
+	return [it, en]
+		.map((href) => `<url><loc>${escapeXml(href)}</loc>${modified}${links}</url>\n`)
+		.join('');
 }
 
 /**
@@ -26,7 +36,8 @@ function entry(loc: string, lastmod?: string): string {
 export const GET: RequestHandler = async () => {
 	const base = siteBase();
 	let body = '<?xml version="1.0" encoding="UTF-8"?>\n';
-	body += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
+	body +=
+		'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
 	for (const path of PUBLIC_SITE_PATHS) {
 		body += entry(path === '/' ? base : `${base}${path}`);
 	}

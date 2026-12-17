@@ -1,5 +1,6 @@
 <!-- @file +page.svelte @brief Plain-language list of everything BenchCore stores in the browser. -->
 <script lang="ts">
+	import { lh } from '../../lib/i18n/t.svelte.js';
 	import type { PageData } from './$types';
 	import DocShell from '../../lib/components/DocShell.svelte';
 	import Seo from '../../lib/components/Seo.svelte';
@@ -106,7 +107,7 @@
 				<span class="record-title">{t('public.cookies.controlTitle')}</span>
 			</div>
 			<p class="summary">{t('public.cookies.control')}</p>
-			<a class="btn" href="/">{t('public.cookies.back')}</a>
+			<a class="btn" href={lh(`/`)}>{t('public.cookies.back')}</a>
 		</article>
 	</main>
 </DocShell>

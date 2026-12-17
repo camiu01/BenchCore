@@ -6,7 +6,8 @@ import type { Handle } from '@sveltejs/kit/hooks';
 import { isRedirect, redirect } from '@sveltejs/kit';
 import { resolveSessionUser } from './lib/server/session.js';
 import { secureResponse } from './lib/server/security.js';
-import { LOCALE_COOKIE, resolveLocale } from './lib/i18n/locale.js';
+import { LOCALE_COOKIE, parseAcceptLanguage, resolveLocale } from './lib/i18n/locale.js';
+import { localizeHref, splitLocalePath } from './lib/i18n/paths.js';
 import { runWithLocale } from './lib/server/request-locale.js';
 import { canOpenAdmin } from './lib/roles.js';
 
@@ -16,10 +17,25 @@ import { canOpenAdmin } from './lib/roles.js';
  * @return A secured page, redirect, or rejected mutation response.
  */
 export const handle: Handle = async ({ event, resolve }) => {
-	event.locals.locale = resolveLocale(
-		event.cookies.get(LOCALE_COOKIE),
-		event.request.headers.get('accept-language')
-	);
+	const cookie = event.cookies.get(LOCALE_COOKIE);
+	const accept = event.request.headers.get('accept-language');
+	const addressed = splitLocalePath(event.url.pathname);
+	if (
+		addressed.locale === 'it' &&
+		event.request.method === 'GET' &&
+		!event.isDataRequest &&
+		(cookie ?? parseAcceptLanguage(accept)) === 'en'
+	) {
+		// Readers who chose or prefer English land on /en; crawlers send neither signal.
+		return secureResponse(
+			new Response(null, {
+				status: 307,
+				headers: { location: localizeHref(event.url.pathname + event.url.search, 'en') }
+			}),
+			event
+		);
+	}
+	event.locals.locale = addressed.locale ?? resolveLocale(cookie, accept);
 	return runWithLocale(event.locals.locale, () => handlePage({ event, resolve }));
 };
 

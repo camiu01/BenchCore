@@ -14,7 +14,7 @@
 	import TagChip from './TagChip.svelte';
 	import { createPreviewController, type PreviewTarget } from '../linked-previews.js';
 	import PostPreviewCard from './PostPreviewCard.svelte';
-	import { t } from '../i18n/t.svelte.js';
+	import { lh, t } from '../i18n/t.svelte.js';
 
 	interface Props {
 		graph: GraphData;
@@ -169,14 +169,14 @@
 					<TagChip label={tag.name} color={tag.color} />
 				{/each}
 			</div>
-			<a class="btn btn-accent" href="/posts/{encodeURIComponent(selected.slug)}">
+			<a class="btn btn-accent" href={lh(`/posts/${encodeURIComponent(selected.slug)}`)}>
 				{t('public.graphView.readPost')}
 			</a>
 			<h3>{t('public.graphView.connected', { n: related.length })}</h3>
 			<ul class="graph-related">
 				{#each related as node (node.slug)}
 					<li>
-						<a href="/posts/{encodeURIComponent(node.slug)}">{node.title}</a>
+						<a href={lh(`/posts/${encodeURIComponent(node.slug)}`)}>{node.title}</a>
 						<span>{node.reason}</span>
 					</li>
 				{:else}
@@ -200,7 +200,7 @@
 		{#each results as node (node.slug)}
 			<li>
 				<div>
-					<a href="/posts/{encodeURIComponent(node.slug)}">{node.title}</a>
+					<a href={lh(`/posts/${encodeURIComponent(node.slug)}`)}>{node.title}</a>
 					<span>{node.tags.map((tag) => tag.name).join(', ') || t('public.graphView.noTags')}</span>
 				</div>
 				<button

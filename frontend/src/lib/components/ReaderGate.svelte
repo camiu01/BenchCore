@@ -1,6 +1,6 @@
 <!-- @file ReaderGate.svelte @brief Obscured placeholder without protected text, with reader sign-in links. -->
 <script lang="ts">
-	import { t } from '../i18n/t.svelte.js';
+	import { lh, t } from '../i18n/t.svelte.js';
 	let { slug }: { slug: string } = $props();
 </script>
 
@@ -14,7 +14,7 @@
 		<strong>{t('public.readersOnly')}</strong>
 		<p>{t('public.gate.body')}</p>
 		<div class="btn-row">
-			<a class="btn btn-accent" href="/login?next={encodeURIComponent(`/posts/${slug}`)}">
+			<a class="btn btn-accent" href="/login?next={encodeURIComponent(lh(`/posts/${slug}`))}">
 				{t('public.gate.signIn')}
 			</a>
 			<a class="btn" href="/register">{t('public.gate.create')}</a>

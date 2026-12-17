@@ -1,5 +1,6 @@
 <!-- @file +page.svelte @brief Engineering-log page and presentation component. -->
 <script lang="ts">
+	import { lh } from '../lib/i18n/t.svelte.js';
 	import type { PageData } from './$types';
 	import DocShell from '../lib/components/DocShell.svelte';
 	import Seo from '../lib/components/Seo.svelte';
@@ -35,9 +36,9 @@
 >
 	<main id="records">
 		<div class="btn-row browse-actions">
-			<a class="btn btn-accent" href="/posts">{t('public.home.browseAll')}</a>
-			<a class="btn" href="/tags">{t('public.home.exploreTopics')}</a>
-			<a class="btn" href="/newsletter">{t('newsletter.title')}</a>
+			<a class="btn btn-accent" href={lh(`/posts`)}>{t('public.home.browseAll')}</a>
+			<a class="btn" href={lh(`/tags`)}>{t('public.home.exploreTopics')}</a>
+			<a class="btn" href={lh(`/newsletter`)}>{t('newsletter.title')}</a>
 		</div>
 		{#if data.posts === null}
 			<article class="record">
@@ -46,7 +47,7 @@
 					<span class="stamp">{t('public.home.retryStamp')}</span>
 				</div>
 				<p class="summary">{t('public.postsUnavailable.body')}</p>
-				<a class="btn" href="/">{t('public.tryAgain')}</a>
+				<a class="btn" href={lh(`/`)}>{t('public.tryAgain')}</a>
 			</article>
 		{:else if data.posts.items.length === 0}
 			<article class="record">
@@ -63,7 +64,7 @@
 				<article class="record">
 					<div class="record-header">
 						<h2 class="record-title">
-							<a href="/posts/{encodeURIComponent(post.slug)}">{post.title}</a>
+							<a href={lh(`/posts/${encodeURIComponent(post.slug)}`)}>{post.title}</a>
 						</h2>
 						<span class="stamp">
 							{post.audience === 'readers' ? t('public.readersOnly') : t('public.published')}
@@ -86,7 +87,9 @@
 								<tr>
 									<td class="label">{t('public.field.tags')}</td>
 									<td>
-										{#each post.tags as tag, index (tag)}<a href="/tags/{encodeURIComponent(tag)}">
+										{#each post.tags as tag, index (tag)}<a
+												href={lh(`/tags/${encodeURIComponent(tag)}`)}
+											>
 												{tag}
 											</a>{#if index < post.tags.length - 1},
 											{/if}{/each}
@@ -104,7 +107,7 @@
 					<div class="card-actions">
 						<a
 							class="btn"
-							href="/posts/{encodeURIComponent(post.slug)}"
+							href={lh(`/posts/${encodeURIComponent(post.slug)}`)}
 							aria-label={t('public.readAria', { title: post.title })}
 						>
 							{t('public.read')}

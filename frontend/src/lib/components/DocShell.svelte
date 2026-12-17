@@ -3,7 +3,7 @@
 	import type { Snippet } from 'svelte';
 	import LanguagePicker from './LanguagePicker.svelte';
 	import ThemePicker from './ThemePicker.svelte';
-	import { currentLocale, t } from '../i18n/t.svelte.js';
+	import { lh, currentLocale, t } from '../i18n/t.svelte.js';
 	import { navigationLabel } from '../presentation.js';
 	import { FOOTER_LINKS } from '../site-pages.js';
 
@@ -56,7 +56,7 @@
 		<div class="doc-sub">{sub}</div>
 		<nav class="doc-nav" aria-label={t('common.mainNavigation')}>
 			{#each nav as item (item.href)}
-				<a href={item.href} aria-current={item.href === activeHref ? 'page' : undefined}>
+				<a href={lh(item.href)} aria-current={item.href === activeHref ? 'page' : undefined}>
 					{navigationLabel(item.href, item.label, currentLocale())}
 				</a>
 			{/each}
@@ -78,7 +78,7 @@
 		</div>
 		<nav class="site-links" aria-label={t('pages.footer.navigation')}>
 			{#each FOOTER_LINKS as link (link.href)}
-				<a href={link.href} aria-current={link.href === activeHref ? 'page' : undefined}>
+				<a href={lh(link.href)} aria-current={link.href === activeHref ? 'page' : undefined}>
 					{t(link.label)}
 				</a>
 			{/each}

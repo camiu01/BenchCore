@@ -3,6 +3,7 @@
  * @brief Shared security and cache headers for frontend responses.
  */
 import type { RequestEvent } from '@sveltejs/kit';
+import { splitLocalePath } from '../i18n/paths.js';
 
 /**
  * @brief Applies security headers without replacing SvelteKit's generated CSP.
@@ -24,7 +25,7 @@ export function secureResponse(
 	);
 	response.headers.set('permissions-policy', 'camera=(), microphone=(), geolocation=()');
 	const path = event.url.pathname;
-	if (path === '/' || /^\/(?:posts|tags|graph|about|help|privacy|cookies)(?:\/|$)/.test(path)) {
+	if (splitLocalePath(path).locale !== null && !/^\/(?:en\/)?newsletter(?:\/|$)/.test(path)) {
 		response.headers.set('cache-control', 'private, no-store');
 		const vary = response.headers.get('vary');
 		response.headers.set('vary', vary ? `${vary}, Cookie` : 'Cookie');
