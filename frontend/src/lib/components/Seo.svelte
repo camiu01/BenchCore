@@ -64,7 +64,7 @@
 					...(canonicalHref ? { url: canonicalHref, mainEntityOfPage: canonicalHref } : {}),
 					...(author ? { author: { '@type': 'Person', name: author } } : {}),
 					publisher: { '@type': 'Organization', name: PROJECT_NAME }
-				}).replace(/</g, '\\u003c')}<\/script>`
+				}).replace(/</g, '\\u003c')}<` + `/script>`
 			: null
 	);
 </script>
