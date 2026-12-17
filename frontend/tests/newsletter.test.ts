@@ -29,10 +29,10 @@ describe('newsletter consent UI', () => {
 		expect(body).toContain('Creating an account does not subscribe you');
 		expect(body).toContain('href="/privacy"');
 	});
-	it('disables subscription when email delivery is unavailable', () => {
+	it('hides the subscription form when email delivery is unavailable', () => {
 		const { body } = render(Newsletter, { props: { data: { ...base, enabled: false } } });
-		expect(body).toContain('No newsletter emails can be sent');
-		expect(body).toMatch(/<button[^>]*disabled/);
+		expect(body).toContain('The newsletter is not active yet');
+		expect(body).not.toContain('newsletter-email');
 	});
 	it('makes saving a draft explicitly separate from approving delivery', () => {
 		const { body } = render(AdminNewsletter, {
