@@ -150,7 +150,7 @@ describe('crawler discovery', () => {
 		expect(text).not.toContain('Disallow: /about');
 	});
 
-	it('includes every public static page exactly once and no private routes', async () => {
+	it('includes every public static page once per language and no private routes', async () => {
 		vi.stubEnv('SITE_URL', 'https://canonical.example.test');
 		const fetcher = vi
 			.fn()
@@ -163,8 +163,12 @@ describe('crawler discovery', () => {
 		expect(response.headers.get('content-type')).toContain('application/xml');
 		const locations = [...text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 		expect(locations).toEqual(
-			PUBLIC_SITE_PATHS.map((path) => `https://canonical.example.test${path === '/' ? '' : path}`)
+			PUBLIC_SITE_PATHS.flatMap((path) => [
+				`https://canonical.example.test${path === '/' ? '' : path}`,
+				`https://canonical.example.test/it${path === '/' ? '' : path}`
+			])
 		);
+		expect(text).toContain('hreflang="it" href="https://canonical.example.test/it/about"');
 		for (const path of [
 			'/account',
 			'/admin',

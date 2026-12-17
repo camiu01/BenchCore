@@ -39,10 +39,10 @@
 	const alternates = $derived.by(() => {
 		if (!canonical) return null;
 		const url = new URL(canonical);
-		const it = localizeHref(url.pathname + url.search, 'it');
-		const en = localizeHref(it, 'en');
+		const en = url.pathname + url.search;
+		const it = localizeHref(en, 'it');
 		if (en === it) return null;
-		return { it: url.origin + (it === '/' ? '' : it), en: url.origin + en };
+		return { en: url.origin + (en === '/' ? '' : en), it: url.origin + it };
 	});
 	const canonicalHref = $derived(alternates ? alternates[currentLocale()] : canonical);
 
@@ -82,7 +82,7 @@
 	{#if alternates}
 		<link rel="alternate" hreflang="it" href={alternates.it} />
 		<link rel="alternate" hreflang="en" href={alternates.en} />
-		<link rel="alternate" hreflang="x-default" href={alternates.it} />
+		<link rel="alternate" hreflang="x-default" href={alternates.en} />
 	{/if}
 	<meta property="og:type" content={type} />
 	<meta property="og:site_name" content={PROJECT_NAME} />

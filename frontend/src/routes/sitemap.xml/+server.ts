@@ -19,12 +19,12 @@ function entry(loc: string, lastmod?: string): string {
 	const modified = lastmod === undefined ? '' : `<lastmod>${escapeXml(lastmod)}</lastmod>`;
 	const url = new URL(loc);
 	const path = url.pathname === '/' ? '' : url.pathname;
-	const it = url.origin + path;
-	const en = url.origin + localizeHref(path || '/', 'en');
+	const en = url.origin + path;
+	const it = url.origin + localizeHref(path || '/', 'it');
 	const links =
 		`<xhtml:link rel="alternate" hreflang="it" href="${escapeXml(it)}"/>` +
 		`<xhtml:link rel="alternate" hreflang="en" href="${escapeXml(en)}"/>`;
-	return [it, en]
+	return [en, it]
 		.map((href) => `<url><loc>${escapeXml(href)}</loc>${modified}${links}</url>\n`)
 		.join('');
 }

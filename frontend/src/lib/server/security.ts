@@ -25,7 +25,7 @@ export function secureResponse(
 	);
 	response.headers.set('permissions-policy', 'camera=(), microphone=(), geolocation=()');
 	const path = event.url.pathname;
-	if (splitLocalePath(path).locale !== null && !/^\/(?:en\/)?newsletter(?:\/|$)/.test(path)) {
+	if (splitLocalePath(path).locale !== null && !/^\/(?:it\/)?newsletter(?:\/|$)/.test(path)) {
 		response.headers.set('cache-control', 'private, no-store');
 		const vary = response.headers.get('vary');
 		response.headers.set('vary', vary ? `${vary}, Cookie` : 'Cookie');

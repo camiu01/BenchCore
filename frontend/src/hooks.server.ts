@@ -21,16 +21,16 @@ export const handle: Handle = async ({ event, resolve }) => {
 	const accept = event.request.headers.get('accept-language');
 	const addressed = splitLocalePath(event.url.pathname);
 	if (
-		addressed.locale === 'it' &&
+		addressed.locale === 'en' &&
 		event.request.method === 'GET' &&
 		!event.isDataRequest &&
-		(cookie ?? parseAcceptLanguage(accept)) === 'en'
+		(cookie ?? parseAcceptLanguage(accept)) === 'it'
 	) {
-		// Readers who chose or prefer English land on /en; crawlers send neither signal.
+		// Readers who chose or prefer Italian land on /it; crawlers send neither signal.
 		return secureResponse(
 			new Response(null, {
 				status: 307,
-				headers: { location: localizeHref(event.url.pathname + event.url.search, 'en') }
+				headers: { location: localizeHref(event.url.pathname + event.url.search, 'it') }
 			}),
 			event
 		);

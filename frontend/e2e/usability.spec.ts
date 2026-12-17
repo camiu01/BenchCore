@@ -35,13 +35,13 @@ for (const width of [390, 1280]) {
 					await expect(page.locator('.record-title')).toContainText(noMatches);
 					await expect(page.getByRole('link', { name: clear, exact: true })).toBeVisible();
 					await page.getByRole('link', { name: showAll, exact: true }).click();
-					await expect(page).toHaveURL(locale === 'it' ? /:\d+\/posts$/ : /\/en\/posts$/);
+					await expect(page).toHaveURL(locale === 'it' ? /\/it\/posts$/ : /:\d+\/posts$/);
 					await expect(
 						page.getByRole('link', { name: 'Accessible engineering', exact: true })
 					).toBeVisible();
 					await expect(page.locator('.doc-nav a[aria-current="page"]')).toHaveAttribute(
 						'href',
-						locale === 'it' ? '/posts' : '/en/posts'
+						locale === 'it' ? '/it/posts' : '/posts'
 					);
 				}
 				await page.goto('/posts?tagMode=or&sort=updated');
