@@ -10,6 +10,11 @@ Version 1.2.0 is deployed on Vercel from `main` and tagged `v1.2.0`.
 
 ## [Unreleased]
 
+### Added
+
+- MCP `update_post` accepts `publishedAt` to backdate a post; future dates are
+  rejected.
+
 ## [1.2.0] - 2026-12-16
 
 ### Added

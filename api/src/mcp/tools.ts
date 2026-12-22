@@ -30,7 +30,12 @@ const postRef = z.object({
 	slug: z.string().min(1).max(200).optional().describe('Post slug, used when no id is given.')
 });
 const draftInput = createPostSchema.omit({ status: true, publishAt: true, publishedAt: true });
-const patchInput = updatePostSchema.omit({ status: true, publishAt: true, publishedAt: true }).extend({ id: z.uuid() });
+const patchInput = updatePostSchema.omit({ status: true, publishAt: true, publishedAt: true }).extend({
+	id: z.uuid(),
+	publishedAt: z.iso.datetime({ offset: true })
+		.refine((value) => new Date(value) <= new Date(), 'publishedAt cannot be in the future')
+		.optional().describe('Backdate the publication time (ISO 8601 with offset). Past dates only.')
+});
 
 /**
  * @brief Finds a post by id or slug, including drafts.
@@ -105,7 +110,7 @@ export const TOOLS: Tool[] = [
 	},
 	{
 		name: 'update_post', scope: 'admin', input: patchInput,
-		description: 'Patch post fields (text, tags, category, cover, English translation). Status is unchanged.',
+		description: 'Patch post fields (text, tags, category, cover, English translation, publication date). Status is unchanged.',
 		async run(context, args) {
 			const { id, ...patch } = patchInput.parse(args);
 			await findPost(context, { id });

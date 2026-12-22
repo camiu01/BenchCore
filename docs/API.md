@@ -528,7 +528,7 @@ cookie are refused, and a browser `Origin`, when present, must be trusted.
 | `get_post` | read | Read one post by id or slug, drafts included |
 | `list_tags_and_categories` | read | Tag names and categories with counts |
 | `create_draft` | admin | Create a draft; status is always `draft` |
-| `update_post` | admin | Patch fields and the English translation; status unchanged |
+| `update_post` | admin | Patch fields, the English translation and `publishedAt` (past dates only); status unchanged |
 | `upload_image` | admin | Store a base64 PNG/JPEG/WebP/GIF (5 MiB; about 3 MiB on Vercel) and return its `/api/media` URL |
 | `publish_post` | admin | Publish now |
 | `unpublish_post` | admin | Move back to draft |

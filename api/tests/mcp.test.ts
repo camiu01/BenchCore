@@ -163,6 +163,11 @@ describe('MCP endpoint', () => {
 		expect((await repos.posts.findById(id))?.status).toBe('draft');
 		await call(token, 'publish_post', { id });
 		expect((await repos.posts.findById(id))?.status).toBe('published');
+		const backdated = await call(token, 'update_post', { id, publishedAt: '2026-01-15T10:00:00+01:00' });
+		expect(backdated.result?.structuredContent?.['publishedAt']).toBe('2026-01-15T09:00:00.000Z');
+		expect((await repos.posts.findById(id))?.status).toBe('published');
+		const future = await call(token, 'update_post', { id, publishedAt: '2999-01-01T00:00:00Z' });
+		expect(future.result?.isError).toBe(true);
 	});
 
 	it('reports validation and missing posts as readable tool errors', async () => {
